@@ -1,5 +1,5 @@
 {
-  "file": "/Users/prakashkumargupta/EPAM Project/ML mdoel/data/processed/full_long.parquet",
+  "file": "/Users/prakashkumargupta/EPAM Project/FrieghtIQ/FreightForcasting/data/processed/full_long.parquet",
   "rows": 861840,
   "columns": [
     "assessment_date",
@@ -47,5 +47,5 @@
   ],
   "rows_without_label_removed": 14640,
   "boundary_rows_recovered_vs_legacy": 29280,
-  "created_utc": "2026-11-29T13:23:15+00:00"
+  "created_utc": "2026-11-29T13:55:03+00:00"
 }

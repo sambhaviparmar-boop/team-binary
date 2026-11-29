@@ -1,5 +1,6 @@
 import argparse
 import csv
+import hashlib
 import json
 import sys
 from datetime import date
@@ -10,6 +11,23 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from db_config import get_database_url
+
+
+CALIBRATED_FILENAME = "FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv"
+PROTECTED_TABLES = (
+    "ports", "berths", "trade_lanes", "lane_distances",
+    "market_observations", "coal_trade_volumes", "validation_results",
+)
+REPLACEMENT_TABLES = (*PROTECTED_TABLES, "freight_observations", "data_sources", "ingestion_runs")
+
+
+def parse_flag(value, record_id):
+    token = clean_text(value).lower()
+    if token in ("t", "true", "1", "yes"):
+        return True
+    if token in ("f", "false", "0", "no", ""):
+        return False
+    raise ValueError(f"Invalid extreme_flag in record {record_id}: {value!r}")
 
 
 def clean_text(value):
@@ -112,9 +130,12 @@ def validate_csv(path):
     row_count = 0
     coverage_start = None
     coverage_end = None
+    keys = set()
 
     with path.open(encoding="utf-8-sig", newline="") as file:
         reader = csv.DictReader(file)
+        if len(reader.fieldnames or []) != len(set(reader.fieldnames or [])):
+            raise ValueError("CSV contains duplicate column names.")
         missing = required - set(reader.fieldnames or [])
         if missing:
             raise ValueError(f"Missing columns: {sorted(missing)}")
@@ -122,6 +143,8 @@ def validate_csv(path):
         for row in reader:
             row_count += 1
             record_id = clean_text(row.get("record_id")) or f"row {row_count + 1}"
+            if None in row or None in row.values():
+                raise ValueError(f"Invalid CSV field count in record {record_id}.")
 
             for column in required:
                 if not clean_text(row.get(column)):
@@ -137,6 +160,15 @@ def validate_csv(path):
                     f"{row['assessment_date']!r}"
                 ) from error
 
+            key = (assessment_date, record_id)
+            if key in keys:
+                raise ValueError(f"Duplicate freight key: {key}.")
+            keys.add(key)
+            parse_flag(row.get("extreme_flag"), record_id)
+            if clean_text(row.get("target_data_type")) not in ("", "synthetic"):
+                raise ValueError(f"Expected a synthetic target in record {record_id}.")
+            if clean_text(row.get("raw_payload")):
+                parse_raw_payload(row, record_id)
             rate = parse_decimal(
                 row["freight_rate_usd_per_tonne"],
                 "freight_rate_usd_per_tonne",
@@ -172,7 +204,7 @@ def validate_csv(path):
 
     if row_count == 0:
         raise ValueError("CSV file contains no data rows.")
-    return row_count, coverage_start, coverage_end
+    return keys, coverage_start, coverage_end
 
 
 def get_or_create_port(cur, name, country, cache):
@@ -264,24 +296,106 @@ def get_or_create_lane(cur, row, origin_id, dest_id, source_id, cache):
     return lane_id
 
 
+def table_fingerprint(cur, table):
+    cur.execute(
+        f"""SELECT count(*), md5(string_agg(to_jsonb(t)::text,
+                    chr(10) ORDER BY to_jsonb(t)::text COLLATE "C")) FROM {table} t"""
+    )
+    return cur.fetchone()
+
+
+def validate_replacement(cur, expected, previous, protected):
+    cur.execute(
+        """SELECT assessment_date, record_id, source_id, lane_id, route_id,
+                  origin_port, destination_port, commodity, vessel_class,
+                  freight_rate_usd_per_tonne, rate_unit, route_distance_nm,
+                  bdi_proxy_value, bpi_proxy_value, target_data_type,
+                  index_data_type, extreme_flag, source_reference,
+                  assumptions_notes, raw_payload
+           FROM freight_observations"""
+    )
+    actual = {(row[0], row[1]): row[2:] for row in cur}
+    if actual.keys() != expected.keys():
+        raise ValueError("Freight keys changed during replacement.")
+    for key, values in actual.items():
+        if values != expected[key]:
+            raise ValueError(f"Stored freight values differ from the CSV for {key}.")
+        if (values[1:7], values[9:12]) != previous[key]:
+            raise ValueError(f"Existing lane, route, or proxy values changed for {key}.")
+    for table, fingerprint in protected.items():
+        if table_fingerprint(cur, table) != fingerprint:
+            raise ValueError(f"Unrelated data changed in {table}.")
+    cur.execute("SET CONSTRAINTS ALL IMMEDIATE")
+
+
 def main():
     parser = argparse.ArgumentParser(
         description="Import FreightIQ freight CSV into PostgreSQL."
     )
     parser.add_argument("--input", required=True, help="Input CSV path")
+    parser.add_argument(
+        "--replace-existing", action="store_true",
+        help="Require the existing freight table to have exactly the input keys.",
+    )
+    parser.add_argument("--expected-baseline", help="SHA-256 of the verified backup table fingerprints")
     args = parser.parse_args()
+    if args.expected_baseline and not args.replace_existing:
+        parser.error("--expected-baseline requires --replace-existing")
 
     path = Path(args.input)
 
     if not path.is_file():
         raise FileNotFoundError(f"CSV file not found: {path}")
 
-    row_count, coverage_start, coverage_end = validate_csv(path)
+    keys, coverage_start, coverage_end = validate_csv(path)
+    row_count = len(keys)
+    calibrated = path.name == CALIBRATED_FILENAME
+    source_notes = (
+        "Synthetic freight data. BDI/BPI values are synthetic proxies, "
+        "not historical Baltic Exchange data."
+    )
+    if calibrated:
+        digest_csv = hashlib.sha256(path.read_bytes()).hexdigest()
+        source_notes += (
+            f" Calibrated CSV SHA-256: {digest_csv}. The CSV freight rate is "
+            "authoritative. The embedded raw payload retains the reviewed "
+            "generation evidence and its original rate."
+        )
 
     database_url = get_database_url()
 
     with psycopg.connect(database_url) as conn:
         with conn.cursor() as cur:
+            previous = {}
+            protected = {}
+            expected = {}
+            if args.replace_existing:
+                cur.execute("SET LOCAL lock_timeout = '15s'")
+                cur.execute(
+                    "LOCK TABLE " + ", ".join(REPLACEMENT_TABLES)
+                    + " IN SHARE ROW EXCLUSIVE MODE"
+                )
+                baseline = {table: table_fingerprint(cur, table) for table in REPLACEMENT_TABLES}
+                digest = hashlib.sha256(json.dumps(baseline, sort_keys=True).encode()).hexdigest()
+                if args.expected_baseline and digest != args.expected_baseline:
+                    raise ValueError("Live database differs from the verified backup baseline.")
+                protected = {table: baseline[table] for table in PROTECTED_TABLES}
+                cur.execute(
+                    """SELECT assessment_date, record_id, lane_id, route_id, origin_port,
+                              destination_port, commodity, vessel_class, route_distance_nm,
+                              bdi_proxy_value, bpi_proxy_value FROM freight_observations"""
+                )
+                previous = {(row[0], row[1]): (row[2:8], row[8:]) for row in cur}
+                if previous.keys() != keys:
+                    raise ValueError(
+                        f"Freight key mismatch: {len(keys - previous.keys())} missing "
+                        f"from the database, {len(previous.keys() - keys)} extra."
+                    )
+                cur.execute("SELECT * FROM data_sources WHERE source_name IS DISTINCT FROM %s", (path.name,))
+                prior_sources = set(cur.fetchall())
+                cur.execute("SELECT * FROM ingestion_runs")
+                prior_runs = set(cur.fetchall())
+
             cur.execute(
                 """
                 INSERT INTO data_sources (
@@ -301,8 +415,7 @@ def main():
                     None,
                     coverage_start,
                     coverage_end,
-                    "Synthetic freight data. BDI/BPI values are "
-                    "synthetic proxies, not historical Baltic Exchange data."
+                    source_notes
                 )
             )
 
@@ -321,8 +434,9 @@ def main():
 
             run_id = cur.fetchone()[0]
 
-        # Save the source and run before processing the data.
-        conn.commit()
+        # Regular imports retain failed audit rows. A replacement is atomic.
+        if not args.replace_existing:
+            conn.commit()
 
         attempted = 0
         try:
@@ -376,6 +490,9 @@ def main():
                         bpi_value = optional_decimal(
                             row, "bpi_proxy_value", payload, "bpi_value", record_id
                         )
+                        if calibrated:
+                            row["authoritative_rate_field"] = "freight_rate_usd_per_tonne"
+                            row["embedded_payload_role"] = "reviewed_generation_evidence"
 
                         cur.execute(
                             """
@@ -440,13 +557,29 @@ def main():
                                 bpi_value,
                                 clean_text(row.get("index_data_type"))
                                 or "synthetic_proxy_not_historical_observation",
-                                clean_text(row.get("extreme_flag")).lower()
-                                in ("true", "1", "yes"),
+                                parse_flag(row.get("extreme_flag"), record_id),
                                 clean_text(row.get("source_reference")) or None,
                                 clean_text(row.get("assumptions_notes")) or None,
                                 Jsonb(row),
                             ),
                         )
+                        if args.replace_existing:
+                            key = (date.fromisoformat(clean_text(row["assessment_date"])), record_id)
+                            expected[key] = (
+                                source_id, lane_id, clean_text(row["route_id"]), origin,
+                                destination, clean_text(row["commodity"]),
+                                clean_text(row["vessel_class"]),
+                                parse_decimal(row["freight_rate_usd_per_tonne"],
+                                              "freight_rate_usd_per_tonne", record_id),
+                                clean_text(row.get("rate_unit")) or None,
+                                route_distance, bdi_value, bpi_value, "synthetic",
+                                clean_text(row.get("index_data_type"))
+                                or "synthetic_proxy_not_historical_observation",
+                                parse_flag(row.get("extreme_flag"), record_id),
+                                clean_text(row.get("source_reference")) or None,
+                                clean_text(row.get("assumptions_notes")) or None,
+                                row,
+                            )
 
                 cur.execute(
                     """
@@ -474,10 +607,38 @@ def main():
                 cur.execute("SELECT count(*) FROM trade_lanes")
                 lanes = cur.fetchone()[0]
 
+                if args.replace_existing:
+                    if expected.keys() != keys or attempted != row_count:
+                        raise ValueError("CSV keys changed during the replacement.")
+                    if calibrated and hashlib.sha256(path.read_bytes()).hexdigest() != digest_csv:
+                        raise ValueError("Calibrated CSV changed during the replacement.")
+                    validate_replacement(cur, expected, previous, protected)
+                    cur.execute(
+                        "SELECT source_name, dataset_type, provenance_notes FROM data_sources WHERE source_id = %s",
+                        (source_id,),
+                    )
+                    if cur.fetchone() != (path.name, "synthetic", source_notes):
+                        raise ValueError("Freight source provenance did not match.")
+                    cur.execute("SELECT * FROM data_sources WHERE source_name IS DISTINCT FROM %s", (path.name,))
+                    if set(cur.fetchall()) != prior_sources:
+                        raise ValueError("Previous data sources changed during replacement.")
+                    cur.execute("SELECT * FROM ingestion_runs WHERE ingestion_run_id <> %s", (run_id,))
+                    if set(cur.fetchall()) != prior_runs:
+                        raise ValueError("Previous ingestion history changed during replacement.")
+                    cur.execute(
+                        "SELECT source_id, file_name, status, rows_read, rows_attempted FROM ingestion_runs WHERE ingestion_run_id = %s",
+                        (run_id,),
+                    )
+                    if cur.fetchone() != (source_id, path.name, "success", row_count, row_count):
+                        raise ValueError("Replacement ingestion history did not match.")
+                    print(f"Pre-commit validation passed for {row_count} freight records.")
+
             conn.commit()
 
         except Exception as error:
             conn.rollback()
+            if args.replace_existing:
+                raise
 
             with conn.cursor() as cur:
                 cur.execute(

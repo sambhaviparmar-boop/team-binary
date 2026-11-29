@@ -15,8 +15,7 @@
 - [`sql/validation_queries.sql`](sql/validation_queries.sql): existing SQL
   checks. The statements are SELECT/CTE queries; the complete file was not run
   as part of this package build.
-- [`index_source_validation_report.txt`](index_source_validation_report.txt):
-  existing output from local source-index validation, copied as-is.
+- The earlier report filename was consolidated into the byte-identical retained report above.
 
 ## Current database counts and check results
 

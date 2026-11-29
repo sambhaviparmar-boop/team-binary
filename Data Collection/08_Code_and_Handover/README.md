@@ -2,73 +2,66 @@
 
 ## Package contents
 
-- `scripts/` contains copies of the existing project configuration helper,
+- `scripts/` contains the active project configuration helper,
   ingestion scripts, and weekly index SQL/export assets.
 - The database schema, seed scripts, Compose configuration, validation scripts,
   SQL checks, and existing index validation output are in their numbered
   package folders.
-- Processed CSV copies are in `03_Processed_Data/`; raw datasets remain at the
-  repository `data/` paths listed in the source inventory.
+- The [source inventory](../02_Data_Sources/README.md) lists bundled inputs, processed files, and unavailable originals.
 - The local configuration is kept only in the repository-root `.env`;
   passwords and the database connection string are intentionally excluded
   from this handover package. Git ignores `.env*` files.
-
-Package code files are archival copies of repository files. For routine work,
-run the originals from the project root and review changes against the
-repository version before using a packaged copy.
 
 ## Prerequisites and setup
 
 1. Windows PowerShell, Docker Desktop with Compose v2, and Python 3.10+.
 2. From the project root, create and configure the single local environment
-   file using the settings documented in the root `README.md`:
+   file using the settings documented in the [Sprint 1 README](../README.md):
 
    ```powershell
    py -3 -m venv .venv
    .\.venv\Scripts\Activate.ps1
-   python -m pip install -r requirements.txt
+   python -m pip install "psycopg[binary]" python-dotenv pandas
    ```
 
 3. Start/check the local service:
 
    ```powershell
-   docker compose up -d
-   docker compose ps
+   docker compose --env-file .env -f "Data Collection/04_Database/docker-compose.yml" up -d
+   docker compose --env-file .env -f "Data Collection/04_Database/docker-compose.yml" ps
    ```
 
 4. On an empty database volume, Compose initializes the base schema. An
    existing volume is not recreated or migrated. Never use `docker compose
    down -v` or drop tables to prepare this submission.
 
-The root project [`README.md`](../../README.md) is the authoritative original
-project guide. Database setup details and the safe new-database recreation
+The [Sprint 1 README](../README.md) is the active project guide. Database setup details and the safe new-database recreation
 procedure are in [`04_Database/README.md`](../04_Database/README.md).
 
 ## Execution order for a fresh local development database
 
-Run from the original project root, not from inside this submission folder:
+Run from the repository root:
 
 1. Confirm a fresh/empty local development volume and bring up Compose.
-2. `python scripts/ingest_route_config.py --input data/route_configuration.csv`
-3. `python scripts/ingest_freight_csv.py --input data/FreightIQ_Freight_Forecasting_2021_2025_Reviewed.csv`
-4. `python scripts/ingest_brent_market.py`
-5. `python scripts/ingest_coal_trade_volumes.py`
+2. `python "Data Collection/08_Code_and_Handover/scripts/ingest_route_config.py" --input "Data Collection/05_Port_and_TradeLane/route_configuration.csv"`
+3. `python "Data Collection/08_Code_and_Handover/scripts/ingest_freight_csv.py" --input "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv"`
+4. `python "Data Collection/08_Code_and_Handover/scripts/ingest_brent_market.py"`
+5. `python "Data Collection/08_Code_and_Handover/scripts/ingest_coal_trade_volumes.py"`
 6. Review optional research seed/migration scripts before use. They are not
    necessary to recreate the recorded ingestion run and do not verify source
    values.
-7. Run validation only when intentional: `python scripts/validate_db.py`
+7. Run validation only when intentional: `python "Data Collection/06_Validation/scripts/validate_db.py"`
    appends check results to `validation_results`. It is not a read-only
    diagnostic.
 
-Input paths are resolved relative to the project root rather than the current
-working directory. Brent and coal importers check `data/` first and then the
+The explicit route and freight input paths are relative to the repository root. Brent and coal importers check `Data Collection/data/` first and then the
 bundled CSVs alongside the scripts. The bundled Brent/coal CSVs are exported or
 cleaned formats, which the importers recognize separately from the original
 raw inputs.
 
 The weekly index transformation can be generated with
-`python scripts/export_weekly_indices.py` when the three daily index source
-files exist under `data/indices/`. If they are absent, the script validates and
+`python "Data Collection/08_Code_and_Handover/scripts/export_weekly_indices.py"` when the three daily index source
+files exist under `Data Collection/data/indices/`. If they are absent, the script validates and
 reuses the packaged weekly file in `03_Processed_Data/`. Its SQL loader
 requires staging the CSV at the path expected by `\copy`, and inserts
 **derived, unverified** community data. Do not use this dataset to satisfy the
@@ -80,8 +73,7 @@ commands read-only.
 
 ## Environment template
 
-Create the repository-root `.env` using the settings documented in the root
-`README.md`. Replace sample values locally; do not commit or submit the
+Create the repository-root `.env` using the settings documented in the [Sprint 1 README](../README.md). Replace sample values locally; do not commit or submit the
 populated `.env`.
 
 ## Troubleshooting
@@ -92,10 +84,10 @@ populated `.env`.
   existed. Compose init scripts are run for an empty database directory only;
   review migrations rather than deleting the volume.
 - **Coal importer reports missing input:** it searches for
-  `data/india_coal_imports_data.csv` and then the bundled
-  `scripts/india_coal_imports_data.csv`.
+  `Data Collection/data/india_coal_imports_data.csv` and then the bundled
+  `Data Collection/08_Code_and_Handover/scripts/india_coal_imports_data.csv`.
 - **Index validator/exporter reports missing daily inputs:** place the
-  original BDI/BCI/BPI source files under `data/indices/`. Without those daily
+  original BDI/BCI/BPI source files under `Data Collection/data/indices/`. Without those daily
   files, validation uses the packaged weekly CSV and export reuses that
   existing weekly output.
 - **Index source validation does not make rows observed:** community source
@@ -107,13 +99,11 @@ populated `.env`.
 ## Handover notes
 
 - Project-level disposition and blockers are summarized in
-  [`SPRINT1_ACCEPTANCE_REPORT.md`](../../SPRINT1_ACCEPTANCE_REPORT.md).
+  [`SPRINT1_ACCEPTANCE_REPORT.md`](../SPRINT1_ACCEPTANCE_REPORT.md).
 - Existing recorded database counts: see the timestamped read-only snapshot
   and acceptance report.
 - Known blockers: official verified BDI/BCI/BPI observations, coal-unit and
   export-provenance confirmation, independent route/berth verification, and
   original repeat-ingestion logs.
-- No production credentials, `.env`, database dump, or large raw freight file
-  is included.
-- Software license: project code has an MIT license. Dataset redistribution
-  terms must be reviewed separately.
+- The checkout includes the calibrated CSV and an archived reviewed CSV. Keep database dumps and credentials outside Git.
+- See the [source inventory](../02_Data_Sources/README.md#license-and-handling-notes) for licensing status.

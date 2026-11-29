@@ -274,8 +274,4 @@ This example uses the historical test matrix. The saved model bundle loads local
 
 ## Team Binary contributors
 
-Team Binary credits everyone who contributed to FreightIQ, including work on research, data provenance, validation, documentation and project coordination. The names below are verified from the repository history. The complete team roster has not been confirmed in this checkout.
-
-- **Sambhavi Parmar**
-- **Prakash Kumar Gupta**
-- **Sumantra Singh** (`Sumant915`)
+Team Binary credits everyone who contributed to FreightIQ, including work on research, data provenance, validation, documentation and project coordination. 

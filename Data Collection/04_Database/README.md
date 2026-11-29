@@ -142,11 +142,11 @@ submission.
    tables, or replay schema into an existing installation without a reviewed
    migration plan.
 2. From the project root, create `.env` using the settings documented in the
-   root `README.md`. Keep credentials private; `.env*` files are ignored by
+   [Sprint 1 README](../README.md). Keep credentials private; `.env*` files are ignored by
    Git.
 3. Install Docker Compose v2 and the Python dependencies as described in
    [handover setup](../08_Code_and_Handover/README.md).
-4. Run `docker compose up -d` and wait for the service health check. Compose
+4. From the repository root, run `docker compose --env-file .env -f "Data Collection/04_Database/docker-compose.yml" up -d` and wait for the service health check. Compose
    mounts `001_schema.sql` into the initialization directory; the database
    image executes it only when initializing an empty data directory.
 5. After confirming the initialized schema, use the ingestion order in the
@@ -157,6 +157,5 @@ submission.
 7. Run validation only when prepared to persist validation records: the Python
    validation script inserts rows into `validation_results`.
 
-On the existing project database, `docker compose up -d` merely starts the
-service. It does not initialize/migrate an existing volume. Use a backup and
+Starting the Compose project that owns an initialized volume does not migrate it. Verify the existing project and endpoint before using workspace Compose. Use a backup and
 explicit migration procedure before any schema change.

@@ -25,36 +25,34 @@ datasets; check each publisher's terms before sharing data externally.
 
 ## Raw-data inventory
 
-The raw files remain in the repository's `data/` directory; they are not
-duplicated in this submission. Paths below are relative to the project root.
-The large freight input is deliberately referenced rather than copied.
+The table links to packaged files and identifies unavailable source originals separately.
 
 | Repository path | Role / coverage | Classification and caveat |
 |---|---|---|
-| [`data/FreightIQ_Freight_Forecasting_2021_2025_Reviewed.csv`](../../data/FreightIQ_Freight_Forecasting_2021_2025_Reviewed.csv) | Freight scenario source, 2021–2025 | Synthetic; includes BDI/BPI proxy columns. |
-| [`data/route_configuration.csv`](../../data/route_configuration.csv) | Candidate route / vessel / cargo scenarios | Assumed coordinates; derived distances; no verified direct fixture evidence. A copy is included in `05_Port_and_TradeLane/`. |
-| [`data/brent_daily.csv`](../../data/brent_daily.csv) | Brent local CSV mirror | 2021–2025; underlying EIA series URL does not establish mirror lineage. |
-| [`data/india_coal_imports_data.csv`](../../data/india_coal_imports_data.csv) | Monthly India import matrix | Raw source for the cleaned 2021–2025 Australia subset; unit/export lineage unresolved. |
-| [`data/india_australia_coal_imports_2021_2025_clean.csv`](../../data/india_australia_coal_imports_2021_2025_clean.csv) | Cleaned Australia-to-India subset | 300 rows; apparent unit inferred as million tonnes; copy included in `03_Processed_Data/`. |
-| [`data/Import-of-Coal-and-Coke-last-ten-years-2.pdf`](../../data/Import-of-Coal-and-Coke-last-ten-years-2.pdf) | National India annual reference | FY 2015-16–2024-25; million tonnes; not origin- or port-specific. |
-| [`data/india_coal_imports_reference_annual_fy_2015_2025.csv`](../../data/india_coal_imports_reference_annual_fy_2015_2025.csv) | Annual reference extracted/cleaned from PDF | 10 annual rows; national-only reference. |
-| [`data/Month-wise-Coal-and-Coal-Products-Import.csv`](../../data/Month-wise-Coal-and-Coal-Products-Import.csv) | Monthly quality-check reference | Incomplete source/unit metadata; reported zeroes retained. |
-| [`data/Top-10-Countries-wise-Coal-Import.csv`](../../data/Top-10-Countries-wise-Coal-Import.csv) | Country ranking reference | 10 rows; publisher and reporting year unknown. |
-| [`data/Top-10-Countries-wise-Coal-Import_cleaned.csv`](../../data/Top-10-Countries-wise-Coal-Import_cleaned.csv) | Cleaned country ranking | Still an unverified reference; copy included in `03_Processed_Data/`. |
-| [`data/TradeData_10_23_2026_16_1_45.csv`](../../data/TradeData_10_23_2026_16_1_45.csv) | 2026 monthly trade export | World partner; kg; 7 rows; not Australia-specific. |
-| [`data/TradeData_10_23_2026_16_1_45_cleaned.csv`](../../data/TradeData_10_23_2026_16_1_45_cleaned.csv) | Cleaned 2026 World reference | Copy included in `03_Processed_Data/`; not model-period Australian imports. |
-| [`data/TradeData_10_23_2026_16_2_5.csv`](../../data/TradeData_10_23_2026_16_2_5.csv) | Earlier World trade export | 12 rows; kg; partner World; source URL not verified. |
-| [`data/indices/bdiy_historical.csv`](../../data/indices/bdiy_historical.csv) | Community BDI daily input | Source/provider lineage not independently verified. |
-| [`data/indices/cape_historical.csv`](../../data/indices/cape_historical.csv) | Community BCI daily input | Source/provider lineage not independently verified. |
-| [`data/indices/panama_historical.csv`](../../data/indices/panama_historical.csv) | Community BPI daily input | Source/provider lineage not independently verified. |
-| [`data/indices/weekly_indices_2021_2025.csv`](../../data/indices/weekly_indices_2021_2025.csv) | Derived weekly index output | 771 rows; copy included in `03_Processed_Data/`; not official verified observations. |
-| [`data/indices/validation_report.txt`](../../data/indices/validation_report.txt) | Existing index preprocessing output | Existing terminal-style output copied to `06_Validation/index_source_validation_report.txt`. |
+| [`../08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv`](../08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv) | Freight scenario source, 2021–2025 | Canonical Sprint 1 and Sprint 2 synthetic rates; includes synthetic BDI/BPI proxies. |
+| [`route_configuration.csv`](../05_Port_and_TradeLane/route_configuration.csv) | Candidate route / vessel / cargo scenarios | Assumed coordinates; derived distances; no verified direct fixture evidence. A copy is included in `05_Port_and_TradeLane/`. |
+| [`brent_daily.csv`](../08_Code_and_Handover/scripts/brent_daily.csv) | Brent local CSV mirror | 2021–2025; underlying EIA series URL does not establish mirror lineage. |
+| [`india_coal_imports_data.csv`](../08_Code_and_Handover/scripts/india_coal_imports_data.csv) | Monthly India import matrix | Raw source for the cleaned 2021–2025 Australia subset; unit/export lineage unresolved. |
+| [`india_australia_coal_imports_2021_2025_clean.csv`](../03_Processed_Data/india_australia_coal_imports_2021_2025_clean.csv) | Cleaned Australia-to-India subset | 300 rows; apparent unit inferred as million tonnes; copy included in `03_Processed_Data/`. |
+| `Import-of-Coal-and-Coke-last-ten-years-2.pdf` (unavailable in this checkout) | National India annual reference | FY 2015-16–2024-25; million tonnes; not origin- or port-specific. |
+| `india_coal_imports_reference_annual_fy_2015_2025.csv` (unavailable in this checkout) | Annual reference extracted/cleaned from PDF | 10 annual rows; national-only reference. |
+| `Month-wise-Coal-and-Coal-Products-Import.csv` (unavailable in this checkout) | Monthly quality-check reference | Incomplete source/unit metadata; reported zeroes retained. |
+| `Top-10-Countries-wise-Coal-Import.csv` (unavailable in this checkout) | Country ranking reference | 10 rows; publisher and reporting year unknown. |
+| [`Top-10-Countries-wise-Coal-Import_cleaned.csv`](../03_Processed_Data/Top-10-Countries-wise-Coal-Import_cleaned.csv) | Cleaned country ranking | Still an unverified reference; copy included in `03_Processed_Data/`. |
+| `TradeData_10_23_2026_16_1_45.csv` (unavailable in this checkout) | 2026 monthly trade export | World partner; kg; 7 rows; not Australia-specific. |
+| [`TradeData_10_23_2026_16_1_45_cleaned.csv`](../03_Processed_Data/TradeData_10_23_2026_16_1_45_cleaned.csv) | Cleaned 2026 World reference | Copy included in `03_Processed_Data/`; not model-period Australian imports. |
+| `TradeData_10_23_2026_16_2_5.csv` (unavailable in this checkout) | Earlier World trade export | 12 rows; kg; partner World; source URL not verified. |
+| `bdiy_historical.csv` (unavailable in this checkout) | Community BDI daily input | Source/provider lineage not independently verified. |
+| `cape_historical.csv` (unavailable in this checkout) | Community BCI daily input | Source/provider lineage not independently verified. |
+| `panama_historical.csv` (unavailable in this checkout) | Community BPI daily input | Source/provider lineage not independently verified. |
+| [`weekly_indices_2021_2025.csv`](../03_Processed_Data/weekly_indices_2021_2025.csv) | Derived weekly index output | 771 rows; copy included in `03_Processed_Data/`; not official verified observations. |
+| [`index_source_validation_report_latest.txt`](../06_Validation/index_source_validation_report_latest.txt) | Existing index preprocessing output | Existing terminal-style output copied to `06_Validation/index_source_validation_report.txt`. |
+
+The [reviewed freight CSV](../07_Test_Evidence/historical_inputs/FreightIQ_Freight_Forecasting_2021_2025_Reviewed.csv) shares the canonical dataset`s 14,608 keys and preserves the original synthetic rates.
 
 ## License and handling notes
 
-- Repository code carries the project's [MIT license](../../LICENSE). This does
-  not automatically license the datasets or grant rights to redistribute
-  government, community, or third-party source files.
+- The historical handover describes an MIT license for the code, but this checkout has no LICENSE file. Verify code and dataset terms from the original sources.
 - The database source register contains publisher URLs, unit/frequency notes,
   and provenance statements for the ten registered sources where available.
 - Files with unknown publisher, license, query/export provenance, or period

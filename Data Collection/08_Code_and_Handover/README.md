@@ -14,14 +14,14 @@
 
 ## Prerequisites and setup
 
-1. Windows PowerShell, Docker Desktop with Compose v2, and Python 3.10+.
-2. From the project root, create and configure the single local environment
-   file using the settings documented in the [Sprint 1 README](../README.md):
+1. Windows PowerShell, Docker Desktop with Compose v2, and Python 3.13.
+2. Create the root `.env` using the [Sprint 1 settings](../README.md) and
+   install the dependencies from the project root.
 
    ```powershell
-   py -3 -m venv .venv
+   python -m venv .venv
    .\.venv\Scripts\Activate.ps1
-   python -m pip install "psycopg[binary]" python-dotenv pandas
+   python -m pip install -r requirements.txt
    ```
 
 3. Start/check the local service:

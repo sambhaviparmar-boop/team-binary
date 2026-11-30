@@ -4,7 +4,7 @@
 
 Built by **Team Binary** under **EPAM CoE**.
 
-![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![TimescaleDB](https://img.shields.io/badge/TimescaleDB-time%20series-FDB515)
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
@@ -198,28 +198,28 @@ The database and CSV match across all 14,608 keys and all 19 non-metadata column
 
 ## Installation and execution
 
-Use Git, Python 3.10 or later, and Docker Engine or Docker Desktop with Compose v2 for a new local database. Run the following from the repository root. The project uses direct dependency installation and has no dependency lockfile.
+Use Git and Python 3.13. To create a local database, use Docker Engine or Docker Desktop with Compose v2. Install the pinned project dependencies from the repository root.
 
 ```powershell
 git clone --branch fix/calibrated-freight-data https://github.com/sambhaviparmar-boop/team-binary.git
 cd team-binary
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install "psycopg[binary]" python-dotenv pandas numpy matplotlib seaborn jupyterlab pyarrow joblib "lightgbm==4.6.0" scikit-learn scipy
+python -m pip install -r requirements.txt
 ```
 
-On macOS or Linux, activate the environment with `source .venv/bin/activate`. LightGBM 4.6.0 was used to verify inference from the saved bundle.
+On macOS or Linux, activate the environment with `source .venv/bin/activate`. Select this environment's Python interpreter when opening the notebooks in your IDE.
 
 ### Configure PostgreSQL
 
-For a fresh local Compose instance, create an ignored `.env` in the repository root. Replace the placeholders with local credentials. URL-encode the password component of the connection URL where required.
+Create a local `.env` in the repository root using your own credentials. Git ignores this file. Set `DATABASE_URL` for Python and set `POSTGRES_PASSWORD` if you use the repository's Compose setup. URL-encode the username and password components in the connection URL where required.
 
 ```dotenv
 POSTGRES_PASSWORD=your-unique-local-password
 DATABASE_URL=postgresql://freightiq:URL-ENCODED-PASSWORD@127.0.0.1:5433/freightiq
 ```
 
-Compose maps host port **5433** to container port **5432**. For an already populated database, set `DATABASE_URL` for that instance and skip initialization and ingestion. A database user with read access to `freight_observations` and `data_sources` is sufficient for the notebook loader.
+The repository's Compose setup maps host port **5433** to container port **5432**. If your existing database listens on **5432**, use **5432** in `DATABASE_URL` and skip initialization and ingestion. The shared Python loader resolves the root `.env` from its source path, independent of the working directory. An explicitly configured environment variable takes precedence. A database user with read access to `freight_observations` and `data_sources` is sufficient for the notebook loader.
 
 ### Initialize and populate a fresh development database
 
@@ -248,7 +248,7 @@ Get-Content -Raw -LiteralPath "Data Collection/06_Validation/sql/validation_quer
 python -m jupyterlab
 ```
 
-Open [feature engineering](FreightForcasting/03_FeatureEngineering.ipynb) from within the checkout. Run its cells through the creation of `X_test`. Skip the Parquet and manifest export cells to preserve existing artifacts. In a new notebook cell, run:
+Open [feature engineering](FreightForcasting/03_FeatureEngineering.ipynb) from within the checkout. Run its cells through the creation of `X_test`, or run the entire notebook to verify the in-memory results against the existing Parquet files. In a new notebook cell, run:
 
 ```python
 from FreightForcasting.forecast_inference import ForecastInference

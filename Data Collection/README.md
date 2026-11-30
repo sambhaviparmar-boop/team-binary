@@ -115,19 +115,17 @@ Then paste SQL statements at the `freightiq=#` prompt and exit with `\q`.
 ## Optional ingestion and Python checks
 
 Python is not required for the SQL queries. To run the included scripts, use
-Python 3.10 or later and install their dependencies in a virtual environment:
+Python 3.13 and install the project dependencies from the repository root:
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install "psycopg[binary]" python-dotenv pandas
+python -m pip install -r requirements.txt
 ```
 
-The repository does not include a dependency lockfile or a root-level
-`requirements.txt`. Before running the scripts, make sure `DATABASE_URL` from
-the root `.env` is exported in the current shell; the scripts read it through
-`08_Code_and_Handover/scripts/db_config.py`. Run commands from the repository
-root. The active scripts are under `08_Code_and_Handover/scripts/`:
+The scripts load `DATABASE_URL` from the repository-root `.env` through
+`08_Code_and_Handover/scripts/db_config.py`. A value already set in the shell
+takes precedence. Run the following commands from the repository root.
 
 ```sh
 python "Data Collection/08_Code_and_Handover/scripts/ingest_route_config.py" \
@@ -227,10 +225,8 @@ The workspace Compose example uses port 5433. URL-encode credentials and
 keep them out of notebooks, terminal output, and Git. A database account with
 read access to `freight_observations` and `data_sources` is sufficient.
 
-Use the existing Sprint 2 notebook environment with `pandas`, `numpy`,
-`matplotlib`, and `seaborn`. The loader also needs `psycopg[binary]` and
-`python-dotenv`. Inference needs `joblib`, `lightgbm`, and `scikit-learn`.
-Use `pyarrow` when reading the saved Parquet files for comparison.
+Use the Python 3.13 environment installed from the root `requirements.txt`
+as the notebook kernel.
 
 Open the dataset inspection, EDA, or feature engineering notebook from
 within the checkout. The input cell reads the 21-column calibrated snapshot

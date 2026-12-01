@@ -73,6 +73,8 @@ flowchart LR
 
 ## Dataset and provenance
 
+The Capesize integration adds four synthetic daily series for Hay Point to Paradip and Visakhapatnam. The expanded snapshot contains 21,912 records across 12 scenarios from 2021 through 2025. The table below describes the original canonical input. The separate Capesize CSV carries research provenance, assumed cargo and shared BDI/BPI proxies. [Capesize integration report](CAPESIZE_INTEGRATION_REPORT.md) · [Research dataset](Data%20Collection/08_Code_and_Handover/scripts/capesize/README.md)
+
 | Attribute | Canonical freight snapshot |
 |---|---|
 | Date coverage | Daily, January 1, 2021 through December 31, 2025 |
@@ -89,6 +91,8 @@ flowchart LR
 The [canonical calibrated CSV](Data%20Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv) is the freight ingestion and parity reference. The [archived reviewed CSV](Data%20Collection/07_Test_Evidence/historical_inputs/FreightIQ_Freight_Forecasting_2021_2025_Reviewed.csv) preserves pre-calibration rates and historical lineage. The calibrated rate is authoritative for modeling. The embedded raw payload retains the reviewed generation data. [Source inventory](Data%20Collection/02_Data_Sources/README.md)
 
 ## End-to-end forecasting pipeline
+
+The expanded pipeline reads both freight sources with source-specific validation and trains at 30 and 60 days. It retains the original 30-feature ordering. The workflow below also describes the original Sprint 2 notebook and its 1–60 day reference artifacts.
 
 ```mermaid
 flowchart TD
@@ -136,7 +140,7 @@ Both assessment date and target date must fall within the respective train, vali
 | `test.parquet` | 2025 | 160,560 |
 | `full_long.parquet` | 2021–2025 | 861,840 |
 
-## Actual evaluation results
+## Original Sprint 2 evaluation results
 
 ### 2025 historical holdout
 
@@ -162,9 +166,9 @@ Earlier folds missed the 80% coverage target across all three horizons. The 2025
 
 ## Database-to-ML integration
 
-[`freight_data.py`](FreightForcasting/freight_data.py) reuses the Sprint 1 database configuration and filters for the canonical synthetic source using a parameterized query inside a read-only transaction. It returns the existing 21-column DataFrame contract in chronological key order, with the original reviewed payload available for inspection. It rejects duplicates, incomplete daily series and invalid values. Connection and validation failures stop execution.
+The read-only loader returns the chronological 21-column DataFrame for the canonical source and the Capesize source when present. It validates the original reviewed-generation payload and the Capesize research payload according to their sources, and rejects duplicate keys, incomplete scenarios and invalid values. Pass `require_capesize=True` to require all 12 scenarios. [Database loader](FreightForcasting/freight_data.py)
 
-The database and CSV match across all 14,608 keys and all 19 non-metadata columns. `source_id` and `imported_at` reflect the live import. [`forecast_inference.py`](FreightForcasting/forecast_inference.py) takes engineered features in memory and applies the persisted models and calibration. It does not open a database connection.
+The original 14,608 database observations retain their pre-Capesize fingerprint. The 7,304 Capesize records match the research CSV after resolving the source and lane IDs and storing import provenance. Inference accepts ordered features in memory and applies the saved models and calibration. [Inference pipeline](FreightForcasting/forecast_inference.py)
 
 ## Repository layout
 
@@ -201,7 +205,7 @@ The database and CSV match across all 14,608 keys and all 19 non-metadata column
 Use Git and Python 3.13. To create a local database, use Docker Engine or Docker Desktop with Compose v2. Install the pinned project dependencies from the repository root.
 
 ```powershell
-git clone --branch fix/calibrated-freight-data https://github.com/sambhaviparmar-boop/team-binary.git
+git clone https://github.com/sambhaviparmar-boop/team-binary.git
 cd team-binary
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -242,31 +246,27 @@ Get-Content -Raw -LiteralPath "Data Collection/06_Validation/sql/validation_quer
   docker compose --env-file .env -f "Data Collection/04_Database/docker-compose.yml" exec -T timescaledb psql -X -v ON_ERROR_STOP=1 -U freightiq -d freightiq
 ```
 
-### Run historical inference with the saved models
-
-```powershell
-python -m jupyterlab
-```
-
-Open [feature engineering](FreightForcasting/03_FeatureEngineering.ipynb) from within the checkout. Run its cells through the creation of `X_test`, or run the entire notebook to verify the in-memory results against the existing Parquet files. In a new notebook cell, run:
+### Run historical Capesize inference
 
 ```python
-from FreightForcasting.forecast_inference import ForecastInference
+from FreightForcasting.forecast_inference import CAPESIZE_MODEL_PATH, ForecastInference
+from FreightForcasting.freight_data import load_freight_observations
 
-model = ForecastInference()
-features = X_test.loc[:, list(model.feature_columns)]
-predictions = model.predict(features)
-display(predictions.head())
+observations = load_freight_observations(require_capesize=True)
+forecasts = ForecastInference(CAPESIZE_MODEL_PATH).predict_history(observations, "2025-09-01")
+print(forecasts.loc[forecasts["vessel_class"].eq("Capesize")])
 ```
 
-This example uses the historical test matrix. The saved model bundle loads locally and returns predictions in memory. [FinalModelTraining.ipynb](FreightForcasting/FinalModelTraining.ipynb) documents the original fitting and export workflow and contains cells that retrain models and overwrite artifacts if executed.
+The example uses a historical origin and returns 30- and 60-day Q10, Q50 and Q90 values in USD/DMT. The expanded bundle automatically loads its vessel and horizon calibration artifact. Pass `use_vessel_calibration=False` to reproduce the pooled intervals. Run `python -m FreightForcasting.verify_capesize` to check the saved bundle against the database. The legacy bundle remains available through `ForecastInference()`. [Capesize integration and calibration results](CAPESIZE_INTEGRATION_REPORT.md)
+
+For local milestone verification, use the existing `feat/capesize-integration` checkout and the read-only audit commands in the integration report. The previously inspected 2025 synthetic test set showed Capesize interval overcoverage of 94.63% at 30 days and 92.13% at 60 days against the 80% target. Commercial forecast accuracy and vessel eligibility require separate validation. [Audit and reproduction](CAPESIZE_INTEGRATION_REPORT.md)
 
 ## Current limitations and roadmap
 
 | Current limitation | Proposed next step |
 |---|---|
 | The loader validates a fixed 2021–2025 snapshot. The notebook workflow builds historical features and labels. | Build a point-in-time feature pipeline for live as-of dates and monitor freshness and schema drift. |
-| Historical results are based on synthetic scenarios with eight series. Backtest coverage varies substantially by year and horizon. | Evaluate on verified freight histories, test other routes and vessel segments, and monitor calibration and error drift. |
+| Historical results are based on synthetic scenarios. Backtest coverage varies substantially by year and horizon. | Evaluate on verified freight histories, test other routes and vessel segments, and monitor calibration and error drift. |
 | Port, berth and distance references contain assumptions and incomplete verification. | Verify operational constraints, source metadata and route distances before using them for planning. |
 | Risk/reward files are historical analytical exports. Their probabilities and signals are heuristic. | Validate decision rules against observed outcomes and define review thresholds for chartering users. |
 | Vessel selection and optimization are outside the implemented pipeline. | Develop a separate optimizer using verified vessel capacity, draft and berth constraints, route economics and cost objectives. |

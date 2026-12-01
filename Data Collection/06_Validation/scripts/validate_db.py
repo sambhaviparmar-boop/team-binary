@@ -1,4 +1,5 @@
-﻿
+﻿import argparse
+import csv
 import sys
 from pathlib import Path
 
@@ -10,7 +11,7 @@ sys.path.insert(
 )
 from db_config import get_database_url  # type: ignore[reportMissingImports]
 
-DB_URL = get_database_url()
+from capesize.generate_capesize_data import CANONICAL, load_config
 
 SOURCE_NAME = "BDI BCI BPI weekly historical indices - community dataset"
 
@@ -21,6 +22,17 @@ checks = [
             SELECT assessment_date, record_id FROM freight_observations
             GROUP BY assessment_date, record_id HAVING count(*) > 1
         ) x
+    """),
+    ("freight_scenario_count", """
+        SELECT count(*) FROM (
+            SELECT DISTINCT route_id, vessel_class, commodity FROM freight_observations
+        ) x
+    """),
+    ("freight_foreign_key_orphans", """
+        SELECT count(*) FROM freight_observations f
+        LEFT JOIN trade_lanes l ON l.lane_id = f.lane_id
+        LEFT JOIN data_sources s ON s.source_id = f.source_id
+        WHERE l.lane_id IS NULL OR s.source_id IS NULL
     """),
     ("nonpositive_rates", """
         SELECT count(*) FROM freight_observations
@@ -55,12 +67,10 @@ checks = [
 ]
 
 expected_values = {
-    "freight_row_count": "14608",
     "duplicate_date_record_ids": "0",
     "nonpositive_rates": "0",
     "rows_missing_port_names": "0",
     "required_destination_ports_present": "3",
-    "candidate_lanes_count": "10",
     "community_derived_index_rows": "771",
     "community_derived_index_nonpositive_values": "0",
     "approved_observed_index_rows": (
@@ -71,8 +81,9 @@ expected_values = {
 
 
 # Classify each database check using its established expected values.
-def get_status(name, value):
+def get_status(name, value, expected):
     zero_checks = {
+        "freight_foreign_key_orphans",
         "duplicate_date_record_ids",
         "nonpositive_rates",
         "rows_missing_port_names",
@@ -81,16 +92,16 @@ def get_status(name, value):
     if name in zero_checks:
         return "passed" if value == 0 else "failed"
 
-    expected = {
-        "freight_row_count": (14608, "warning"),
+    if name in ("freight_row_count", "freight_scenario_count", "candidate_lanes_count"):
+        return "passed" if value == int(expected[name]) else "failed"
+    thresholds = {
         "required_destination_ports_present": (3, "failed"),
-        "candidate_lanes_count": (10, "warning"),
         "community_derived_index_rows": (771, "warning"),
     }
     if name == "approved_observed_index_rows":
         return "blocked" if value == 0 else "warning"
-    if name in expected:
-        target, mismatch = expected[name]
+    if name in thresholds:
+        target, mismatch = thresholds[name]
         return "passed" if value == target else mismatch
     return "warning"
 
@@ -119,10 +130,27 @@ def get_evidence(name, value):
 
 # Run all database checks, save results, and print coverage summaries.
 def main():
+    parser = argparse.ArgumentParser(description="Validate Sprint 1 database coverage and provenance.")
+    parser.add_argument("--expect-capesize", action="store_true", help="Validate the expanded Capesize profile.")
+    parser.add_argument("--read-only", action="store_true", help="Print checks without persisting validation results.")
+    args = parser.parse_args()
+    with CANONICAL.open(encoding="utf-8", newline="") as handle:
+        original = list(csv.DictReader(handle))
+    original_scenarios = {(row["route_id"], row["vessel_class"], row["commodity"]) for row in original}
+    days = len({row["assessment_date"] for row in original})
+    scenarios = load_config()["scenarios"] if args.expect_capesize else []
+    expected = {
+        **expected_values,
+        "freight_row_count": len(original) + len(scenarios) * days,
+        "freight_scenario_count": len(original_scenarios) + len(scenarios),
+        "candidate_lanes_count": 10 + sum(scenario["lane_id"] is None for scenario in scenarios),
+        "freight_foreign_key_orphans": 0,
+    }
     validation_results = []
-
-    with psycopg.connect(DB_URL) as conn:
+    with psycopg.connect(get_database_url()) as conn:
         with conn.cursor() as cur:
+            if args.read_only:
+                cur.execute("SET TRANSACTION READ ONLY")
             # Run validation checks and prepare their results.
             for name, sql in checks:
                 if name.startswith("community_derived_index_"):
@@ -131,8 +159,8 @@ def main():
                     cur.execute(sql)
 
                 value = cur.fetchone()[0]
-                status = get_status(name, value)
-                expected = expected_values.get(name)
+                status = get_status(name, value, expected)
+                target = expected.get(name)
                 evidence = get_evidence(name, value)
 
                 print(f"{name}: {value} [{status.upper()}]")
@@ -141,30 +169,31 @@ def main():
                         name,
                         status,
                         str(value),
-                        expected,
+                        str(target) if target is not None else None,
                         evidence,
                     )
                 )
 
-            # Persist results from this validation run.
-            cur.executemany(
-                """
-                INSERT INTO validation_results (
-                    check_name,
-                    status,
-                    observed_value,
-                    expected_value,
-                    evidence
+            if not args.read_only:
+                # Persist results from this validation run.
+                cur.executemany(
+                    """
+                    INSERT INTO validation_results (
+                        check_name,
+                        status,
+                        observed_value,
+                        expected_value,
+                        evidence
+                    )
+                    VALUES (%s, %s, %s, %s, %s)
+                    """,
+                    validation_results,
                 )
-                VALUES (%s, %s, %s, %s, %s)
-                """,
-                validation_results,
-            )
 
-            print(
-                f"\nSaved {len(validation_results)} validation "
-                "results to validation_results."
-            )
+                print(
+                    f"\nSaved {len(validation_results)} validation "
+                    "results to validation_results."
+                )
 
             # Community-derived historical index coverage.
             cur.execute(
@@ -222,7 +251,8 @@ def main():
 
             print("\nFreight date coverage:", cur.fetchone())
 
-        # The context manager commits inserts on successful exit.
+    if any(result[1] == "failed" for result in validation_results):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

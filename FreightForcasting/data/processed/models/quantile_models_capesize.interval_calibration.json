@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "model_sha256": "8983db1f97a323783de41c25e136912e8c2e65641d748af981a5764606cee7c6",
+  "method": "One-sided conformal order statistics by vessel and horizon, with no upper-bound contraction versus pooled inference",
+  "calibration_period": [
+    "2024-07-01",
+    "2024-12-31"
+  ],
+  "tail_error": 0.1,
+  "fallback": "Pooled horizon offsets for other vessel classes or insufficient calibration groups",
+  "vessel_offsets": {
+    "Capesize": {
+      "30": {
+        "lower": 0.4260302203009747,
+        "upper": -0.9601540988789843,
+        "unconstrained_upper": -8.320240652416349,
+        "rows": 616,
+        "origin_dates": 154,
+        "scenarios": 4
+      },
+      "60": {
+        "lower": 0.7620814868970385,
+        "upper": -0.7168479870296132,
+        "unconstrained_upper": -8.497233652416348,
+        "rows": 496,
+        "origin_dates": 124,
+        "scenarios": 4
+      }
+    }
+  }
+}

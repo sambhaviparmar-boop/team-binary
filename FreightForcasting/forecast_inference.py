@@ -1,5 +1,7 @@
 """Run the saved Sprint 2 quantile models on already-engineered inputs."""
 
+import hashlib
+import json
 from pathlib import Path
 
 import joblib
@@ -8,6 +10,7 @@ import pandas as pd
 
 
 MODEL_PATH = Path(__file__).resolve().parent / "data" / "processed" / "models" / "quantile_models.joblib"
+CAPESIZE_MODEL_PATH = MODEL_PATH.parent / "quantile_models_capesize.joblib"
 CATEGORICAL_FEATURES = ["route_id", "vessel_class", "commodity"]
 QUANTILES = (("q10_model", 0.10), ("q50_model", 0.50), ("q90_model", 0.90))
 
@@ -15,18 +18,21 @@ QUANTILES = (("q10_model", 0.10), ("q50_model", 0.50), ("q90_model", 0.90))
 class ForecastInference:
     """Load the trusted repository model bundle once and reuse it for inference."""
 
-    def __init__(self, model_path=MODEL_PATH):
+    def __init__(self, model_path=MODEL_PATH, *, use_vessel_calibration=True):
+        model_path = Path(model_path)
         self._bundle = joblib.load(model_path)
         self.feature_columns = tuple(self._bundle["feature_cols"])
         self._models = [self._bundle[name] for name, _ in QUANTILES]
         self._offsets = self._bundle["cqr_offsets"]
+        self.horizons = tuple(self._bundle.get("horizons", range(1, 61)))
+        self._rate_floor = self._bundle.get("rate_floor")
         if (
             len(self.feature_columns) != 30
             or len(set(self.feature_columns)) != 30
             or "horizon" not in self.feature_columns
             or self._bundle["categorical_features"] != CATEGORICAL_FEATURES
             or not set(CATEGORICAL_FEATURES).issubset(self.feature_columns)
-            or set(self._offsets) != set(range(1, 61))
+            or set(self._offsets) != set(self.horizons)
             or not np.isfinite(list(self._offsets.values())).all()
         ):
             raise ValueError("The model bundle does not match the Sprint 2 inference contract.")
@@ -42,8 +48,29 @@ class ForecastInference:
         if reference_categories is None or len(reference_categories) != len(CATEGORICAL_FEATURES):
             raise ValueError("The saved models are missing their categorical levels.")
         self._categories = dict(zip(CATEGORICAL_FEATURES, reference_categories))
+        self._vessel_offsets = {}
+        calibration_path = model_path.with_suffix(".interval_calibration.json")
+        if use_vessel_calibration and calibration_path.is_file():
+            self._vessel_offsets = self._load_vessel_offsets(model_path, calibration_path)
 
-    def predict(self, features):
+    def _load_vessel_offsets(self, model_path, calibration_path):
+        calibration = json.loads(calibration_path.read_text(encoding="utf-8"))
+        if (calibration["version"] != 1
+                or calibration["model_sha256"] != hashlib.sha256(model_path.read_bytes()).hexdigest()):
+            raise ValueError("Interval calibration does not match the saved model bundle.")
+        offsets = {}
+        for vessel, horizons in calibration["vessel_offsets"].items():
+            if vessel not in self._categories["vessel_class"]:
+                raise ValueError(f"Unsupported vessel in interval calibration: {vessel}.")
+            for horizon_key, tails in horizons.items():
+                horizon = int(horizon_key)
+                lower, upper = tails["lower"], tails["upper"]
+                if horizon not in self._offsets or not np.isfinite([lower, upper]).all():
+                    raise ValueError(f"Invalid interval calibration for {vessel}, horizon {horizon}.")
+                offsets[vessel, horizon] = (lower, upper)
+        return offsets
+
+    def predict(self, features, *, include_diagnostics=False):
         """Predict from features available at the assessment date, with no target column.
 
         The caller is responsible for the point-in-time cutoff. Historical features
@@ -73,18 +100,53 @@ class ForecastInference:
             not pd.api.types.is_integer_dtype(features["horizon"])
             or not features["horizon"].isin(self._offsets).all()
         ):
-            raise ValueError("Forecast horizons must be integers from 1 to 60 days.")
+            raise ValueError(f"Forecast horizons must be integers supported by this bundle: {self.horizons}.")
 
-        raw = np.sort(np.column_stack([model.predict(features) for model in self._models]), axis=1)
-        adjustment = features["horizon"].map(self._offsets).to_numpy(dtype=float)
+        predictions = np.column_stack([model.predict(features) for model in self._models])
+        if not np.isfinite(predictions).all():
+            raise ValueError("Models returned nonfinite rates.")
+        crossing = (np.diff(predictions, axis=1) < 0).any(axis=1)
+        raw = np.sort(predictions, axis=1)
+        if self._rate_floor is not None:
+            raw = np.maximum(raw, self._rate_floor)
+        pooled = features["horizon"].map(self._offsets).to_numpy(dtype=float)
+        lower_adjustment, upper_adjustment = pooled.copy(), pooled.copy()
+        for (vessel, horizon), (lower_offset, upper_offset) in self._vessel_offsets.items():
+            mask = (features["vessel_class"].eq(vessel) & features["horizon"].eq(horizon)).to_numpy()
+            lower_adjustment[mask] = lower_offset
+            upper_adjustment[mask] = upper_offset
         low, median, high = raw.T
-        return pd.DataFrame(
+        result = pd.DataFrame(
             {
                 "q10_raw": low,
                 "q50_pred": median,
                 "q90_raw": high,
-                "q10_cal": np.minimum(low - adjustment, median),
-                "q90_cal": np.maximum(high + adjustment, median),
+                "q10_cal": np.minimum(low - lower_adjustment, median),
+                "q90_cal": np.maximum(high + upper_adjustment, median),
             },
             index=features.index,
         )
+        if self._rate_floor is not None:
+            result["q10_cal"] = result["q10_cal"].clip(lower=self._rate_floor)
+        if include_diagnostics:
+            result["raw_crossing"] = crossing
+        return result
+
+    def predict_history(self, observations, origin_date):
+        """Build point-in-time features and report dated historical forecasts."""
+        from FreightForcasting.freight_features import FEATURE_COLUMNS, build_features, model_features
+
+        origin = pd.Timestamp(origin_date)
+        dated = pd.to_datetime(observations["assessment_date"])
+        snapshot = build_features(observations.loc[dated <= origin])
+        selected = snapshot[snapshot["assessment_date"].eq(origin) & snapshot["lag_30"].notna()]
+        if selected.empty:
+            raise ValueError("Historical origin is missing or has insufficient feature history.")
+        if tuple(self.feature_columns) != FEATURE_COLUMNS:
+            raise ValueError("The model bundle uses a different feature contract.")
+        frame = selected.loc[selected.index.repeat(len(self.horizons))].reset_index(drop=True)
+        frame["horizon"] = np.tile(self.horizons, len(selected))
+        frame["target_date"] = origin + pd.to_timedelta(frame["horizon"], unit="D")
+        forecast = self.predict(model_features(frame, self._categories))
+        metadata = frame[["assessment_date", "target_date", "horizon", *CATEGORICAL_FEATURES]]
+        return pd.concat([metadata, forecast], axis=1)

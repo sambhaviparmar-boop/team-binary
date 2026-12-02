@@ -26,7 +26,8 @@ NUMERIC_COLUMNS = [
 EXPECTED_DATES = pd.date_range("2021-01-01", "2025-12-31", freq="D")
 SCRIPTS = Path(__file__).resolve().parents[1] / "Data Collection" / "08_Code_and_Handover" / "scripts"
 CAPE_CONFIG = SCRIPTS / "capesize" / "capesize_config.json"
-CAPE_SOURCE = json.loads(CAPE_CONFIG.read_text(encoding="utf-8"))["dataset_name"] + ".csv"
+CAPESIZE_CONFIG = json.loads(CAPE_CONFIG.read_text(encoding="utf-8"))
+CAPE_SOURCE = CAPESIZE_CONFIG["dataset_name"] + ".csv"
 
 
 FREIGHT_QUERY = """
@@ -45,11 +46,7 @@ FREIGHT_QUERY = """
 
 
 def _database_url():
-    config_path = (
-        Path(__file__).resolve().parents[1] / "Data Collection"
-        / "08_Code_and_Handover" / "scripts" / "db_config.py"
-    )
-    spec = importlib.util.spec_from_file_location("freightiq_db_config", config_path)
+    spec = importlib.util.spec_from_file_location("freightiq_db_config", SCRIPTS / "db_config.py")
     config = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(config)
     return config.get_database_url()
@@ -57,10 +54,12 @@ def _database_url():
 
 def expected_scenarios(source):
     if source == CANONICAL_SOURCE:
-        return set(pd.read_csv(SCRIPTS / CANONICAL_SOURCE, usecols=SERIES_COLUMNS)
-                   [SERIES_COLUMNS].drop_duplicates().itertuples(index=False, name=None))
-    config = json.loads(CAPE_CONFIG.read_text(encoding="utf-8"))
-    return {(s["route_id"], config["vessel_class"], s["commodity"]) for s in config["scenarios"]}
+        scenarios = pd.read_csv(SCRIPTS / CANONICAL_SOURCE, usecols=SERIES_COLUMNS)
+        return set(scenarios[SERIES_COLUMNS].drop_duplicates().itertuples(index=False, name=None))
+    return {
+        (scenario["route_id"], CAPESIZE_CONFIG["vessel_class"], scenario["commodity"])
+        for scenario in CAPESIZE_CONFIG["scenarios"]
+    }
 
 
 def _prepare_frame(rows, require_capesize=False):
@@ -108,7 +107,7 @@ def _prepare_frame(rows, require_capesize=False):
     proxy_counts = frame.groupby("assessment_date")[["bdi_proxy_value", "bpi_proxy_value"]].nunique()
     if proxy_counts.ne(1).any().any():
         raise ValueError("Freight sources disagree on daily BDI/BPI proxy values.")
-    config = json.loads(CAPE_CONFIG.read_text(encoding="utf-8"))
+    config = CAPESIZE_CONFIG
     cape_scenarios = {(s["route_id"], s["commodity"]): s for s in config["scenarios"]}
     for row in frame.itertuples(index=False):
         try:
@@ -154,10 +153,9 @@ def load_freight_observations(*, require_capesize=False, database_url=None):
 
 def load_research_observations():
     """Load the checksummed CSVs. Capesize database metadata is intentionally blank."""
-    capesize_dir = str(CAPE_CONFIG.parent)
-    if capesize_dir not in sys.path:
-        sys.path.append(capesize_dir)
-    from validate_capesize_data import validate
+    if str(SCRIPTS) not in sys.path:
+        sys.path.append(str(SCRIPTS))
+    from capesize.validate_capesize_data import validate
 
     original, cape = validate()
     combined = pd.concat([original, cape], ignore_index=True)

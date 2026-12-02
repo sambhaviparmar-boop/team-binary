@@ -35,7 +35,7 @@ flowchart LR
 | `Data Collection/01_Sprint_Plan` through `03_Processed_Data` | Sprint plan, source notes and market and trade research data |
 | `Data Collection/04_Database` through `07_Test_Evidence` | Compose, SQL, route/berth references, validators and historical evidence |
 | `Data Collection/08_Code_and_Handover/scripts` | Database configuration, importers, freight CSVs and Capesize generation |
-| `FreightForcasting/` | Four notebooks, a read-only data loader, saved-model inference, shared point-in-time features and an optional verifier |
+| `FreightForcasting/` | Five notebooks, a read-only data loader, saved-model inference, shared point-in-time features and an optional verifier |
 | `FreightForcasting/data/processed/models/` and `capesize_evaluation/` | Frozen Capesize bundle and matching calibration, legacy Sprint 2 bundle and frozen evaluation evidence |
 | `FreightForcasting/data/processed/capesize_h1_h60/` | Experimental candidate model, calibration and evaluation artifacts |
 | `FreightForcasting/data/processed/` and `forecasts/` | Legacy feature snapshots and forecast exports, including the risk/reward matrix |
@@ -55,21 +55,22 @@ Set `DATABASE_URL` in the repository-root `.env` to the URL of a migrated develo
 
 ## Run the notebooks in VS Code
 
-1. Open the repository folder in VS Code with the Python and Jupyter extensions enabled. In each notebook, use **Select Kernel** to choose the same project Python environment. Confirm the root `.env` points at the migrated database.
-2. Notebooks 3 and 4 use the project-relative candidate directory `FreightForcasting/data/processed/capesize_h1_h60/` by default. For a replay, use a fresh temporary directory so the saved candidate stays intact. In the VS Code PowerShell terminal, generate a path and leave it absent so notebook 3 can create it.
+1. Enable the Python and Jupyter extensions in VS Code and confirm the root `.env` points at the migrated database.
+2. Notebooks 3–5 share a run directory. For a replay, choose a fresh path under the system temporary directory and leave it absent so notebook 3 can create it.
 
    ```powershell
-   $run = Join-Path $env:TEMP ("freightiq-notebook-" + [guid]::NewGuid().ToString("N"))
-   Write-Output $run
+   $env:FREIGHTIQ_NOTEBOOK_RUN_DIR = Join-Path $env:TEMP ("freightiq-notebook-" + [guid]::NewGuid().ToString("N"))
+   Write-Output $env:FREIGHTIQ_NOTEBOOK_RUN_DIR
    ```
 
-3. Set `FREIGHTIQ_NOTEBOOK_RUN_DIR` to that path before launching the kernels. If the kernels do not inherit the variable, use the same path as a Python raw string on the `run_directory =` line in **Save the datasets** in notebook 3 and **Load the saved training, validation and testing datasets** in notebook 4.
+3. Close any running VS Code instance. Open the repository folder in VS Code from the PowerShell session that sets `FREIGHTIQ_NOTEBOOK_RUN_DIR` so the kernels inherit it. In each notebook, use **Select Kernel** to choose the project Python environment.
 4. Restart the kernel, run all cells, and save each notebook in this order:
 
    1. [Inspect the dataset](FreightForcasting/01_dataset_inspection%20%281%29.ipynb). Check 21,912 observations and 12 complete scenarios.
    2. [Explore freight rates](FreightForcasting/02_EDA.ipynb). Review trends, group averages, index correlations and volatility.
    3. [Build features and targets](FreightForcasting/03_FeatureEngineering.ipynb). This notebook calculates the features and writes `train.parquet`, `validation.parquet`, and `test.parquet` for horizons 1–60. The validation file labels the selection and calibration stages. The separate `full_long.parquet` retains labeled rows across the fixed split boundaries for the walk-forward backtest.
    4. [Train, calibrate and verify](FreightForcasting/FinalModelTraining.ipynb). This notebook reads those three files, trains and calibrates the candidate models, and reloads the saved bundle for historical inference. The run directory's `models/` folder contains the candidate bundle, its interval-calibration JSON, `test_metrics.csv` for the matched day-30/day-60 comparison, `horizon_metrics.csv` for the full lag-1 comparison, and `historical_inference.csv`.
+   5. [Run walk-forward backtesting](FreightForcasting/05_WalkForwardBacktesting.ipynb). This notebook reads `full_long.parquet` and evaluates three expanding-window folds. It can also run independently using an existing copy of that Parquet file.
 
 Use a new path for each complete replay. The notebooks allow writes to the designated project candidate directory or a fresh subdirectory of the system temporary folder. They reject existing output destinations.
 
@@ -82,10 +83,11 @@ $env:FREIGHTIQ_NOTEBOOK_RUN_DIR = Join-Path $runRoot "artifacts"
 $notebookOutput = Join-Path $runRoot "notebooks"
 $notebooks = @(
     "01_dataset_inspection (1).ipynb", "02_EDA.ipynb",
-    "03_FeatureEngineering.ipynb", "FinalModelTraining.ipynb"
+    "03_FeatureEngineering.ipynb", "FinalModelTraining.ipynb",
+    "05_WalkForwardBacktesting.ipynb"
 )
 foreach ($notebook in $notebooks) {
-    python -m nbconvert --to notebook --execute --output-dir "$notebookOutput" --ExecutePreprocessor.timeout=600 "FreightForcasting/$notebook"
+    python -m nbconvert --to notebook --execute --output-dir "$notebookOutput" --ExecutePreprocessor.timeout=900 "FreightForcasting/$notebook"
     if ($LASTEXITCODE -ne 0) { throw "Notebook failed: $notebook" }
 }
 ```
@@ -148,7 +150,7 @@ candidate = ForecastInference(candidate_path)
 
 ## Walk-forward backtesting
 
-Notebook 4 expands training history across three folds. Each fold uses January–June of the preceding year for early stopping and July–December for interval calibration. The 2025 fold matched the saved candidate's tree models and all 360 holdout metric rows. The 2024 fold had the weakest overall coverage, ranging from 57.90% to 80.16% across horizons.
+Notebook 5 expands training history across three folds. Each fold uses January–June of the preceding year for early stopping and July–December for interval calibration. The 2025 fold matched the saved candidate's tree models and all 360 holdout metric rows. The 2024 fold had the weakest overall coverage, ranging from 57.90% to 80.16% across horizons. [Walk-forward notebook](FreightForcasting/05_WalkForwardBacktesting.ipynb)
 
 | Test year | Training years | Validation year | Test rows |
 |---|---|---:|---:|
@@ -156,6 +158,23 @@ Notebook 4 expands training history across three folds. Each fold uses January�
 | 2024 | 2021–2022 | 2023 | 241,560 |
 | 2025 | 2021–2023 | 2024 | 240,840 |
 
-The backtest produced 723,240 row-level predictions and 1,080 metric rows. Git retains the fold windows and evaluation summaries. The expanded feature splits and row-level prediction Parquets are generated outputs. The notebook writes the first backtest to the project candidate's `walk_forward/` directory and uses the fresh run directory on later replays. [Fold windows](FreightForcasting/data/processed/capesize_h1_h60/walk_forward/fold_windows.csv) · [Fold metrics](FreightForcasting/data/processed/capesize_h1_h60/walk_forward/metrics.csv)
+### Run notebook 5 on its own
+
+Use an existing `full_long.parquet` generated by notebook 3. The standalone run fits fresh models for each fold and uses the committed candidate artifacts to check Fold 3. With that Parquet available, it runs independently of notebook 4 and without a database connection.
+
+From the repository root in PowerShell, replace the example source path with your existing Parquet file:
+
+```powershell
+$sourceParquet = "C:\path\to\full_long.parquet"
+$runRoot = Join-Path $env:TEMP ("freightiq-backtest-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $runRoot | Out-Null
+Copy-Item -LiteralPath $sourceParquet -Destination (Join-Path $runRoot "full_long.parquet") -ErrorAction Stop
+$env:FREIGHTIQ_NOTEBOOK_RUN_DIR = $runRoot
+$notebookOutput = Join-Path $runRoot "notebooks"
+python -m nbconvert --to notebook --execute --output-dir "$notebookOutput" --ExecutePreprocessor.timeout=900 "FreightForcasting/05_WalkForwardBacktesting.ipynb"
+if ($LASTEXITCODE -ne 0) { throw "Walk-forward backtest failed." }
+```
+
+For VS Code, use the same run directory and start a fresh kernel that inherits `FREIGHTIQ_NOTEBOOK_RUN_DIR`, then select **Run All** in notebook 5. The notebook creates `walk_forward/` inside the run directory and requires that output folder to be absent before replay. It exports `predictions.parquet`, `metrics.csv`, `mape_summary.csv`, and `fold_windows.csv`. The recorded run produced 723,240 row-level predictions and 1,080 metric rows. [Committed fold windows](FreightForcasting/data/processed/capesize_h1_h60/walk_forward/fold_windows.csv) · [Committed fold metrics](FreightForcasting/data/processed/capesize_h1_h60/walk_forward/metrics.csv)
 
 Team Binary developed FreightIQ under the EPAM Center of Excellence program.

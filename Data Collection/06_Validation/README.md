@@ -2,9 +2,9 @@
 
 ## Included assets
 
-- [`scripts/validate_db.py`](scripts/validate_db.py): existing database checks.
-  **This script writes rows to `validation_results`; it was not run for this
-  package.** Running it again appends another set of results.
+- [`scripts/validate_db.py`](scripts/validate_db.py) checks database coverage
+  and provenance. Use `--expect-capesize --read-only` for the 12-scenario
+  snapshot. By default the script records results in `validation_results`.
 - [`scripts/validate_indices.py`](scripts/validate_indices.py): local CSV
   checks for the three source index files and weekly resampling.
 - [`index_source_validation_report_latest.txt`](index_source_validation_report_latest.txt):
@@ -17,7 +17,7 @@
   as part of this package build.
 - The earlier report filename was consolidated into the byte-identical retained report above.
 
-## Current database counts and check results
+## Historical eight-scenario counts and check results
 
 Captured in a read-only transaction on 2026-10-27 UTC:
 

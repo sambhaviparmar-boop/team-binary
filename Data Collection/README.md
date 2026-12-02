@@ -216,48 +216,14 @@ are optional research data scripts, not required for the read-only checks.
 Review their contents and provenance before applying them to a new database.
 They do not independently verify berth details or route distances.
 
-## Database-backed Sprint 2
+## Forecasting workflow
 
-Set `DATABASE_URL` in the notebook kernel's environment or in the
-repository-root `.env`. Use the host and port for your actual PostgreSQL
-instance. The verified local installation uses `127.0.0.1:5432/freightiq`.
-The workspace Compose example uses port 5433. URL-encode credentials and
-keep them out of notebooks, terminal output, and Git. A database account with
-read access to `freight_observations` and `data_sources` is sufficient.
+The forecasting notebooks load the 21-column calibrated snapshot in a
+read-only transaction. After the Capesize append, it contains 12 complete
+daily series. The root README covers environment setup, notebook execution,
+saved-model inference and model evaluation. [Forecasting workflow](../README.md#run-the-notebooks-in-vs-code)
 
-Use the Python 3.13 environment installed from the root `requirements.txt`
-as the notebook kernel.
-
-Open the dataset inspection, EDA, or feature engineering notebook from
-within the checkout. The input cell reads the 21-column calibrated snapshot
-in chronological order in a read-only transaction. It checks for eight
-complete daily series covering 2021–2025 and fails explicitly on missing,
-duplicate, or invalid data. Database connection errors stop the notebook.
-The CSV is still available for validation.
-
-For a read-only feature and inference run, execute the feature engineering
-notebook through the cells that build `X_train`, `X_val`, and `X_test`.
-Skip the existing export section and the later cell that writes
-`full_long.parquet` and its manifest. From a new cell or a Python session
-with the repository root on the import path:
-
-```python
-from FreightForcasting.forecast_inference import ForecastInference
-
-model = ForecastInference()
-predictions = model.predict(X_test.loc[:, list(model.feature_columns)])
-```
-
-This example is **historical backtesting**. It uses the saved LightGBM bundle
-and its saved calibration offsets, returns raw quantiles and calibrated
-bounds in memory, and takes the 29 engineered features plus `horizon`. For a
-genuine future forecast, the caller must build each feature from observations
-available at its assessment cutoff and supply the desired horizons. The
-historical loader and notebook do not build that future inference matrix.
-The model interface can validate the feature schema and categories, but it
-cannot verify the observation times of a caller-supplied matrix.
-
-### Integration validation
+### Historical eight-scenario validation
 
 Against the verified local database, all 14,608 composite keys and 19
 non-metadata columns matched the canonical CSV exactly, including the

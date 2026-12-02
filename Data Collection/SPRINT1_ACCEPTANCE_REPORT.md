@@ -3,9 +3,8 @@
 **Recommendation: conditional acceptance of the foundation/documentation only;
 Sprint 1 is not fully accepted.**
 
-The complete submission is in
-[`FreightIQ_Sprint_1/`](FreightIQ_Sprint_1/). Detailed scope and acceptance
-criteria are in the [sprint plan](FreightIQ_Sprint_1/01_Sprint_Plan/README.md).
+This report records the original Sprint 1 acceptance decision. Detailed
+scope and acceptance criteria are in the [sprint plan](01_Sprint_Plan/README.md).
 
 ## Deliverables
 
@@ -20,9 +19,9 @@ environment template.
 
 The existing healthy database was queried in a read-only transaction. The
 captured UTC output is
-[here](FreightIQ_Sprint_1/07_Test_Evidence/read_only_database_snapshot.txt);
+[here](07_Test_Evidence/read_only_database_snapshot.txt);
 the current berth rows were also exported read-only to
-[this CSV](FreightIQ_Sprint_1/05_Port_and_TradeLane/berths_read_only_export.csv).
+[this CSV](05_Port_and_TradeLane/berths_read_only_export.csv).
 
 | Table | Rows |
 |---|---:|
@@ -69,5 +68,5 @@ distances.
 No destructive reset, database rebuild, schema migration, mutating validation,
 or ingestion rerun was performed for this package. The database snapshot and
 berth export used read-only transactions; the original blocked validation
-result was not changed. See the [evidence index](FreightIQ_Sprint_1/07_Test_Evidence/README.md)
+result was not changed. See the [evidence index](07_Test_Evidence/README.md)
 for the acceptance checklist and evidence still to capture.

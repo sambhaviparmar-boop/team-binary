@@ -61,14 +61,7 @@ The fit uses the finite-sample 90th-percentile order statistic of each signed ta
 
 Capesize Q10 pinball loss improved from 0.3695 to 0.2571 at 30 days and from 0.4066 to 0.3024 at 60 days. Q50/Q90 pinball losses were identical. Q50 MAPE stayed at 6.71% and 8.53%, respectively. Served intervals had zero crossings, and all original-scenario predictions were identical. The updated intervals are wider and exceed the 80% target. The 2025 dataset was previously inspected, and its labels were used only for this retrospective evaluation of the frozen adjustments. Serial dependence and the limited number of scenarios preclude treating these coverage rates as a guarantee. [Per-vessel and pooled metrics](FreightForcasting/data/processed/capesize_evaluation/interval_calibration_metrics.csv) · [Calibration artifact](FreightForcasting/data/processed/models/quantile_models_capesize.interval_calibration.json)
 
-The default inference loader discovers the matching sidecar automatically. Pass `use_vessel_calibration=False` to reproduce the pooled results. To evaluate the frozen calibration into a fresh temporary file:
-
-```powershell
-$intervalMetrics = Join-Path $env:TEMP ("freightiq-interval-" + [guid]::NewGuid().ToString("N") + ".csv")
-python -m FreightForcasting.calibrate_capesize evaluate --output "$intervalMetrics"
-```
-
-The original fit can be reproduced with `python -m FreightForcasting.calibrate_capesize fit --model <fresh-copy-of-bundle>`. Copy only the frozen model into a temporary directory first. The command writes the adjacent JSON from the July–December 2024 window and fails if the destination exists.
+The default inference loader discovers the matching sidecar automatically. Pass `use_vessel_calibration=False` to reproduce the pooled forecasts. The training notebook applies the same tail-calibration method to the 1–60-day candidate.
 
 ## Reproduction
 
@@ -80,12 +73,7 @@ python "Data Collection/06_Validation/scripts/validate_db.py" --expect-capesize 
 python -m FreightForcasting.verify_capesize
 ```
 
-For a byte-for-byte training replay from the checksummed CSVs, use the training manifest versions and fresh destinations. The audit used NumPy 2.4.0 as recorded in that manifest, while the general requirements pin 2.4.1. A database replay uses the same settings with `--input database` and requires a migrated development database.
-
-```powershell
-$replay = Join-Path $env:TEMP ("freightiq-training-" + [guid]::NewGuid().ToString("N"))
-python -m FreightForcasting.train_capesize --input research --model "$replay/bundle.joblib" --evidence "$replay/evaluation"
-```
+The notebook workflow trains and evaluates the 1–60-day candidate and compares it with the saved 30/60-day benchmark. The frozen benchmark's training manifest records the original settings and package versions. [Notebook workflow](README.md#run-the-notebooks-in-vs-code) · [Frozen benchmark training manifest](FreightForcasting/data/processed/capesize_evaluation/training_manifest.json)
 
 For an authorized migration, first restore and verify the original database in isolation, then pass the target database name and verified original fingerprint. The example fingerprint is for the original 14,608 observations on this checkout. The generator's existing snapshot and separate-output replay steps are in the dataset README. [Dataset generation instructions](Data%20Collection/08_Code_and_Handover/scripts/capesize/README.md)
 
@@ -122,11 +110,11 @@ With a running isolated container and a fresh target database, set the container
 ```powershell
 $restoreContainer = "freightiq-restore-new"
 $restoreDatabase = "freightiq_restore"
-$backup = "C:/Users/DELL/FreightIQ_Backups/freightiq_before_capesize.dump"
+$backup = Read-Host "Path to the verified pre-Capesize backup"
 docker cp "$backup" "${restoreContainer}:/tmp/freightiq_before_capesize.dump"
 docker exec "$restoreContainer" psql -X -v ON_ERROR_STOP=1 -U freightiq -d "$restoreDatabase" -c "CREATE EXTENSION IF NOT EXISTS timescaledb" -c "SELECT timescaledb_pre_restore()"
 docker exec "$restoreContainer" pg_restore --exit-on-error --no-owner --no-privileges -U freightiq -d "$restoreDatabase" /tmp/freightiq_before_capesize.dump
 docker exec "$restoreContainer" psql -X -v ON_ERROR_STOP=1 -U freightiq -d "$restoreDatabase" -c "SELECT timescaledb_post_restore()"
 ```
 
-The original archive is retained at `C:\Users\DELL\FreightIQ_Backups\freightiq_before_capesize.dump`. [Execution log](CAPESIZE_PROGRESS.md)
+Keep the verified pre-Capesize database backup separate from the repository.

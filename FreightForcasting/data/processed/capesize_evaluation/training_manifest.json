@@ -1,0 +1,102 @@
+{
+  "input": "database",
+  "python": "3.13.7",
+  "lightgbm": "4.7.0",
+  "pandas": "2.3.3",
+  "numpy": "2.4.0",
+  "joblib": "1.5.3",
+  "observation_rows": 21912,
+  "scenarios": 12,
+  "horizons": [
+    30,
+    60
+  ],
+  "feature_columns": [
+    "lag_1",
+    "lag_7",
+    "lag_30",
+    "rolling_mean_7",
+    "rolling_mean_30",
+    "rolling_std_7",
+    "rolling_std_30",
+    "bdi_lag_1",
+    "bdi_lag_7",
+    "bdi_rolling_mean_7",
+    "bpi_lag_1",
+    "bpi_lag_7",
+    "bpi_rolling_mean_7",
+    "day_of_week",
+    "month",
+    "quarter",
+    "day_of_year",
+    "is_weekend",
+    "route_id",
+    "vessel_class",
+    "commodity",
+    "momentum_7",
+    "momentum_30",
+    "vol_ratio_7_30",
+    "rate_zscore_30",
+    "regime_break_flag",
+    "bdi_momentum_7",
+    "bpi_momentum_7",
+    "bdi_bpi_spread_ratio",
+    "horizon"
+  ],
+  "categories": {
+    "route_id": [
+      "AUS-HYD-HLD",
+      "AUS-HYD-PRD",
+      "AUS-HYD-VIZ"
+    ],
+    "vessel_class": [
+      "Capesize",
+      "Handymax",
+      "Panamax",
+      "Supramax"
+    ],
+    "commodity": [
+      "coking_coal",
+      "thermal_coal"
+    ]
+  },
+  "splits": {
+    "train": {
+      "period": [
+        "2021-01-01",
+        "2023-12-31"
+      ],
+      "rows": 24480
+    },
+    "validation_selection": {
+      "period": [
+        "2024-01-01",
+        "2024-06-30"
+      ],
+      "rows": 3288
+    },
+    "validation_calibration": {
+      "period": [
+        "2024-07-01",
+        "2024-12-31"
+      ],
+      "rows": 3336
+    },
+    "test": {
+      "period": [
+        "2025-01-01",
+        "2025-12-31"
+      ],
+      "rows": 7680
+    }
+  },
+  "best_iterations": {
+    "q10_model": 94,
+    "q50_model": 171,
+    "q90_model": 18
+  },
+  "cqr_offsets": {
+    "30": -0.9601540988789843,
+    "60": -0.7168479870296132
+  }
+}

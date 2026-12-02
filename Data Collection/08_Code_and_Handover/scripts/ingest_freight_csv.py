@@ -164,6 +164,8 @@ def validate_csv(path):
             if key in keys:
                 raise ValueError(f"Duplicate freight key: {key}.")
             keys.add(key)
+            if record_id.startswith("FIQ-CAPE-"):
+                raise ValueError("Use ingest_capesize.py for the Capesize research snapshot.")
             parse_flag(row.get("extreme_flag"), record_id)
             if clean_text(row.get("target_data_type")) not in ("", "synthetic"):
                 raise ValueError(f"Expected a synthetic target in record {record_id}.")

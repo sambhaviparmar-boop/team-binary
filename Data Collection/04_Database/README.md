@@ -159,3 +159,7 @@ submission.
 
 Starting the Compose project that owns an initialized volume does not migrate it. Verify the existing project and endpoint before using workspace Compose. Use a backup and
 explicit migration procedure before any schema change.
+
+## Capesize append
+
+Use the dedicated Capesize importer on an existing canonical database after verifying the backup and historical baseline. It reuses the two Paradip Capesize lanes, allocates the two Vizag lane IDs, copies the derived Vizag port-pair distance, and appends 7,304 observations in one transaction. Automatic transaction rollback covers pre-commit validation failures. [Migration, verification and rollback](../../CAPESIZE_INTEGRATION_REPORT.md)

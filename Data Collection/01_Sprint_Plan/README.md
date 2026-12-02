@@ -77,5 +77,5 @@ source metadata, operational reference verification, and missing original
 repeat-ingestion logs remain open.
 
 See the project-root
-[`SPRINT1_ACCEPTANCE_REPORT.md`](../../SPRINT1_ACCEPTANCE_REPORT.md) for the
+[`SPRINT1_ACCEPTANCE_REPORT.md`](../SPRINT1_ACCEPTANCE_REPORT.md) for the
 submission summary.

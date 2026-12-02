@@ -107,3 +107,7 @@ populated `.env`.
   original repeat-ingestion logs.
 - The checkout includes the calibrated CSV and an archived reviewed CSV. Keep database dumps and credentials outside Git.
 - See the [source inventory](../02_Data_Sources/README.md#license-and-handling-notes) for licensing status.
+
+## Capesize forecasting snapshot
+
+The Capesize generator exports a research CSV with unresolved database metadata. The dedicated `scripts/ingest_capesize.py` importer verifies the manifest, resolves lane and source metadata, and appends through the transaction checks. Run Sprint 1 database validation with `--expect-capesize --read-only` for the expanded profile. [Generator and feasibility assumptions](scripts/capesize/README.md) · [Integration report](../../CAPESIZE_INTEGRATION_REPORT.md)

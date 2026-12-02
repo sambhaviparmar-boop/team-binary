@@ -1,0 +1,117 @@
+{
+  "artifact_status": "research_csv_requires_database_resolution",
+  "unresolved_database_columns": [
+    "source_id",
+    "lane_id",
+    "imported_at"
+  ],
+  "rows": 7304,
+  "columns": [
+    "assessment_date",
+    "record_id",
+    "source_id",
+    "lane_id",
+    "route_id",
+    "origin_port",
+    "destination_port",
+    "commodity",
+    "vessel_class",
+    "freight_rate_usd_per_tonne",
+    "rate_unit",
+    "route_distance_nm",
+    "bdi_proxy_value",
+    "bpi_proxy_value",
+    "target_data_type",
+    "index_data_type",
+    "extreme_flag",
+    "source_reference",
+    "assumptions_notes",
+    "raw_payload",
+    "imported_at"
+  ],
+  "scenario_count": 4,
+  "csv_sha256": "4ead6fba520f7e96129e8c36c022d1cfac2a6e5b7c786b3996404ccea18043d0",
+  "config_sha256": "59dcc33db86c79d775fe9d45e40d9529e85a54e96a36bb930f06a8fe3fcc3236",
+  "generator_sha256": "bbc52f947350bd5c806a4c8ddd35795b593ce6647a4aec543318cc43976f174f",
+  "python": "3.13.7",
+  "packages": {
+    "numpy": "2.4.0",
+    "pandas": "2.3.3"
+  },
+  "assumptions": {
+    "dataset_name": "FreightIQ_Capesize_2021_2025_Synthetic",
+    "random_seed": 42,
+    "start_date": "2021-01-01",
+    "end_date": "2025-12-31",
+    "frequency": "D",
+    "rate_unit": "USD/DMT",
+    "target_data_type": "synthetic",
+    "index_data_type": "synthetic_proxy_not_historical_observation",
+    "vessel_class": "Capesize",
+    "nominal_vessel_dwt_tonnes": 150000,
+    "scenario_cargo_quantity_tonnes": 120000,
+    "origin_port": "Hay Point",
+    "origin_country": "Australia",
+    "destination_country": "India",
+    "generation_method": "AR1_log_rate_with_market_factors",
+    "scenarios": [
+      {
+        "route_id": "AUS-HYD-PRD",
+        "trade_lane_route_id": "HAY-PAR-THERMAL-CAPE",
+        "lane_id": 2,
+        "destination_port": "Paradip",
+        "commodity": "thermal_coal",
+        "route_distance_nm": 4885,
+        "base_rate_assumption": 18.0,
+        "feasibility_status": "conditional_research_candidate"
+      },
+      {
+        "route_id": "AUS-HYD-PRD",
+        "trade_lane_route_id": "HAY-PAR-COKING-CAPE",
+        "lane_id": 4,
+        "destination_port": "Paradip",
+        "commodity": "coking_coal",
+        "route_distance_nm": 4885,
+        "base_rate_assumption": 20.0,
+        "feasibility_status": "conditional_research_candidate"
+      },
+      {
+        "route_id": "AUS-HYD-VIZ",
+        "trade_lane_route_id": "HAY-VIZ-THERMAL-CAPE",
+        "lane_id": null,
+        "destination_port": "Visakhapatnam",
+        "commodity": "thermal_coal",
+        "route_distance_nm": 4989,
+        "base_rate_assumption": 17.5,
+        "feasibility_status": "conditional_research_candidate"
+      },
+      {
+        "route_id": "AUS-HYD-VIZ",
+        "trade_lane_route_id": "HAY-VIZ-COKING-CAPE",
+        "lane_id": null,
+        "destination_port": "Visakhapatnam",
+        "commodity": "coking_coal",
+        "route_distance_nm": 4989,
+        "base_rate_assumption": 19.5,
+        "feasibility_status": "conditional_research_candidate"
+      }
+    ],
+    "generation_parameters": {
+      "ar1_coefficient": 0.98,
+      "market_sensitivity": {
+        "bdi_beta": 0.022209,
+        "bpi_beta": 0.004902
+      },
+      "seasonal_amplitude": 0.066,
+      "noise_std": 0.018,
+      "shock_probability": 0.015,
+      "shock_magnitude": 0.05
+    },
+    "generation_approved": true,
+    "canonical_sha256": "caf50a54b6dcdd7c7a032fb9b86c3c0385dcdc97dd81d5e7b41354e4d9b2ed9c",
+    "generation_approval_scope": "User-requested synthetic research dataset; live database approval is separate.",
+    "cargo_utilization": 0.8,
+    "source_reference": "FreightIQ Capesize synthetic research v1"
+  },
+  "model": "Stationary AR(1) deviations from log anchor plus annual sine; contemporaneous shared proxy log returns, Gaussian noise, and signed independent shocks. Initial rate equals anchor."
+}

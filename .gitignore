@@ -1,6 +1,12 @@
 .env*
-
+.venv/
+*.dump
+/.freightiq-backups/
 .DS_Store
 __pycache__/
+.ipynb_checkpoints/
+/.vscode/
 *.py[cod]
 /Microsoft/Windows/PowerShell/ModuleAnalysisCache
+/FreightForcasting/data/processed/capesize_h1_h60/*.parquet
+/FreightForcasting/data/processed/capesize_h1_h60/walk_forward/*.parquet

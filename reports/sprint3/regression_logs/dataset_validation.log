@@ -1,0 +1,2 @@
+vessel: source=68337, cleaned=11727, rejected=174; /Users/prakashkumargupta/Developer/FreightIQ-Verification/team-binary/Data Collection/03_Processed_Data/Sprint3/vessel_validation.json
+demurrage: source=2500, cleaned=2500, rejected=0; /Users/prakashkumargupta/Developer/FreightIQ-Verification/team-binary/Data Collection/03_Processed_Data/Sprint3/demurrage_validation.json

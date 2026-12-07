@@ -1,0 +1,4 @@
+# Add after the unchanged base requirements.txt in the project .venv.
+# Python 3.13 / macOS ARM64 wheel resolution was checked before installation.
+ortools==9.15.6755
+pytest==9.2.0

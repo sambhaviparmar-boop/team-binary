@@ -1,0 +1,7 @@
+Capesize model SHA-256 and calibration linkage: 8983db1f97a323783de41c25e136912e8c2e65641d748af981a5764606cee7c6
+OR-Tools: 9.15.6755 SCIP: SCIP 10.0.0 [LP solver: SoPlex 8.0.0]
+Verified DB (transaction_read_only, freight observations): ('on', 21912)
+Verified DB (vessel_specs, cost_parameters, sprint3_research): (None, None, None)
+Preserved raw snapshot: vessels.csv 790d7a0fd2bc76586107bf2f706c3c032e1c523d9cb796407e5a1f46dde2ff95
+Preserved raw snapshot: demurrage_costs.csv d1815f0b36aec3f34a33cddd0181fe9a9124969d9422b1f7559fedd3a8967c77
+Requirements and tracked notebooks unchanged against HEAD.

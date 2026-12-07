@@ -1,0 +1,3 @@
+tests/sprint3/test_acceptance_scenarios.py::test_s10_no_candidate_satisfies_all_constraints_returns_infeasible FAILED [  6%]
+=========================== short test summary info ============================
+FAILED tests/sprint3/test_acceptance_scenarios.py::test_s10_no_candidate_satisfies_all_constraints_returns_infeasible

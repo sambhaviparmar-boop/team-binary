@@ -1,0 +1,46 @@
+schema_version = 1
+document_type = "stochastic_scenario_weights"
+data_status = "research_stage"
+allowed_record_statuses = ["verified", "research_stage", "calibrated", "assumed"]
+method = "Three-point discrete approximation of Q10/Q50/Q90; not a statistically established forecast mean."
+method_source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, sections 1.3, 5.1 and 6.6, pages 3, 6 and 9"
+congestion_independence_assumption = "unspecified_by_source"
+joint_scenario_weights_status = "blocked_until_dependence_and_congestion_weights_are_approved"
+weight_sum = 1.0
+scenario_combination = "Cross the freight quantile scenarios with 2-3 port congestion scenarios only after a congestion distribution and an approved joint-dependence policy exist."
+interpretation = "Expected cost under these point masses is a discrete scenario approximation. The weights do not make Q10/Q50/Q90 a statistically established predictive mean, and quantile labels do not themselves define probabilities."
+unresolved_policy = [
+  "The Action Plan does not say freight rates and congestion are independent; do not multiply their marginal weights without an explicit approval.",
+  "Congestion scenario probabilities are incomplete. S5 supplies only one 15% event condition, not a complete port distribution.",
+  "Q10/Q50/Q90 are forecast quantiles from synthetic targets; any expected-cost output must retain that provenance."
+]
+
+[[records]]
+scenario_set = "freight_quantiles_v1"
+scenario = "Q10"
+quantile = 0.10
+probability_weight = 0.30
+data_status = "research_stage"
+verification_status = "plan_defined_discrete_weight"
+source_tag = "review_value"
+source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, sections 1.3 and 6.6, pages 3 and 9"
+
+[[records]]
+scenario_set = "freight_quantiles_v1"
+scenario = "Q50"
+quantile = 0.50
+probability_weight = 0.40
+data_status = "research_stage"
+verification_status = "plan_defined_discrete_weight"
+source_tag = "review_value"
+source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, sections 1.3 and 6.6, pages 3 and 9"
+
+[[records]]
+scenario_set = "freight_quantiles_v1"
+scenario = "Q90"
+quantile = 0.90
+probability_weight = 0.30
+data_status = "research_stage"
+verification_status = "plan_defined_discrete_weight"
+source_tag = "review_value"
+source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, sections 1.3 and 6.6, pages 3 and 9"

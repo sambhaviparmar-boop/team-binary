@@ -1,0 +1,4 @@
+policy,cost,vessel,port,mode
+B0,1030400.0,Panamax,synthetic-paradip,direct
+B1,1030400.0,Panamax,synthetic-paradip,direct
+FreightIQ,920540.0,Supramax,synthetic-paradip,direct

@@ -178,3 +178,19 @@ if ($LASTEXITCODE -ne 0) { throw "Walk-forward backtest failed." }
 For VS Code, use the same run directory and start a fresh kernel that inherits `FREIGHTIQ_NOTEBOOK_RUN_DIR`, then select **Run All** in notebook 5. The notebook creates `walk_forward/` inside the run directory and requires that output folder to be absent before replay. It exports `predictions.parquet`, `metrics.csv`, `mape_summary.csv`, and `fold_windows.csv`. The recorded run produced 723,240 row-level predictions and 1,080 metric rows. [Committed fold windows](FreightForcasting/data/processed/capesize_h1_h60/walk_forward/fold_windows.csv) · [Committed fold metrics](FreightForcasting/data/processed/capesize_h1_h60/walk_forward/metrics.csv)
 
 Team Binary developed FreightIQ under the EPAM Center of Excellence program.
+
+## Sprint 3 optimization
+
+Sprint 3 provides deterministic and stochastic optimization, independent oracle
+checks, and synthetic validation demos. See the [runbook](docs/sprint3/RUNBOOK.md),
+[demo guide](validation/sprint3/README.md), and [current blockers](reports/sprint3/FINAL_BLOCKER_REGISTER.md).
+Run the regression suite with `.venv/bin/python -m pytest -v tests/sprint3`.
+
+The vessel and demurrage CSVs are development-only research data. See the
+[dataset integration report](reports/sprint3/DATASET_INTEGRATION_REPORT.md) for
+processing commands and the differences between screened data and operational inputs.
+
+For final Sprint 3 status see the [closure decision](reports/sprint3/SPRINT3_CLOSURE_REPORT.md),
+[acceptance execution-depth audit](reports/sprint3/FINAL_ACCEPTANCE_REPORT.md) and
+[pending approvals](reports/sprint3/PENDING_APPROVALS.md). Private reference
+snapshots and row-level derivatives stay local pending redistribution approval.

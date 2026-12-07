@@ -1,0 +1,126 @@
+{
+  "assessment_date": "2025-09-01",
+  "cargo": {
+    "commodity": "coking_coal",
+    "dmt_quantity": 9000.0,
+    "moisture_percent": 10.0,
+    "quantity_wmt": 10000.0
+  },
+  "contract_version": "sprint3-phase6-demo-v1",
+  "evidence_classification": "synthetic development evidence",
+  "forecasts": [
+    {
+      "candidate_id": "synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct",
+      "commodity": "coking_coal",
+      "data_classification": "synthetic",
+      "horizon_days": 30,
+      "latest_observation_date": "2025-09-01",
+      "q10_calibrated": 20.778052153981427,
+      "q50": 21.54091763858545,
+      "q90_calibrated": 28.103159553537363,
+      "rate_unit": "USD/DMT",
+      "route_id": "AUS-HYD-PRD",
+      "vessel_class": "Panamax"
+    },
+    {
+      "candidate_id": "synthetic-capesize|synthetic-paradip|synthetic-paradip-coal|no-tide|direct",
+      "commodity": "coking_coal",
+      "data_classification": "synthetic",
+      "horizon_days": 30,
+      "latest_observation_date": "2025-09-01",
+      "q10_calibrated": 16.629454036551984,
+      "q50": 18.61158746326499,
+      "q90_calibrated": 28.103159553537363,
+      "rate_unit": "USD/DMT",
+      "route_id": "AUS-HYD-PRD",
+      "vessel_class": "Capesize"
+    },
+    {
+      "candidate_id": "synthetic-panamax|synthetic-visakhapatnam|synthetic-visakhapatnam-coal|no-tide|direct",
+      "commodity": "coking_coal",
+      "data_classification": "synthetic",
+      "horizon_days": 30,
+      "latest_observation_date": "2025-09-01",
+      "q10_calibrated": 20.371304514661038,
+      "q50": 21.233168194906373,
+      "q90_calibrated": 28.103159553537363,
+      "rate_unit": "USD/DMT",
+      "route_id": "AUS-HYD-VIZ",
+      "vessel_class": "Panamax"
+    },
+    {
+      "candidate_id": "synthetic-capesize|synthetic-visakhapatnam|synthetic-visakhapatnam-coal|no-tide|direct",
+      "commodity": "coking_coal",
+      "data_classification": "synthetic",
+      "horizon_days": 30,
+      "latest_observation_date": "2025-09-01",
+      "q10_calibrated": 16.89644624805058,
+      "q50": 18.863920399411384,
+      "q90_calibrated": 28.103159553537363,
+      "rate_unit": "USD/DMT",
+      "route_id": "AUS-HYD-VIZ",
+      "vessel_class": "Capesize"
+    }
+  ],
+  "independent_oracle": {
+    "mismatches": [],
+    "verified": true
+  },
+  "limitations": [
+    "Historical 2025 forecasts are synthetic test evidence, not current market forecasts.",
+    "Illustrative vessel particulars and port/handling/waiting/demurrage charges are synthetic.",
+    "Q10/Q50/Q90 total costs are illustrative freight-rate scenarios, not calibrated portfolio intervals.",
+    "Phase 6 does not implement stochastic weights, congestion, CVaR or booking-time optimization."
+  ],
+  "model": {
+    "calibration_provenance": "/Users/prakashkumargupta/Developer/FreightIQ-Verification/team-binary/FreightForcasting/data/processed/models/quantile_models_capesize.interval_calibration.json",
+    "calibration_sha256": "8cb7db85b5031db9b6f68398bb19200e501fd4d50c9d597730a0f7e1565e1538",
+    "feature_contract_sha256": "3b59e71766b44bc96b13446162b7bb5ac7e452104df987b4ef7a843af3505bac",
+    "identifier": "FreightIQ frozen Capesize-inclusive quantile LightGBM",
+    "sha256": "8983db1f97a323783de41c25e136912e8c2e65641d748af981a5764606cee7c6"
+  },
+  "operational_recommendation": false,
+  "optimization": {
+    "equivalent_optimal_candidate_ids": [
+      "synthetic-panamax|synthetic-visakhapatnam|synthetic-visakhapatnam-coal|no-tide|direct"
+    ],
+    "q50_objective_usd": 209638.51375415735,
+    "rejected_candidates": [
+      {
+        "candidate_id": "synthetic-capesize|synthetic-paradip|synthetic-paradip-coal|no-tide|direct",
+        "status": "INFEASIBLE"
+      },
+      {
+        "candidate_id": "synthetic-capesize|synthetic-visakhapatnam|synthetic-visakhapatnam-coal|no-tide|direct",
+        "status": "INFEASIBLE"
+      }
+    ],
+    "selected_candidate_id": "synthetic-panamax|synthetic-visakhapatnam|synthetic-visakhapatnam-coal|no-tide|direct",
+    "solver": "SCIP",
+    "solver_version": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+    "status": "OPTIMAL"
+  },
+  "selected_quantile_cost_scenarios": [
+    {
+      "freight_cost_usd": 183341.74063194933,
+      "freight_rate_usd_per_dmt": 20.371304514661038,
+      "name": "q10",
+      "non_freight_cost_usd": 18540.0,
+      "total_cost_usd": 201881.74063194933
+    },
+    {
+      "freight_cost_usd": 191098.51375415735,
+      "freight_rate_usd_per_dmt": 21.233168194906373,
+      "name": "q50",
+      "non_freight_cost_usd": 18540.0,
+      "total_cost_usd": 209638.51375415735
+    },
+    {
+      "freight_cost_usd": 252928.43598183626,
+      "freight_rate_usd_per_dmt": 28.103159553537363,
+      "name": "q90",
+      "non_freight_cost_usd": 18540.0,
+      "total_cost_usd": 271468.4359818363
+    }
+  ]
+}

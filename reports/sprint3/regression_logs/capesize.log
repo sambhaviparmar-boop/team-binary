@@ -1,0 +1,12 @@
+Validated 8 foreign key constraints and one successful Capesize import.
+Verified 24 expanded historical predictions and 480 legacy predictions.
+CSV and DB values, supervised targets, chronological splits and point-in-time features match.
+   route_id    commodity  horizon  q10_cal  q50_pred  q90_cal
+AUS-HYD-PRD  coking_coal       30    16.63     18.61    28.10
+AUS-HYD-PRD  coking_coal       60    15.96     18.45    28.35
+AUS-HYD-PRD thermal_coal       30    13.67     15.20    28.10
+AUS-HYD-PRD thermal_coal       60    13.60     15.43    28.35
+AUS-HYD-VIZ  coking_coal       30    16.90     18.86    28.10
+AUS-HYD-VIZ  coking_coal       60    16.20     18.60    28.35
+AUS-HYD-VIZ thermal_coal       30    13.90     15.69    28.10
+AUS-HYD-VIZ thermal_coal       60    13.72     15.88    28.35

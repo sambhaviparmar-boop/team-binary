@@ -1,0 +1,30 @@
+[
+  {
+    "column_count": 91,
+    "data_classification": "research_only",
+    "date_received": null,
+    "file_size_bytes": 25012322,
+    "known_limitations": "No supplied source documentation; field labels are not verified units or semantics",
+    "license_status": "not established",
+    "original_filename": "vessels.csv",
+    "permitted_usage": "Internal development-only research; no operational approval or redistribution rights established",
+    "record_count": 68337,
+    "sha256": "790d7a0fd2bc76586107bf2f706c3c032e1c523d9cb796407e5a1f46dde2ff95",
+    "source_information": "Original publisher and extraction lineage not established; raw fields contain eu_mrv, intertanko, imo_vessel_codes, marine_vessels and noaa_ais labels, not authenticated lineage",
+    "verification_status": "unverified"
+  },
+  {
+    "column_count": 7,
+    "data_classification": "research_only",
+    "date_received": null,
+    "file_size_bytes": 150052,
+    "known_limitations": "No supplied source documentation; field labels are not verified units or semantics",
+    "license_status": "not established",
+    "original_filename": "demurrage_costs.csv",
+    "permitted_usage": "Internal development-only research; no operational approval or redistribution rights established",
+    "record_count": 2500,
+    "sha256": "d1815f0b36aec3f34a33cddd0181fe9a9124969d9422b1f7559fedd3a8967c77",
+    "source_information": "Original publisher and extraction lineage not established; no source field or joinable voyage table was located",
+    "verification_status": "unverified"
+  }
+]

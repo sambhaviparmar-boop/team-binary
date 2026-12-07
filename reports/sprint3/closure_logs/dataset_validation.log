@@ -1,0 +1,2 @@
+vessel: source=68337, cleaned=11727, rejected=174; /tmp/freightiq-closure-datasets.44WPwG/vessel_validation.json
+demurrage: source=2500, cleaned=2500, rejected=0; /tmp/freightiq-closure-datasets.44WPwG/demurrage_validation.json

@@ -1,0 +1,32 @@
+{
+  "classification": "synthetic historical replay",
+  "results": [
+    {
+      "decision_origin": "2025-07-01",
+      "forecast_30_q50": 23.14827483195299,
+      "forecast_60_q50": 22.603995367212114,
+      "future_realized_rate": null,
+      "classification": "synthetic_historical_replay",
+      "leakage_status": "point_in_time_forecast_inputs_only",
+      "held_out_status": "not_determined"
+    },
+    {
+      "decision_origin": "2025-08-01",
+      "forecast_30_q50": 22.555479446969844,
+      "forecast_60_q50": 21.98672685659533,
+      "future_realized_rate": null,
+      "classification": "synthetic_historical_replay",
+      "leakage_status": "point_in_time_forecast_inputs_only",
+      "held_out_status": "not_determined"
+    },
+    {
+      "decision_origin": "2025-09-01",
+      "forecast_30_q50": 21.54091763858545,
+      "forecast_60_q50": 21.026143909558705,
+      "future_realized_rate": null,
+      "classification": "synthetic_historical_replay",
+      "leakage_status": "point_in_time_forecast_inputs_only",
+      "held_out_status": "not_determined"
+    }
+  ]
+}

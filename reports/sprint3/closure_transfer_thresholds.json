@@ -1,0 +1,16 @@
+{
+  "classification": "synthetic; not a commercial tariff or S2 acceptance",
+  "wait_cost_usd": 729178.0,
+  "later_tide_time": "2026-12-05T12:00:00+05:30",
+  "lighterage_cost_usd": 736938.2857142857,
+  "lighterage_shortfall_wmt": 2571.4285714285734,
+  "post_lighterage_draft_m": 7.8,
+  "selected_wait_vs_lighterage": "lighterage",
+  "selected_direct_vs_transshipment": "transshipment",
+  "transshipment_cost_usd": 1488299.0,
+  "lighterage_switch_usd_per_wmt": -0.017888888888888874,
+  "transshipment_switch_usd_per_wmt": -72.9121,
+  "spot_switch_usd_per_dmt": 23.039786088129098,
+  "preferred_delay_days": 60,
+  "oracle_verified": true
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FreightIQ Sprint 3 error response",
+  "type": "object",
+  "required": ["schema_version", "request_id", "status", "errors"],
+  "properties": {
+    "schema_version": {"const": "sprint3-error-v1"},
+    "request_id": {"type": "string"},
+    "status": {"enum": ["error", "infeasible", "unsupported", "insufficient_data"]},
+    "errors": {"type": "array", "items": {"type": "object"}}
+  },
+  "additionalProperties": false
+}

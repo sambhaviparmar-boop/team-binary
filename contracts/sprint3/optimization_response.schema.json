@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freightiq.local/sprint3/optimization_response.schema.json",
+  "title": "FreightIQ Sprint 3 recommendation response",
+  "type": "object",
+  "required": [
+    "schema_version", "request_id", "run_id", "generated_at", "solver_status",
+    "selected_plan", "expected_cost", "currency", "cost_breakdown",
+    "constraint_explanations", "binding_constraints", "alternatives",
+    "runner_up", "rejected_candidates", "oracle_verification",
+    "data_provenance", "assumptions", "warnings", "operational_ready"
+  ],
+  "properties": {
+    "schema_version": {"const": "sprint3-recommendation-v1"},
+    "request_id": {"type": "string", "minLength": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "solver_status": {"type": "string"},
+    "selected_plan": {"type": ["object", "null"]},
+    "expected_cost": {"type": ["number", "null"]},
+    "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+    "cost_breakdown": {"type": "array", "items": {"type": "object"}},
+    "forecast_distributions": {"type": "array", "items": {"type": "object"}},
+    "scenario_costs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["scenario_id", "probability_weight", "total_cost", "demurrage_cost", "currency", "feasible"],
+        "properties": {
+          "scenario_id": {"type": "string"},
+          "probability_weight": {"type": "number", "minimum": 0, "maximum": 1},
+          "total_cost": {"type": "number", "minimum": 0},
+          "demurrage_cost": {"type": "number", "minimum": 0},
+          "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+          "feasible": {"type": "boolean"}
+        }
+      }
+    },
+    "risk_metrics": {"type": ["object", "null"]},
+    "constraint_explanations": {"type": "array", "items": {"type": "object"}},
+    "binding_constraints": {"type": "array", "items": {"type": "string"}},
+    "alternatives": {"type": "array", "items": {"type": "object"}},
+    "runner_up": {"type": ["object", "null"]},
+    "rejected_candidates": {"type": "array", "items": {"type": "object"}},
+    "baseline_comparisons": {"type": "array", "items": {"type": "object"}},
+    "oracle_verification": {"type": ["object", "null"]},
+    "data_provenance": {"type": "array", "items": {"type": "object"}},
+    "assumptions": {"type": "array", "items": {"type": "string"}},
+    "warnings": {"type": "array", "items": {"type": "string"}},
+    "operational_ready": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}

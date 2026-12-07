@@ -1,0 +1,44 @@
+{
+  "assessment_date": "2025-09-01",
+  "assumptions": {
+    "congestion": "synthetic 0/3/6 day values; not an operational tariff",
+    "delivery_deadline_policy": "scenario counted time is synthetic",
+    "dependence_policy": "synthetic independence",
+    "freight_weights": {
+      "q10": 0.3,
+      "q50": 0.4,
+      "q90": 0.3
+    },
+    "spot_freight": "synthetic only; not a market quote"
+  },
+  "contract_version": "sprint3-phase7-demo-v1",
+  "evidence_classification": "synthetic development evidence",
+  "independent_oracle": {
+    "mismatches": [],
+    "verified": true
+  },
+  "model": {
+    "calibration_sha256": "8cb7db85b5031db9b6f68398bb19200e501fd4d50c9d597730a0f7e1565e1538",
+    "feature_contract_sha256": "3b59e71766b44bc96b13446162b7bb5ac7e452104df987b4ef7a843af3505bac",
+    "identifier": "frozen LightGBM",
+    "sha256": "8983db1f97a323783de41c25e136912e8c2e65641d748af981a5764606cee7c6"
+  },
+  "operational_recommendation": false,
+  "optimization": {
+    "equivalent_optimal_candidate_ids": [
+      "book-60"
+    ],
+    "objective_usd": 227926.0320107877,
+    "runner_up": "book-30",
+    "runner_up_cost_usd": 230142.72122274633,
+    "selected_booking": "book-60",
+    "selected_candidate_id": "book-60",
+    "status": "OPTIMAL"
+  },
+  "risk_metrics": {
+    "expected_cost": 227926.0320107877,
+    "maximum_scenario_cost": 280587.48412155797,
+    "minimum_scenario_cost": 202845.25729048086,
+    "probability_weighted_standard_deviation": 32084.512885375912
+  }
+}

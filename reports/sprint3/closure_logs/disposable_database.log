@@ -1,0 +1,157 @@
+2.31.0
+Data Collection/04_Database/sql/001_schema.sql
+NOTICE:  extension "timescaledb" already exists, skipping
+CREATE EXTENSION
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+        create_hypertable         
+----------------------------------
+ (1,public,market_observations,t)
+(1 row)
+
+CREATE TABLE
+         create_hypertable         
+-----------------------------------
+ (2,public,freight_observations,t)
+(1 row)
+
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+Data Collection/04_Database/sql/002_seed_berths_research.sql
+BEGIN
+INSERT 0 3
+INSERT 0 0
+COMMIT
+Data Collection/04_Database/sql/003_extend_derived_distance_proxies.sql
+BEGIN
+INSERT 0 0
+COMMIT
+Data Collection/04_Database/sql/004_sprint3_optimization.sql
+BEGIN
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+COMMIT
+BEGIN
+NOTICE:  relation "vessel_specs" already exists, skipping
+CREATE TABLE
+NOTICE:  relation "idx_vessel_specs_class_effective" already exists, skipping
+CREATE INDEX
+CREATE TABLE
+NOTICE:  relation "port_constraints" already exists, skipping
+NOTICE:  relation "uq_port_constraints_port_source" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "uq_port_constraints_berth_source" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "tide_windows" already exists, skipping
+CREATE TABLE
+NOTICE:  relation "idx_tide_windows_port_time" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "idx_tide_windows_berth_time" already exists, skipping
+CREATE INDEX
+CREATE TABLE
+NOTICE:  relation "transfer_options" already exists, skipping
+NOTICE:  relation "idx_transfer_options_ports" already exists, skipping
+CREATE INDEX
+CREATE TABLE
+NOTICE:  relation "cost_parameters" already exists, skipping
+NOTICE:  relation "uq_cost_parameters_port" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "uq_cost_parameters_berth" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "uq_cost_parameters_lane" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "uq_cost_parameters_transfer" already exists, skipping
+CREATE INDEX
+CREATE TABLE
+NOTICE:  relation "scenario_definitions" already exists, skipping
+NOTICE:  relation "idx_scenario_definitions_set_version" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "congestion_scenarios" already exists, skipping
+CREATE TABLE
+NOTICE:  relation "uq_congestion_scenarios_port" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "uq_congestion_scenarios_berth" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "idx_congestion_scenarios_location" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "forecast_distributions" already exists, skipping
+CREATE TABLE
+CREATE INDEX
+NOTICE:  relation "idx_forecast_distributions_target" already exists, skipping
+CREATE TABLE
+NOTICE:  relation "optimization_runs" already exists, skipping
+NOTICE:  relation "idx_optimization_runs_created" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "idx_optimization_runs_status" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "optimization_results" already exists, skipping
+CREATE TABLE
+NOTICE:  relation "idx_optimization_results_run" already exists, skipping
+CREATE INDEX
+NOTICE:  relation "idx_optimization_results_lane" already exists, skipping
+CREATE INDEX
+COMMIT
+10
+8
+BEGIN
+UPDATE 0
+ROLLBACK
+INSERT 0 1
+NOTICE:  PASS invalid source FK rejected
+DO
+NOTICE:  PASS negative LOA rejected
+BEGIN
+CREATE TABLE
+COPY 771
+DO
+INSERT 0 771
+COMMIT
+BEGIN
+CREATE TABLE
+COPY 771
+DO
+INSERT 0 0
+COMMIT
+BCI|257|257
+BDI|257|257
+BPI|257|257
+BEGIN
+CREATE TABLE
+COPY 771
+ERROR:  Unexpected or invalid index records found
+CONTEXT:  PL/pgSQL function inline_code_block line 40 at RAISE
+PASS index validation, rollback and repeatability

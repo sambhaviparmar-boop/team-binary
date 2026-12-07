@@ -1,0 +1,8 @@
+Verified DB, read-only, port, freight, total market: ('freightiq', 'on', 5432, 21912, 1263)
+Market observations: [('BRENT', 1263)]
+Community index source registration: []
+Sprint 3 tables/staging: (None, None, None)
+vessels.csv 790d7a0fd2bc76586107bf2f706c3c032e1c523d9cb796407e5a1f46dde2ff95
+demurrage_costs.csv d1815f0b36aec3f34a33cddd0181fe9a9124969d9422b1f7559fedd3a8967c77
+Frozen model and calibration: 8983db1f97a323783de41c25e136912e8c2e65641d748af981a5764606cee7c6
+Packaged indices SHA256: 1435c9abefccdf562438ea1b590448a8de0c1ed5bcd293344cbd4d6e37c84728

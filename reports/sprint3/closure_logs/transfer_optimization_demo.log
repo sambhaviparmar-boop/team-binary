@@ -1,0 +1,495 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "synthetic-direct-handymax",
+      "cost": 729112.0,
+      "cost_lines": [
+        {
+          "amount": 720000.0,
+          "code": "freight",
+          "currency": "USD",
+          "quantity": 9000.0,
+          "quantity_unit": "DMT",
+          "rate": 80.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:direct-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 100.0,
+          "code": "port_charge",
+          "currency": "USD",
+          "quantity": 1.0,
+          "quantity_unit": "call",
+          "rate": 100.0,
+          "rate_unit": "USD/call",
+          "scope": "leg:direct-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 9000.0,
+          "code": "handling",
+          "currency": "USD",
+          "quantity": 9000.0,
+          "quantity_unit": "DMT",
+          "rate": 1.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:direct-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 2.0,
+          "code": "waiting",
+          "currency": "USD",
+          "quantity": 0.08333333333333333,
+          "quantity_unit": "day",
+          "rate": 24.0,
+          "rate_unit": "USD/day",
+          "scope": "tide_wait:synthetic-handymax:synthetic-haldia:synthetic-haldia-neap-01",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 10.0,
+          "code": "demurrage",
+          "currency": "USD",
+          "quantity": 0.041666666666666664,
+          "quantity_unit": "day",
+          "rate": 240.0,
+          "rate_unit": "USD/day",
+          "scope": "tide_wait:synthetic-handymax:synthetic-haldia:synthetic-haldia-neap-01",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        }
+      ],
+      "currency": "USD",
+      "destination_port_id": "synthetic-haldia",
+      "legs": [
+        {
+          "cargo_quantity": 10000.0,
+          "destination_port_id": "synthetic-haldia",
+          "leg_id": "direct-leg",
+          "origin_port_id": "synthetic-paradip",
+          "unit": "WMT",
+          "vessel_class": "Handymax",
+          "vessel_id": "synthetic-handymax"
+        }
+      ],
+      "mode": "direct",
+      "origin_port_id": "synthetic-paradip",
+      "rejection_reasons": [],
+      "source_tags": [
+        "assumed"
+      ],
+      "status": "FEASIBLE"
+    },
+    {
+      "candidate_id": "synthetic-panamax-lighterage",
+      "cost": 736938.2857142857,
+      "cost_lines": [
+        {
+          "amount": 534857.1428571427,
+          "code": "freight",
+          "currency": "USD",
+          "quantity": 6685.714285714284,
+          "quantity_unit": "DMT",
+          "rate": 80.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:mother-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 100.0,
+          "code": "port_charge",
+          "currency": "USD",
+          "quantity": 1.0,
+          "quantity_unit": "call",
+          "rate": 100.0,
+          "rate_unit": "USD/call",
+          "scope": "leg:mother-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 6685.714285714284,
+          "code": "handling",
+          "currency": "USD",
+          "quantity": 6685.714285714284,
+          "quantity_unit": "DMT",
+          "rate": 1.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:mother-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 185142.85714285728,
+          "code": "freight",
+          "currency": "USD",
+          "quantity": 2314.285714285716,
+          "quantity_unit": "DMT",
+          "rate": 80.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:lightered-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 100.0,
+          "code": "port_charge",
+          "currency": "USD",
+          "quantity": 1.0,
+          "quantity_unit": "call",
+          "rate": 100.0,
+          "rate_unit": "USD/call",
+          "scope": "leg:lightered-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 2314.285714285716,
+          "code": "handling",
+          "currency": "USD",
+          "quantity": 2314.285714285716,
+          "quantity_unit": "DMT",
+          "rate": 1.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:lightered-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 7714.28571428572,
+          "code": "lighterage",
+          "currency": "USD",
+          "quantity": 2571.4285714285734,
+          "quantity_unit": "WMT",
+          "rate": 3.0,
+          "rate_unit": "USD/WMT",
+          "scope": "transfer:synthetic-sandheads-lighterage",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 2.0,
+          "code": "waiting",
+          "currency": "USD",
+          "quantity": 0.08333333333333333,
+          "quantity_unit": "day",
+          "rate": 24.0,
+          "rate_unit": "USD/day",
+          "scope": "tide_wait:synthetic-panamax:synthetic-haldia:synthetic-haldia-neap-01",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 10.0,
+          "code": "demurrage",
+          "currency": "USD",
+          "quantity": 0.041666666666666664,
+          "quantity_unit": "day",
+          "rate": 240.0,
+          "rate_unit": "USD/day",
+          "scope": "tide_wait:synthetic-panamax:synthetic-haldia:synthetic-haldia-neap-01",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 2.0,
+          "code": "waiting",
+          "currency": "USD",
+          "quantity": 0.08333333333333333,
+          "quantity_unit": "day",
+          "rate": 24.0,
+          "rate_unit": "USD/day",
+          "scope": "tide_wait:synthetic-handymax:synthetic-haldia:synthetic-haldia-neap-01",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 10.0,
+          "code": "demurrage",
+          "currency": "USD",
+          "quantity": 0.041666666666666664,
+          "quantity_unit": "day",
+          "rate": 240.0,
+          "rate_unit": "USD/day",
+          "scope": "tide_wait:synthetic-handymax:synthetic-haldia:synthetic-haldia-neap-01",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        }
+      ],
+      "currency": "USD",
+      "destination_port_id": "synthetic-haldia",
+      "legs": [
+        {
+          "cargo_quantity": 7428.571428571427,
+          "destination_port_id": "synthetic-haldia",
+          "leg_id": "mother-leg",
+          "origin_port_id": "synthetic-paradip",
+          "unit": "WMT",
+          "vessel_class": "Panamax",
+          "vessel_id": "synthetic-panamax"
+        },
+        {
+          "cargo_quantity": 2571.4285714285734,
+          "destination_port_id": "synthetic-haldia",
+          "leg_id": "lightered-leg",
+          "origin_port_id": "synthetic-paradip",
+          "unit": "WMT",
+          "vessel_class": "Handymax",
+          "vessel_id": "synthetic-handymax"
+        }
+      ],
+      "mode": "lighterage",
+      "origin_port_id": "synthetic-paradip",
+      "rejection_reasons": [],
+      "source_tags": [
+        "assumed"
+      ],
+      "status": "FEASIBLE"
+    },
+    {
+      "candidate_id": "synthetic-dhamra-transshipment",
+      "cost": 1488299.0,
+      "cost_lines": [
+        {
+          "amount": 720000.0,
+          "code": "freight",
+          "currency": "USD",
+          "quantity": 9000.0,
+          "quantity_unit": "DMT",
+          "rate": 80.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:first-coastal-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 100.0,
+          "code": "port_charge",
+          "currency": "USD",
+          "quantity": 1.0,
+          "quantity_unit": "call",
+          "rate": 100.0,
+          "rate_unit": "USD/call",
+          "scope": "leg:first-coastal-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 9000.0,
+          "code": "handling",
+          "currency": "USD",
+          "quantity": 9000.0,
+          "quantity_unit": "DMT",
+          "rate": 1.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:first-coastal-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 720000.0,
+          "code": "freight",
+          "currency": "USD",
+          "quantity": 9000.0,
+          "quantity_unit": "DMT",
+          "rate": 80.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:second-coastal-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 100.0,
+          "code": "port_charge",
+          "currency": "USD",
+          "quantity": 1.0,
+          "quantity_unit": "call",
+          "rate": 100.0,
+          "rate_unit": "USD/call",
+          "scope": "leg:second-coastal-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 9000.0,
+          "code": "handling",
+          "currency": "USD",
+          "quantity": 9000.0,
+          "quantity_unit": "DMT",
+          "rate": 1.0,
+          "rate_unit": "USD/DMT",
+          "scope": "leg:second-coastal-leg",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 30000.0,
+          "code": "transshipment",
+          "currency": "USD",
+          "quantity": 10000.0,
+          "quantity_unit": "WMT",
+          "rate": 3.0,
+          "rate_unit": "USD/WMT",
+          "scope": "transfer:synthetic-dhamra-transshipment",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 10.0,
+          "code": "storage",
+          "currency": "USD",
+          "quantity": 1.0,
+          "quantity_unit": "day",
+          "rate": 10.0,
+          "rate_unit": "USD/day",
+          "scope": "transfer:synthetic-dhamra-transshipment",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 9.0,
+          "code": "waiting",
+          "currency": "USD",
+          "quantity": 0.375,
+          "quantity_unit": "day",
+          "rate": 24.0,
+          "rate_unit": "USD/day",
+          "scope": "tide_wait:synthetic-supramax:synthetic-haldia:synthetic-haldia-transshipment-slot",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        },
+        {
+          "amount": 80.0,
+          "code": "demurrage",
+          "currency": "USD",
+          "quantity": 0.3333333333333333,
+          "quantity_unit": "day",
+          "rate": 240.0,
+          "rate_unit": "USD/day",
+          "scope": "tide_wait:synthetic-supramax:synthetic-haldia:synthetic-haldia-transshipment-slot",
+          "source": "isolated Phase 5 synthetic test input",
+          "source_tag": "synthetic",
+          "verification_status": "synthetic_test_only"
+        }
+      ],
+      "currency": "USD",
+      "destination_port_id": "synthetic-haldia",
+      "legs": [
+        {
+          "cargo_quantity": 10000.0,
+          "destination_port_id": "synthetic-dhamra",
+          "leg_id": "first-coastal-leg",
+          "origin_port_id": "synthetic-paradip",
+          "unit": "WMT",
+          "vessel_class": "Handymax",
+          "vessel_id": "synthetic-handymax"
+        },
+        {
+          "cargo_quantity": 10000.0,
+          "destination_port_id": "synthetic-haldia",
+          "leg_id": "second-coastal-leg",
+          "origin_port_id": "synthetic-dhamra",
+          "unit": "WMT",
+          "vessel_class": "Supramax",
+          "vessel_id": "synthetic-supramax"
+        }
+      ],
+      "mode": "transshipment",
+      "origin_port_id": "synthetic-paradip",
+      "rejection_reasons": [],
+      "source_tags": [
+        "assumed"
+      ],
+      "status": "FEASIBLE"
+    }
+  ],
+  "cargo": {
+    "commodity": "coking_coal",
+    "dry_quantity_dmt": 9000.0,
+    "moisture_percent": 10.0,
+    "quantity": 10000.0,
+    "request_id": "phase5-synthetic-cargo",
+    "source_tag": "synthetic",
+    "unit": "WMT"
+  },
+  "contract_version": "sprint3-phase5-demo-v1",
+  "evidence_classification": "synthetic development evidence",
+  "independent_oracle": {
+    "feasible_candidate_ids": [
+      "synthetic-dhamra-transshipment",
+      "synthetic-direct-handymax",
+      "synthetic-panamax-lighterage"
+    ],
+    "mismatches": [],
+    "optimal_candidate_ids": [
+      "synthetic-direct-handymax"
+    ],
+    "verified": true
+  },
+  "limitations": [
+    "All vessel, port, tide, transfer, time, and cost values are isolated synthetic test inputs.",
+    "The linear draft approximation is not a certified hydrostatic calculation.",
+    "No real tide schedule, berth service, commercial tariff, or operational recommendation is represented.",
+    "Forecast and stochastic optimization are not included."
+  ],
+  "official_acceptance_scenarios_executed": [],
+  "operational_recommendation": false,
+  "optimization": {
+    "currency": "USD",
+    "equivalent_optimal_candidate_ids": [
+      "synthetic-direct-handymax"
+    ],
+    "objective_value": 729112.0,
+    "rejected_candidates": [],
+    "runner_up_candidate_id": "synthetic-panamax-lighterage",
+    "runner_up_cost": 736938.2857142857,
+    "selected_candidate_id": "synthetic-direct-handymax",
+    "solver": "SCIP",
+    "solver_version": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+    "status": "OPTIMAL"
+  },
+  "synthetic_tide_example": {
+    "direct_panamax_rejection_reasons": [
+      "Draft-limited intake is 7428.571 WMT; 2571.429 WMT would require separately verified lighterage or another transfer option."
+    ],
+    "direct_panamax_status": "INFEASIBLE",
+    "draft_limit_m": 7.8,
+    "note": "The 7.8 m value is used only as an illustrative test input, not a tide observation.",
+    "panamax_max_intake_wmt": 7428.571428571427,
+    "port_id": "synthetic-haldia",
+    "slot_id": "synthetic-haldia-neap-01",
+    "source_status": "synthetic_test_only"
+  }
+}

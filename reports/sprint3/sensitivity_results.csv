@@ -1,0 +1,15 @@
+parameter,original_value,modified_value,unit,baseline_candidate,selected_candidate,baseline_cost_usd,expected_total_cost,cost_difference,optimal_decision_changed,solver_status,oracle_verified,classification
+freight_rate,100,110,USD/DMT,synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct,synthetic-supramax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct,918540.0,954540.0,36000.0,True,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+quantity,10000,55000,WMT,synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct,synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct,918540.0,5049540.0,4131000.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+moisture,10,15,%,synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct,synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct,918540.0,867540.0,-51000.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+handling_rate,2,4,USD/DMT,synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct,synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct,918540.0,936540.0,18000.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+allowable_draft_m,7.8,7.7,m,direct,direct,729112.0,729112.0,0.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+lighterage_charge_usd,3,6,USD/WMT,direct,direct,729112.0,729112.0,0.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+transfer_throughput,10000,15000,WMT/day,direct,direct,729112.0,729112.0,0.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+transshipment_cost,3,1,USD/WMT,direct,direct,729112.0,729112.0,0.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+congestion_wait_days,6,9,days,book-60,book-60,224218.07479316188,224758.07479316188,540.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+congestion_probability,0.1,0.25,probability,book-60,book-60,224218.07479316188,225688.07479316188,1470.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+demurrage_rate_usd_per_day,1000,192295.52,USD/day,book-60,book-60,224218.07479316188,396384.0427931619,172165.968,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+allowed_laytime,5,3,days,book-60,book-60,224218.07479316188,225518.07479316188,1300.0,False,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+delivery_deadline_days,75,25,days,book-30,book-now,226386.57510920838,484860.00000000006,258473.42489079168,True,OPTIMAL,True,synthetic; demurrage stress magnitude research-only
+booking_horizon_days,60,30,days,book-60,book-30,224218.07479316188,226386.57510920838,2168.5003160464985,True,OPTIMAL,True,synthetic; demurrage stress magnitude research-only

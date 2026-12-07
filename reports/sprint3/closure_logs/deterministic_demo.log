@@ -1,0 +1,166 @@
+{
+  "evidence_classification": "synthetic development only",
+  "operational_recommendation": false,
+  "official_acceptance_scenarios_executed": [],
+  "cargo": {
+    "quantity": 10000.0,
+    "basis": "WMT",
+    "commodity": "coking_coal",
+    "moisture_percent": 8.0
+  },
+  "solver": {
+    "status": "OPTIMAL",
+    "name": "SCIP",
+    "version": "SCIP 10.0.0 [LP solver: SoPlex 8.0.0]",
+    "objective_usd": 920525.0,
+    "variable_count": 2,
+    "constraint_count": 1,
+    "feasible_candidate_ids": [
+      "synthetic-supramax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct",
+      "synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct"
+    ],
+    "equivalent_optimal_candidate_ids": [
+      "synthetic-supramax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct"
+    ]
+  },
+  "selected_plan": {
+    "candidate_id": "synthetic-supramax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct",
+    "vessel_class": "Supramax",
+    "port_id": "synthetic-paradip",
+    "classification": "synthetic",
+    "provenance": [
+      {
+        "source_reference": "Sprint 3 Phase 3 isolated synthetic test fixture",
+        "data_status": "assumed",
+        "effective_from": "2026-01-01",
+        "effective_to": "2027-12-31"
+      },
+      {
+        "source_reference": "Sprint 3 Phase 3 isolated synthetic test fixture",
+        "data_status": "assumed",
+        "effective_from": "2026-01-01",
+        "effective_to": "2027-12-31"
+      },
+      {
+        "source_reference": "Sprint 3 Phase 3 isolated synthetic test fixture",
+        "data_status": "assumed",
+        "effective_from": "2026-01-01",
+        "effective_to": "2027-12-31"
+      },
+      {
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "data_status": "assumed",
+        "effective_from": "2026-01-01",
+        "effective_to": "2027-12-31"
+      },
+      {
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "data_status": "assumed",
+        "effective_from": "2026-01-01",
+        "effective_to": "2027-12-31"
+      },
+      {
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "data_status": "assumed",
+        "effective_from": "2026-01-01",
+        "effective_to": "2027-12-31"
+      },
+      {
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "data_status": "assumed",
+        "effective_from": "2026-01-01",
+        "effective_to": "2027-12-31"
+      },
+      {
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "data_status": "assumed",
+        "effective_from": "2026-01-01",
+        "effective_to": "2027-12-31"
+      }
+    ],
+    "cost_breakdown": [
+      {
+        "cost_code": "freight",
+        "quantity": 9200.0,
+        "quantity_unit": "DMT",
+        "unit_rate": 98.0,
+        "rate_unit": "USD/DMT",
+        "amount": 901600.0,
+        "currency": "USD",
+        "source_tag": "synthetic",
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "included_in_freight": false
+      },
+      {
+        "cost_code": "port_charge",
+        "quantity": 1.0,
+        "quantity_unit": "call",
+        "unit_rate": 500.0,
+        "rate_unit": "USD/call",
+        "amount": 500.0,
+        "currency": "USD",
+        "source_tag": "synthetic",
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "included_in_freight": false
+      },
+      {
+        "cost_code": "handling",
+        "quantity": 9200.0,
+        "quantity_unit": "DMT",
+        "unit_rate": 2.0,
+        "rate_unit": "USD/tonne",
+        "amount": 18400.0,
+        "currency": "USD",
+        "source_tag": "synthetic",
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "included_in_freight": false
+      },
+      {
+        "cost_code": "waiting",
+        "quantity": 1.5,
+        "quantity_unit": "day",
+        "unit_rate": 10.0,
+        "rate_unit": "USD/day",
+        "amount": 15.0,
+        "currency": "USD",
+        "source_tag": "synthetic",
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "included_in_freight": false
+      },
+      {
+        "cost_code": "demurrage",
+        "quantity": 0.5,
+        "quantity_unit": "day",
+        "unit_rate": 20.0,
+        "rate_unit": "USD/day",
+        "amount": 10.0,
+        "currency": "USD",
+        "source_tag": "synthetic",
+        "source_reference": "synthetic-only CLI demonstration schedule",
+        "included_in_freight": false
+      }
+    ]
+  },
+  "maximum_intake_by_candidate_wmt": {
+    "Supramax": 50000.0,
+    "Panamax": 65000.0,
+    "Capesize": 67500.0
+  },
+  "rejected_candidates": [
+    {
+      "candidate_id": "synthetic-capesize|synthetic-paradip|synthetic-paradip-coal|no-tide|direct",
+      "vessel_class": "Capesize",
+      "reasons": [
+        "Vessel beam exceeds berth limit."
+      ]
+    }
+  ],
+  "independent_oracle": {
+    "verified": true,
+    "objective_usd": 920525.0,
+    "optimal_candidate_ids": [
+      "synthetic-supramax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct"
+    ],
+    "mismatches": []
+  }
+}

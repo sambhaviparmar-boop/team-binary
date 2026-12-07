@@ -1,0 +1,104 @@
+{
+  "classification": "unverified research only; not a contract rate",
+  "illustrative_cost_usd": 168560.13666228642,
+  "illustrative_demurrage_days": 1.5,
+  "original": 2500,
+  "outlier_fences": [
+    -33678.56876543248,
+    218394.80565871217
+  ],
+  "positive_hours": 1823,
+  "rates_by_charter": [
+    {
+      "charter_party_type": "overall",
+      "count": 2500,
+      "max": 276710.83062645013,
+      "mean": 96218.6957337443,
+      "median": 84612.76167664671,
+      "min": 21479.190110257266,
+      "outliers": 36,
+      "p25": 60848.94664362177,
+      "p75": 123867.29024965793,
+      "p95": 192295.51859605365,
+      "positive_hours": 1823,
+      "zero_hours": 677
+    },
+    {
+      "charter_party_type": "coa",
+      "count": 654,
+      "max": 249101.11194590532,
+      "mean": 98873.51299081647,
+      "median": 87414.57327439645,
+      "min": 25459.080103359178,
+      "outliers": 10,
+      "p25": 61878.46003262643,
+      "p75": 126847.65996067162,
+      "p95": 198077.54260763637,
+      "positive_hours": 485,
+      "zero_hours": 169
+    },
+    {
+      "charter_party_type": "spot",
+      "count": 628,
+      "max": 276710.83062645013,
+      "mean": 95573.34838115511,
+      "median": 82722.5237444222,
+      "min": 22200.53840924541,
+      "outliers": 5,
+      "p25": 59729.79329489643,
+      "p75": 123550.80936068743,
+      "p95": 194021.25801769563,
+      "positive_hours": 458,
+      "zero_hours": 170
+    },
+    {
+      "charter_party_type": "time_charter",
+      "count": 606,
+      "max": 276190.7093655589,
+      "mean": 96107.40810947312,
+      "median": 83777.53264916902,
+      "min": 21479.190110257266,
+      "outliers": 11,
+      "p25": 62454.8003321297,
+      "p75": 124105.42737011328,
+      "p95": 180830.92976528525,
+      "positive_hours": 442,
+      "zero_hours": 164
+    },
+    {
+      "charter_party_type": "voyage_charter",
+      "count": 612,
+      "max": 252446.47544204321,
+      "mean": 94066.12004363861,
+      "median": 82712.60263957117,
+      "min": 22578.78970984146,
+      "outliers": 10,
+      "p25": 59018.20159669957,
+      "p75": 120234.59282817204,
+      "p95": 190774.29015227238,
+      "positive_hours": 438,
+      "zero_hours": 174
+    }
+  ],
+  "research_record": {
+    "charter_party_type": "voyage_charter",
+    "claim_dispute_probability": "0.1007",
+    "data_classification": "research_only",
+    "demurrage_hours": "15.22",
+    "demurrage_id": "DEM-0000000002",
+    "demurrage_usd": "71263.48",
+    "implied_demurrage_usd_per_day": "112373.42444152429",
+    "implied_demurrage_usd_per_hour": "4682.226018396846",
+    "laycan_missed_flag": "0",
+    "outlier_flag": "False",
+    "rate_derivation_method": "observed_cost / observed_hours; daily = hourly * 24",
+    "source_reference": "demurrage_costs.csv",
+    "verification_status": "unverified",
+    "voyage_id": "VOY-000000002"
+  },
+  "synthetic_assumptions": {
+    "allowed_laytime_days": 2.0,
+    "counted_days": 3.5
+  },
+  "zero_hours": 677
+}

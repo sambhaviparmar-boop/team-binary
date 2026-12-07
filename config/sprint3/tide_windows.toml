@@ -1,0 +1,13 @@
+schema_version = 1
+document_type = "tide_windows"
+data_status = "template_only"
+source_document = "Date-specific port-authority tide tables and allowable-draft notices are required."
+allowed_record_statuses = ["verified", "research_stage", "calibrated", "assumed"]
+records = []
+
+requirements = [
+  "At least six sourced slots covering spring and neap conditions for the Haldia/Sandheads tradeoff (Action Plan DM-6, page 10).",
+  "Each operational slot needs a date/time interval, tide type, allowable draft, vertical datum, port/berth scope, source, and verification state.",
+  "Do not turn the S1 scenario input of 7.8 m into a dated tide observation or a general Haldia limit.",
+  "The 0.7 m spring-tide increment in Action Plan section 6.5, page 9 is explicitly an example marked [Verify], not a populated tide value."
+]

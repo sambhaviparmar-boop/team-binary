@@ -1,0 +1,31 @@
+{
+  "absolute_savings": 109860.0,
+  "b0": {
+    "cost": 1030400.0,
+    "mode": "direct",
+    "port": "synthetic-paradip",
+    "vessel": "Panamax"
+  },
+  "b1": {
+    "cost": 1030400.0,
+    "mode": "direct",
+    "port": "synthetic-paradip",
+    "vessel": "Panamax"
+  },
+  "cargo_request_id": "PHASE9-SYNTHETIC",
+  "data_classification": "synthetic historical replay assumptions",
+  "decision_origin": "2026-12-05",
+  "freightiq": {
+    "cost": 920540.0,
+    "mode": "direct",
+    "port": "synthetic-paradip",
+    "vessel": "Supramax"
+  },
+  "independent_verification": true,
+  "limitations": [
+    "Synthetic rates and costs only",
+    "No real-world commercial savings claim",
+    "Formal B0/B1 replay remains blocked by operational data"
+  ],
+  "percentage_savings": 10.661878881987578
+}

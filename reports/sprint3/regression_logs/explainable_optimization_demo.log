@@ -1,0 +1,341 @@
+{
+  "alternatives": [
+    {
+      "berth": "synthetic-paradip-coal",
+      "booking_offset": 0,
+      "candidate_id": "synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct",
+      "cost_difference_from_selected": 126000.0,
+      "equivalent_optimum": false,
+      "objective_cost": 1026540.0,
+      "port": "synthetic-paradip",
+      "transportation_mode": "direct",
+      "vessel": "Panamax"
+    }
+  ],
+  "assumptions": [
+    "Deterministic complete-plan bounded candidate set.",
+    "No global maritime network optimality claim."
+  ],
+  "baseline_comparisons": [],
+  "binding_constraints": [],
+  "constraint_explanations": [
+    {
+      "active": false,
+      "actual_value": "assumed/synthetic/synthetic_test_only",
+      "allowed_value": "eligible source for selected validation mode",
+      "constraint_id": "vessel:synthetic-supramax_source_eligibility",
+      "margin": null,
+      "name": "vessel:synthetic-supramax_source_eligibility",
+      "source_provenance": "Sprint 3 Phase 3 isolated synthetic test fixture",
+      "status": "FEASIBLE",
+      "unit": null
+    },
+    {
+      "active": false,
+      "actual_value": "assumed/synthetic/synthetic_test_only",
+      "allowed_value": "eligible source for selected validation mode",
+      "constraint_id": "port:synthetic-paradip_source_eligibility",
+      "margin": null,
+      "name": "port:synthetic-paradip_source_eligibility",
+      "source_provenance": "Sprint 3 Phase 3 isolated synthetic test fixture",
+      "status": "FEASIBLE",
+      "unit": null
+    },
+    {
+      "active": false,
+      "actual_value": "assumed/synthetic/synthetic_test_only",
+      "allowed_value": "eligible source for selected validation mode",
+      "constraint_id": "berth:synthetic-paradip-coal_source_eligibility",
+      "margin": null,
+      "name": "berth:synthetic-paradip-coal_source_eligibility",
+      "source_provenance": "Sprint 3 Phase 3 isolated synthetic test fixture",
+      "status": "FEASIBLE",
+      "unit": null
+    },
+    {
+      "active": false,
+      "actual_value": 10000.0,
+      "allowed_value": 50000.0,
+      "constraint_id": "vessel_cargo_capacity",
+      "margin": 40000.0,
+      "name": "vessel_cargo_capacity",
+      "source_provenance": "Sprint 3 Phase 3 isolated synthetic test fixture",
+      "status": "FEASIBLE",
+      "unit": "WMT"
+    },
+    {
+      "active": false,
+      "actual_value": 7.2,
+      "allowed_value": 14.5,
+      "constraint_id": "vessel_loaded_draft",
+      "margin": 7.3,
+      "name": "vessel_loaded_draft",
+      "source_provenance": "Sprint 3 Phase 3 isolated synthetic test fixture",
+      "status": "FEASIBLE",
+      "unit": "m"
+    },
+    {
+      "active": false,
+      "actual_value": 200.0,
+      "allowed_value": 300.0,
+      "constraint_id": "berth_loa",
+      "margin": 100.0,
+      "name": "berth_loa",
+      "source_provenance": "Sprint 3 Phase 3 isolated synthetic test fixture",
+      "status": "FEASIBLE",
+      "unit": "m"
+    },
+    {
+      "active": false,
+      "actual_value": 32.0,
+      "allowed_value": 40.0,
+      "constraint_id": "berth_beam",
+      "margin": 8.0,
+      "name": "berth_beam",
+      "source_provenance": "Sprint 3 Phase 3 isolated synthetic test fixture",
+      "status": "FEASIBLE",
+      "unit": "m"
+    },
+    {
+      "active": false,
+      "actual_value": "coking_coal",
+      "allowed_value": [
+        "coking_coal",
+        "thermal_coal"
+      ],
+      "constraint_id": "berth_commodity",
+      "margin": null,
+      "name": "berth_commodity",
+      "source_provenance": "Sprint 3 Phase 3 isolated synthetic test fixture",
+      "status": "FEASIBLE",
+      "unit": null
+    }
+  ],
+  "cost_breakdown": [
+    {
+      "amount": 882000.0,
+      "cost_code": "freight",
+      "currency": "USD",
+      "quantity": 9000.0,
+      "quantity_unit": "DMT",
+      "rate_unit": "USD/DMT",
+      "scope_id": null,
+      "source_tag": "synthetic",
+      "unit_rate": 98.0,
+      "verification_status": "synthetic_test_only"
+    },
+    {
+      "amount": 500.0,
+      "cost_code": "port_charge",
+      "currency": "USD",
+      "quantity": 1.0,
+      "quantity_unit": "call",
+      "rate_unit": "USD/call",
+      "scope_id": null,
+      "source_tag": "synthetic",
+      "unit_rate": 500.0,
+      "verification_status": "synthetic_test_only"
+    },
+    {
+      "amount": 18000.0,
+      "cost_code": "handling",
+      "currency": "USD",
+      "quantity": 9000.0,
+      "quantity_unit": "DMT",
+      "rate_unit": "USD/tonne",
+      "scope_id": null,
+      "source_tag": "synthetic",
+      "unit_rate": 2.0,
+      "verification_status": "synthetic_test_only"
+    },
+    {
+      "amount": 20.0,
+      "cost_code": "waiting",
+      "currency": "USD",
+      "quantity": 2.0,
+      "quantity_unit": "day",
+      "rate_unit": "USD/day",
+      "scope_id": null,
+      "source_tag": "synthetic",
+      "unit_rate": 10.0,
+      "verification_status": "synthetic_test_only"
+    },
+    {
+      "amount": 20.0,
+      "cost_code": "demurrage",
+      "currency": "USD",
+      "quantity": 1.0,
+      "quantity_unit": "day",
+      "rate_unit": "USD/day",
+      "scope_id": null,
+      "source_tag": "synthetic",
+      "unit_rate": 20.0,
+      "verification_status": "synthetic_test_only"
+    }
+  ],
+  "currency": "USD",
+  "data_provenance": [
+    {
+      "classification": "synthetic"
+    }
+  ],
+  "expected_cost": 900540.0,
+  "forecast_distributions": [],
+  "generated_at": "2026-12-06T23:19:43.696776+05:30",
+  "operational_ready": false,
+  "oracle_verification": {
+    "mismatches": [],
+    "verified": true
+  },
+  "rejected_candidates": [],
+  "request_id": "synthetic-direct-cargo",
+  "risk_metrics": null,
+  "run_id": "phase10-synthetic-demo",
+  "runner_up": {
+    "berth": "synthetic-paradip-coal",
+    "booking_offset": 0,
+    "candidate_id": "synthetic-panamax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct",
+    "cost_difference_from_selected": 126000.0,
+    "equivalent_optimum": false,
+    "objective_cost": 1026540.0,
+    "port": "synthetic-paradip",
+    "transportation_mode": "direct",
+    "vessel": "Panamax"
+  },
+  "schema_version": "sprint3-recommendation-v1",
+  "selected_plan": {
+    "berth_id": "synthetic-paradip-coal",
+    "booking_offset": 0,
+    "candidate_id": "synthetic-supramax|synthetic-paradip|synthetic-paradip-coal|no-tide|direct",
+    "cargo_basis": "WMT",
+    "cargo_quantity_tonnes": 10000.0,
+    "port_id": "synthetic-paradip",
+    "transportation_mode": "direct",
+    "vessel_class": "Supramax",
+    "vessel_id": "synthetic-supramax"
+  },
+  "solver_status": "OPTIMAL",
+  "warnings": [
+    "Synthetic development evidence only."
+  ]
+}
+{
+  "alternatives": [
+    {
+      "booking_offset": 0,
+      "candidate_id": "panamax-now",
+      "cost_difference_from_selected": 126000.0,
+      "equivalent_optimum": false,
+      "objective_cost": 1026540.0
+    }
+  ],
+  "assumptions": [
+    "Bounded complete-plan stochastic selection.",
+    "No recourse after scenario realization."
+  ],
+  "baseline_comparisons": [],
+  "binding_constraints": [],
+  "constraint_explanations": [],
+  "cost_breakdown": [
+    {
+      "amount": 900000.0,
+      "cost_code": "expected_freight",
+      "currency": "USD"
+    },
+    {
+      "amount": 500.0,
+      "cost_code": "expected_port_charges",
+      "currency": "USD"
+    },
+    {
+      "amount": 40.0,
+      "cost_code": "expected_handling",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_tidal_waiting",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_congestion_waiting",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_demurrage",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_lighterage",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_transshipment",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_onward_delivery",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_other",
+      "currency": "USD"
+    },
+    {
+      "amount": 900540.0,
+      "cost_code": "expected_total",
+      "currency": "USD"
+    }
+  ],
+  "currency": "USD",
+  "data_provenance": [
+    {
+      "classification": "synthetic"
+    }
+  ],
+  "expected_cost": 900540.0,
+  "forecast_distributions": [],
+  "generated_at": "2026-12-06T23:19:43.698350+05:30",
+  "operational_ready": false,
+  "oracle_verification": {
+    "mismatches": [],
+    "verified": true
+  },
+  "rejected_candidates": [],
+  "request_id": "synthetic-stochastic",
+  "risk_metrics": {
+    "expected_cost": 900540.0,
+    "expected_demurrage": 0.0,
+    "expected_freight_cost": 900000.0,
+    "maximum_scenario_cost": 900540.0,
+    "minimum_scenario_cost": 900540.0,
+    "probability_of_exceeding_budget": null,
+    "probability_weighted_standard_deviation": 0.0
+  },
+  "run_id": "phase11-stochastic-synthetic",
+  "runner_up": {
+    "booking_offset": 0,
+    "candidate_id": "panamax-now",
+    "cost_difference_from_selected": 126000.0,
+    "equivalent_optimum": false,
+    "objective_cost": 1026540.0
+  },
+  "schema_version": "sprint3-recommendation-v1",
+  "selected_plan": {
+    "booking_alternative": "now",
+    "booking_offset": 0,
+    "candidate_id": "supramax-now",
+    "transportation_mode": "complete_plan"
+  },
+  "solver_status": "OPTIMAL",
+  "warnings": [
+    "Discrete scenario extrema are not calibrated confidence bounds.",
+    "Synthetic development evidence only unless source provenance is operational."
+  ]
+}

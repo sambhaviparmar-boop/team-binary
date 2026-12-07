@@ -1,0 +1,37 @@
+{
+  "candidate_eligibility": {
+    "not_eligible": 11727
+  },
+  "classification": "unverified research only",
+  "confirmed_physical_specifications": 0,
+  "derived_classes": {
+    "Capesize": 346,
+    "Panamax": 504,
+    "Supramax/Handymax (combined; not allocated)": 908,
+    "missing_dwt": 8829,
+    "outside_supported_ranges": 1140
+  },
+  "missing_mandatory_inputs": {
+    "laden_draft_m": 11727,
+    "light_draft_m": 11727,
+    "speed_knots": 11727,
+    "usable_cargo_capacity_tonnes": 11727,
+    "verified_beam_m": 11727,
+    "verified_dwt_tonnes": 11727,
+    "verified_loa_m": 11727
+  },
+  "original": 68337,
+  "rejection_reasons": {
+    "beam_outside_research_screen": 3,
+    "conflicting_beam_observations_or_units": 7,
+    "conflicting_length_observations_or_units": 18,
+    "future_build_year": 1,
+    "length_outside_research_screen": 4,
+    "physical_or_classification_source_conflict": 145,
+    "ship_draught_outside_research_screen": 3
+  },
+  "rejections": 174,
+  "relevant_bulk": 11901,
+  "screened": 11727,
+  "screened_with_positive_reported_dwt_dimensions_draft": 2530
+}

@@ -1,0 +1,19 @@
+## feature/sprint3-optimization
+ M README.md
+?? "Data Collection/02_Raw_Data/"
+?? "Data Collection/03_Processed_Data/Sprint3/"
+?? "Data Collection/04_Database/sql/004_sprint3_optimization.sql"
+?? "Data Collection/04_Database/sql/research_staging_proposal.sql"
+?? "Data Collection/06_Validation/scripts/validate_sprint3_datasets.py"
+?? "Data Collection/08_Code_and_Handover/scripts/export_sprint3_staging_sql.py"
+?? "Data Collection/08_Code_and_Handover/scripts/process_demurrage_data.py"
+?? "Data Collection/08_Code_and_Handover/scripts/process_vessel_data.py"
+?? config/
+?? contracts/
+?? docs/
+?? optimization/
+?? reports/
+?? requirements-sprint3.txt
+?? tests/
+?? validation/
+?? verification_output/

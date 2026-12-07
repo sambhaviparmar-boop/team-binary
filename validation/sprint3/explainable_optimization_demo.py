@@ -1,0 +1,157 @@
+"""Synthetic explainable recommendation generated from an actual deterministic solver."""
+
+from datetime import date
+from pathlib import Path
+
+from decimal import Decimal
+from optimization.api_contract import build_recommendation_response
+from optimization.explainer import explain_deterministic_result
+from optimization.oracle import verify_milp_result
+from optimization.schemas import DeterministicOptimizationInput, ValidationMode
+from optimization.solver import solve_deterministic
+from tests.sprint3.deterministic_fixtures import prepare_one_plan, synthetic_cargo, synthetic_cost_input
+from optimization.schemas import (
+    BookingAlternative,
+    BookingOption,
+    CargoRequest,
+    DataClassification,
+    DependencePolicy,
+    ExpectedCostBreakdown,
+    FeasibilityStatus,
+    FreightScenario,
+    JointScenario,
+    RiskMetrics,
+    ScenarioCostBreakdown,
+    StochasticCandidatePlan,
+    StochasticOptimizationInput,
+)
+from optimization.stochastic_solver import solve_stochastic
+from optimization.oracle import verify_stochastic_milp_result
+from optimization.explainer import explain_stochastic_result
+
+
+def main() -> None:
+    cargo = synthetic_cargo(10_000)
+    panamax = prepare_one_plan(
+        vessel_class="Panamax",
+        port_name="Paradip",
+        cargo=cargo,
+        cost_input=synthetic_cost_input(freight_rate=112.0),
+    )
+    supramax = prepare_one_plan(
+        vessel_class="Supramax",
+        port_name="Paradip",
+        cargo=cargo,
+        cost_input=synthetic_cost_input(freight_rate=98.0),
+    )
+    request = DeterministicOptimizationInput(
+        cargo=cargo,
+        candidate_plans=(panamax, supramax),
+        evaluation_date=date(2026, 12, 5),
+        validation_mode=ValidationMode.DEVELOPMENT,
+        currency="USD",
+    )
+    result = solve_deterministic(request)
+    oracle = verify_milp_result(request, result)
+    explanation = explain_deterministic_result(request, result)
+    response = build_recommendation_response(
+        request_id=cargo.request_id,
+        run_id="phase10-synthetic-demo",
+        explanation=explanation,
+        currency="USD",
+        oracle_verification={
+            "verified": oracle.verified,
+            "mismatches": list(oracle.mismatches),
+        },
+        data_classification="synthetic",
+    )
+    freight = FreightScenario("q50", "q50", Decimal("100"), 1.0)
+    joint = JointScenario(
+        "q50:synthetic",
+        freight,
+        None,
+        1.0,
+        DependencePolicy.SUPPLIED_JOINT,
+        "synthetic phase10 demonstration",
+        supplied_joint_distribution=True,
+    )
+    stochastic_candidates = []
+    for candidate_id, expected in (("supramax-now", 900540.0), ("panamax-now", 1026540.0)):
+        scenario = ScenarioCostBreakdown(
+            "q50:synthetic", 1.0,
+            expected - 540.0, 500.0, 40.0, 0.0, 0.0, 0.0,
+            0.0, 0.0, 0.0, 0.0, expected, "USD", 1.0, True,
+        )
+        breakdown = ExpectedCostBreakdown(
+            expected,
+            scenario.freight_cost,
+            scenario.demurrage_cost,
+            "USD",
+            (scenario,),
+        )
+        option = BookingOption(
+            candidate_id,
+            0,
+            BookingAlternative.NOW,
+            spot_freight_rate=Decimal("100"),
+        )
+        stochastic_candidates.append(
+            StochasticCandidatePlan(
+                candidate_id,
+                {"synthetic": candidate_id},
+                option,
+                breakdown,
+                RiskMetrics(expected, expected, expected, scenario.freight_cost, 0.0, 0.0),
+                FeasibilityStatus.FEASIBLE,
+                classification=DataClassification.SYNTHETIC,
+            )
+        )
+    stochastic_request = StochasticOptimizationInput(
+        cargo=CargoRequest("synthetic-stochastic", 10000, "coking_coal", "WMT", 8.0),
+        candidate_plans=tuple(stochastic_candidates),
+        freight_scenarios=(freight,),
+        congestion_scenarios=tuple(),
+        joint_scenarios=(joint,),
+        booking_options=tuple(),
+        evaluation_date=date(2026, 12, 5),
+        validation_mode=ValidationMode.DEVELOPMENT,
+        currency="USD",
+    )
+    stochastic_result = solve_stochastic(stochastic_request)
+    stochastic_oracle = verify_stochastic_milp_result(stochastic_request, stochastic_result)
+    stochastic_explanation = explain_stochastic_result(
+        stochastic_request,
+        stochastic_result,
+        oracle_verification={
+            "verified": stochastic_oracle.verified,
+            "mismatches": list(stochastic_oracle.mismatches),
+        },
+    )
+    stochastic_response = build_recommendation_response(
+        request_id="synthetic-stochastic",
+        run_id="phase11-stochastic-synthetic",
+        explanation=stochastic_explanation,
+        currency="USD",
+        oracle_verification={
+            "verified": stochastic_oracle.verified,
+            "mismatches": list(stochastic_oracle.mismatches),
+        },
+        data_classification="synthetic",
+    )
+    payload = response.to_json()
+    print(payload)
+    example_path = (
+        Path(__file__).resolve().parents[2]
+        / "contracts"
+        / "sprint3"
+        / "example_optimal_response.json"
+    )
+    example_path.write_text(payload + "\n")
+    stochastic_payload = stochastic_response.to_json()
+    print(stochastic_payload)
+    report_path = Path(__file__).resolve().parents[2] / "reports" / "sprint3" / "stochastic_recommendation.json"
+    report_path.write_text(stochastic_payload + "\n")
+
+
+if __name__ == "__main__":
+    main()

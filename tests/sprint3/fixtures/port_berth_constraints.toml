@@ -1,0 +1,76 @@
+schema_version = 1
+document_type = "port_berth_constraints"
+data_status = "assumed"
+
+[[records]]
+port_id = "synthetic-haldia"
+port = "Haldia"
+allowable_draft_m = 8.5
+max_dwt_tonnes = 75000
+requires_tide_window = true
+berth_id = "synthetic-haldia-coal"
+berth = "Synthetic Coal Berth"
+berth_loa_m = 239
+max_beam_m = 34
+berth_type = "manual"
+allowed_commodities = ["coking_coal", "thermal_coal"]
+data_status = "assumed"
+verification_status = "synthetic_test_only"
+source_tag = "synthetic"
+source_reference = "Sprint 3 Phase 3 isolated synthetic test fixture"
+effective_from = 2026-01-01
+effective_to = 2027-12-31
+
+[[records]]
+port_id = "synthetic-paradip"
+port = "Paradip"
+allowable_draft_m = 14.5
+requires_tide_window = false
+berth_id = "synthetic-paradip-coal"
+berth = "Synthetic Coal Berth"
+berth_loa_m = 300
+max_beam_m = 40
+berth_type = "mechanized"
+allowed_commodities = ["coking_coal", "thermal_coal"]
+data_status = "assumed"
+verification_status = "synthetic_test_only"
+source_tag = "synthetic"
+source_reference = "Sprint 3 Phase 3 isolated synthetic test fixture"
+effective_from = 2026-01-01
+effective_to = 2027-12-31
+
+[[records]]
+port_id = "synthetic-visakhapatnam"
+port = "Visakhapatnam"
+allowable_draft_m = 14.5
+requires_tide_window = false
+berth_id = "synthetic-visakhapatnam-coal"
+berth = "Synthetic Coal Berth"
+berth_loa_m = 240
+max_beam_m = 38
+berth_type = "mechanized"
+allowed_commodities = ["coking_coal", "thermal_coal"]
+data_status = "assumed"
+verification_status = "synthetic_test_only"
+source_tag = "synthetic"
+source_reference = "Sprint 3 Phase 3 isolated synthetic test fixture"
+effective_from = 2026-01-01
+effective_to = 2027-12-31
+
+[[records]]
+port_id = "synthetic-dhamra"
+port = "Dhamra"
+allowable_draft_m = 18
+requires_tide_window = false
+berth_id = "synthetic-dhamra-coal"
+berth = "Synthetic Coal Berth"
+berth_loa_m = 300
+max_beam_m = 45
+berth_type = "deep_water"
+allowed_commodities = ["coking_coal", "thermal_coal"]
+data_status = "assumed"
+verification_status = "synthetic_test_only"
+source_tag = "synthetic"
+source_reference = "Sprint 3 Phase 3 isolated synthetic test fixture"
+effective_from = 2026-01-01
+effective_to = 2027-12-31

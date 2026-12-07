@@ -1,0 +1,25 @@
+Validating available weekly index file: /Users/prakashkumargupta/Developer/FreightIQ-Verification/team-binary/Data Collection/03_Processed_Data/weekly_indices_2021_2025.csv
+
+============ BDI ============
+Weekly observations: 257
+Invalid dates: 0
+Missing/non-numeric values: 0
+Duplicate dates: 0
+Non-positive values: 0
+Date coverage: 2021-01-08 00:00:00 to 2025-12-26 00:00:00
+
+============ BCI ============
+Weekly observations: 257
+Invalid dates: 0
+Missing/non-numeric values: 0
+Duplicate dates: 0
+Non-positive values: 0
+Date coverage: 2021-01-08 00:00:00 to 2025-12-26 00:00:00
+
+============ BPI ============
+Weekly observations: 257
+Invalid dates: 0
+Missing/non-numeric values: 0
+Duplicate dates: 0
+Non-positive values: 0
+Date coverage: 2021-01-08 00:00:00 to 2025-12-26 00:00:00

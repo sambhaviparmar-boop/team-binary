@@ -1,0 +1,15 @@
+# Conservative research anomaly screens, not verified vessel limits or unit conversions.
+[vessel]
+minimum_length = 50
+maximum_length = 500
+minimum_beam = 8
+maximum_beam = 100
+minimum_draft = 2
+maximum_draft = 35
+alternate_dimension_tolerance = 1
+minimum_build_year = 1850
+assessment_year = 2026
+
+[demurrage]
+iqr_multiplier = 1.5
+charter_types = ["coa", "spot", "time_charter", "voyage_charter"]

@@ -1,0 +1,495 @@
+{
+  "version": 1,
+  "model_sha256": "a119b2992ae90b7e84ecd44f491fc5f869f6455e23e048e637c71d27f940b42d",
+  "method": "One-sided conformal order statistics by vessel and horizon, with no upper-bound contraction versus pooled inference",
+  "calibration_period": [
+    "2024-07-01",
+    "2024-12-31"
+  ],
+  "tail_error": 0.1,
+  "fallback": "Pooled horizon offsets for other vessel classes or insufficient calibration groups",
+  "vessel_offsets": {
+    "Capesize": {
+      "1": {
+        "lower": -0.2392626645623821,
+        "upper": -1.0394029376615244,
+        "unconstrained_upper": -6.688649884757318,
+        "rows": 732,
+        "origin_dates": 183,
+        "scenarios": 4
+      },
+      "2": {
+        "lower": -0.20012696562142018,
+        "upper": -0.9991889041218229,
+        "unconstrained_upper": -6.688649884757318,
+        "rows": 728,
+        "origin_dates": 182,
+        "scenarios": 4
+      },
+      "3": {
+        "lower": -0.14779860191784167,
+        "upper": -0.9719839416571645,
+        "unconstrained_upper": -6.696420884757316,
+        "rows": 724,
+        "origin_dates": 181,
+        "scenarios": 4
+      },
+      "4": {
+        "lower": -0.09277576581212621,
+        "upper": -0.9410846441064198,
+        "unconstrained_upper": -6.725707884757316,
+        "rows": 720,
+        "origin_dates": 180,
+        "scenarios": 4
+      },
+      "5": {
+        "lower": -0.06869923823765589,
+        "upper": -0.9272996049591633,
+        "unconstrained_upper": -6.725707884757316,
+        "rows": 716,
+        "origin_dates": 179,
+        "scenarios": 4
+      },
+      "6": {
+        "lower": 0.007637491881403946,
+        "upper": -0.9287716231089647,
+        "unconstrained_upper": -6.7521448847573176,
+        "rows": 712,
+        "origin_dates": 178,
+        "scenarios": 4
+      },
+      "7": {
+        "lower": 0.03140934468587275,
+        "upper": -0.9023635044474894,
+        "unconstrained_upper": -6.7521448847573176,
+        "rows": 708,
+        "origin_dates": 177,
+        "scenarios": 4
+      },
+      "8": {
+        "lower": 0.049819011747255004,
+        "upper": -0.8678610368268025,
+        "unconstrained_upper": -6.7545828847573155,
+        "rows": 704,
+        "origin_dates": 176,
+        "scenarios": 4
+      },
+      "9": {
+        "lower": 0.07087808377930926,
+        "upper": -0.8365063381946811,
+        "unconstrained_upper": -6.757106884757317,
+        "rows": 700,
+        "origin_dates": 175,
+        "scenarios": 4
+      },
+      "10": {
+        "lower": 0.0795069560611168,
+        "upper": -0.8290512182323724,
+        "unconstrained_upper": -6.757106884757317,
+        "rows": 696,
+        "origin_dates": 174,
+        "scenarios": 4
+      },
+      "11": {
+        "lower": 0.07775266127619673,
+        "upper": -0.8275063381946808,
+        "unconstrained_upper": -6.757288884757315,
+        "rows": 692,
+        "origin_dates": 173,
+        "scenarios": 4
+      },
+      "12": {
+        "lower": 0.10642858553936563,
+        "upper": -0.8299619184806346,
+        "unconstrained_upper": -6.757288884757315,
+        "rows": 688,
+        "origin_dates": 172,
+        "scenarios": 4
+      },
+      "13": {
+        "lower": 0.14009540019958777,
+        "upper": -0.8200492871734006,
+        "unconstrained_upper": -6.759580884757316,
+        "rows": 684,
+        "origin_dates": 171,
+        "scenarios": 4
+      },
+      "14": {
+        "lower": 0.15682902711256475,
+        "upper": -0.8114571336738692,
+        "unconstrained_upper": -6.784317884757318,
+        "rows": 680,
+        "origin_dates": 170,
+        "scenarios": 4
+      },
+      "15": {
+        "lower": 0.18486821628500394,
+        "upper": -0.7903376207420756,
+        "unconstrained_upper": -6.784317884757318,
+        "rows": 676,
+        "origin_dates": 169,
+        "scenarios": 4
+      },
+      "16": {
+        "lower": 0.19389461822531828,
+        "upper": -0.7870921013002068,
+        "unconstrained_upper": -6.888209884757316,
+        "rows": 672,
+        "origin_dates": 168,
+        "scenarios": 4
+      },
+      "17": {
+        "lower": 0.18883391557534068,
+        "upper": -0.7913342462184776,
+        "unconstrained_upper": -6.888209884757316,
+        "rows": 668,
+        "origin_dates": 167,
+        "scenarios": 4
+      },
+      "18": {
+        "lower": 0.21821897157703773,
+        "upper": -0.7911946330411119,
+        "unconstrained_upper": -6.903057884757317,
+        "rows": 664,
+        "origin_dates": 166,
+        "scenarios": 4
+      },
+      "19": {
+        "lower": 0.24859071586180548,
+        "upper": -0.7925640149269846,
+        "unconstrained_upper": -6.903057884757317,
+        "rows": 660,
+        "origin_dates": 165,
+        "scenarios": 4
+      },
+      "20": {
+        "lower": 0.230920220493811,
+        "upper": -0.7749108847573147,
+        "unconstrained_upper": -6.888209884757316,
+        "rows": 656,
+        "origin_dates": 164,
+        "scenarios": 4
+      },
+      "21": {
+        "lower": 0.35998540403123513,
+        "upper": -0.790213610265031,
+        "unconstrained_upper": -6.888209884757316,
+        "rows": 652,
+        "origin_dates": 163,
+        "scenarios": 4
+      },
+      "22": {
+        "lower": 0.37368793730826866,
+        "upper": -0.7872463913540884,
+        "unconstrained_upper": -6.888209884757316,
+        "rows": 648,
+        "origin_dates": 162,
+        "scenarios": 4
+      },
+      "23": {
+        "lower": 0.44841325076160743,
+        "upper": -0.7513635044474896,
+        "unconstrained_upper": -6.903057884757317,
+        "rows": 644,
+        "origin_dates": 161,
+        "scenarios": 4
+      },
+      "24": {
+        "lower": 0.4809353343318037,
+        "upper": -0.7293197323979168,
+        "unconstrained_upper": -6.936440884757317,
+        "rows": 640,
+        "origin_dates": 160,
+        "scenarios": 4
+      },
+      "25": {
+        "lower": 0.4715743921786668,
+        "upper": -0.7069611177410273,
+        "unconstrained_upper": -6.936440884757317,
+        "rows": 636,
+        "origin_dates": 159,
+        "scenarios": 4
+      },
+      "26": {
+        "lower": 0.49325671007630234,
+        "upper": -0.7172048526923973,
+        "unconstrained_upper": -6.9418488847573165,
+        "rows": 632,
+        "origin_dates": 158,
+        "scenarios": 4
+      },
+      "27": {
+        "lower": 0.5251400433820326,
+        "upper": -0.704291285887443,
+        "unconstrained_upper": -6.9418488847573165,
+        "rows": 628,
+        "origin_dates": 157,
+        "scenarios": 4
+      },
+      "28": {
+        "lower": 0.5103949044746052,
+        "upper": -0.6812936925478894,
+        "unconstrained_upper": -6.952404884757318,
+        "rows": 624,
+        "origin_dates": 156,
+        "scenarios": 4
+      },
+      "29": {
+        "lower": 0.5736354298666022,
+        "upper": -0.6811065914317602,
+        "unconstrained_upper": -6.980082884757316,
+        "rows": 620,
+        "origin_dates": 155,
+        "scenarios": 4
+      },
+      "30": {
+        "lower": 0.582069584975967,
+        "upper": -0.6113435144346653,
+        "unconstrained_upper": -6.980837884757317,
+        "rows": 616,
+        "origin_dates": 154,
+        "scenarios": 4
+      },
+      "31": {
+        "lower": 0.7107479390601945,
+        "upper": -0.5683545289147407,
+        "unconstrained_upper": -7.007311884757318,
+        "rows": 612,
+        "origin_dates": 153,
+        "scenarios": 4
+      },
+      "32": {
+        "lower": 0.7589531939583409,
+        "upper": -0.5110360361904789,
+        "unconstrained_upper": -7.007311884757318,
+        "rows": 608,
+        "origin_dates": 152,
+        "scenarios": 4
+      },
+      "33": {
+        "lower": 0.7750401866141026,
+        "upper": -0.4619108847573159,
+        "unconstrained_upper": -7.043285884757317,
+        "rows": 604,
+        "origin_dates": 151,
+        "scenarios": 4
+      },
+      "34": {
+        "lower": 0.7779123231441414,
+        "upper": -0.47932464565125343,
+        "unconstrained_upper": -7.067859884757315,
+        "rows": 600,
+        "origin_dates": 150,
+        "scenarios": 4
+      },
+      "35": {
+        "lower": 0.774097424306472,
+        "upper": -0.46867082839756335,
+        "unconstrained_upper": -7.101399884757317,
+        "rows": 596,
+        "origin_dates": 149,
+        "scenarios": 4
+      },
+      "36": {
+        "lower": 0.7722887685912312,
+        "upper": -0.46379531777647287,
+        "unconstrained_upper": -7.103855884757316,
+        "rows": 592,
+        "origin_dates": 148,
+        "scenarios": 4
+      },
+      "37": {
+        "lower": 0.7348707357209285,
+        "upper": -0.45988109992118353,
+        "unconstrained_upper": -7.103855884757316,
+        "rows": 588,
+        "origin_dates": 147,
+        "scenarios": 4
+      },
+      "38": {
+        "lower": 0.7101093759256791,
+        "upper": -0.37391088475731493,
+        "unconstrained_upper": -7.157830884757317,
+        "rows": 584,
+        "origin_dates": 146,
+        "scenarios": 4
+      },
+      "39": {
+        "lower": 0.7317739124664122,
+        "upper": -0.3171410539912003,
+        "unconstrained_upper": -7.206400884757315,
+        "rows": 580,
+        "origin_dates": 145,
+        "scenarios": 4
+      },
+      "40": {
+        "lower": 0.8108249541414487,
+        "upper": -0.28428920175278805,
+        "unconstrained_upper": -7.206400884757315,
+        "rows": 576,
+        "origin_dates": 144,
+        "scenarios": 4
+      },
+      "41": {
+        "lower": 0.9630904489630048,
+        "upper": -0.26550633819468317,
+        "unconstrained_upper": -7.217235884757315,
+        "rows": 572,
+        "origin_dates": 143,
+        "scenarios": 4
+      },
+      "42": {
+        "lower": 0.9374005322409218,
+        "upper": -0.2590217903475498,
+        "unconstrained_upper": -7.217235884757315,
+        "rows": 568,
+        "origin_dates": 142,
+        "scenarios": 4
+      },
+      "43": {
+        "lower": 0.9537015247787259,
+        "upper": -0.28428920175278805,
+        "unconstrained_upper": -7.251063884757315,
+        "rows": 564,
+        "origin_dates": 141,
+        "scenarios": 4
+      },
+      "44": {
+        "lower": 0.9725549271590381,
+        "upper": -0.28428920175278805,
+        "unconstrained_upper": -7.253031884757316,
+        "rows": 560,
+        "origin_dates": 140,
+        "scenarios": 4
+      },
+      "45": {
+        "lower": 0.9919843313570524,
+        "upper": -0.30801541214602324,
+        "unconstrained_upper": -7.253031884757316,
+        "rows": 556,
+        "origin_dates": 139,
+        "scenarios": 4
+      },
+      "46": {
+        "lower": 0.9279285819021936,
+        "upper": -0.30153383158828007,
+        "unconstrained_upper": -7.253031884757316,
+        "rows": 552,
+        "origin_dates": 138,
+        "scenarios": 4
+      },
+      "47": {
+        "lower": 0.9700499271590388,
+        "upper": -0.27603944540625136,
+        "unconstrained_upper": -7.251063884757315,
+        "rows": 548,
+        "origin_dates": 137,
+        "scenarios": 4
+      },
+      "48": {
+        "lower": 0.851215274383911,
+        "upper": -0.3090235783027957,
+        "unconstrained_upper": -7.251063884757315,
+        "rows": 544,
+        "origin_dates": 136,
+        "scenarios": 4
+      },
+      "49": {
+        "lower": 0.8282929190028661,
+        "upper": -0.2771410539911976,
+        "unconstrained_upper": -7.251063884757315,
+        "rows": 540,
+        "origin_dates": 135,
+        "scenarios": 4
+      },
+      "50": {
+        "lower": 0.9263679923780543,
+        "upper": -0.27405413679980484,
+        "unconstrained_upper": -7.251063884757315,
+        "rows": 536,
+        "origin_dates": 134,
+        "scenarios": 4
+      },
+      "51": {
+        "lower": 0.9427560728204156,
+        "upper": -0.26604609992118355,
+        "unconstrained_upper": -7.253031884757316,
+        "rows": 532,
+        "origin_dates": 133,
+        "scenarios": 4
+      },
+      "52": {
+        "lower": 0.9168995354876159,
+        "upper": -0.2856711925607165,
+        "unconstrained_upper": -7.253031884757316,
+        "rows": 528,
+        "origin_dates": 132,
+        "scenarios": 4
+      },
+      "53": {
+        "lower": 0.9192962622981113,
+        "upper": -0.2953686162286253,
+        "unconstrained_upper": -7.253031884757316,
+        "rows": 524,
+        "origin_dates": 131,
+        "scenarios": 4
+      },
+      "54": {
+        "lower": 0.9561950516901518,
+        "upper": -0.307128434605616,
+        "unconstrained_upper": -7.253031884757316,
+        "rows": 520,
+        "origin_dates": 130,
+        "scenarios": 4
+      },
+      "55": {
+        "lower": 0.9269492825649692,
+        "upper": -0.2577970336543629,
+        "unconstrained_upper": -7.217235884757315,
+        "rows": 516,
+        "origin_dates": 129,
+        "scenarios": 4
+      },
+      "56": {
+        "lower": 0.9179009229690873,
+        "upper": -0.31427034508926965,
+        "unconstrained_upper": -7.217235884757315,
+        "rows": 512,
+        "origin_dates": 128,
+        "scenarios": 4
+      },
+      "57": {
+        "lower": 0.9212953665299004,
+        "upper": -0.3090265767190239,
+        "unconstrained_upper": -7.206400884757315,
+        "rows": 508,
+        "origin_dates": 127,
+        "scenarios": 4
+      },
+      "58": {
+        "lower": 0.9847715006683622,
+        "upper": -0.31089303345554953,
+        "unconstrained_upper": -7.206400884757315,
+        "rows": 504,
+        "origin_dates": 126,
+        "scenarios": 4
+      },
+      "59": {
+        "lower": 1.0233799438542732,
+        "upper": -0.33712843460561714,
+        "unconstrained_upper": -7.206400884757315,
+        "rows": 500,
+        "origin_dates": 125,
+        "scenarios": 4
+      },
+      "60": {
+        "lower": 1.0552250732738813,
+        "upper": -0.3481284346056164,
+        "unconstrained_upper": -7.157830884757317,
+        "rows": 496,
+        "origin_dates": 124,
+        "scenarios": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+port,berth,design_loa_m,design_displacement_tonnes,current_allowable_draft_m,current_beam_limit_m,effective_from,source_url,section,data_classification,notes
+Dhamra,BB1,350,250000,,,2026-04-01,https://www.adaniports.com/-/media/Project/Ports/PortsAndTerminals/Dhamra-Port/Tariff/Dhamra-BPTS_DPC_01-WEF-1-Apr-2026.pdf#page=22,19,research_only,Bulk; draft declared monthly
+Dhamra,BB2,350,250000,,,2026-04-01,https://www.adaniports.com/-/media/Project/Ports/PortsAndTerminals/Dhamra-Port/Tariff/Dhamra-BPTS_DPC_01-WEF-1-Apr-2026.pdf#page=22,19,research_only,Bulk; draft declared monthly
+Dhamra,BB3,350,250000,,,2026-04-01,https://www.adaniports.com/-/media/Project/Ports/PortsAndTerminals/Dhamra-Port/Tariff/Dhamra-BPTS_DPC_01-WEF-1-Apr-2026.pdf#page=22,19,research_only,Bulk; draft declared monthly
+Dhamra,BB3A,350,250000,,,2026-04-01,https://www.adaniports.com/-/media/Project/Ports/PortsAndTerminals/Dhamra-Port/Tariff/Dhamra-BPTS_DPC_01-WEF-1-Apr-2026.pdf#page=22,19,research_only,Bulk or general; draft declared monthly
+Dhamra,BB4,347,250000,,,2026-04-01,https://www.adaniports.com/-/media/Project/Ports/PortsAndTerminals/Dhamra-Port/Tariff/Dhamra-BPTS_DPC_01-WEF-1-Apr-2026.pdf#page=22,19,research_only,Bulk or general; draft declared monthly
+Dhamra,Barge Berth,130,8000,,,2026-04-01,https://www.adaniports.com/-/media/Project/Ports/PortsAndTerminals/Dhamra-Port/Tariff/Dhamra-BPTS_DPC_01-WEF-1-Apr-2026.pdf#page=22,19,research_only,General cargo; no S2 commodity approval inferred

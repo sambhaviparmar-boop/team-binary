@@ -1,0 +1,24 @@
+{
+  "version": "freightiq-sim-v1",
+  "master_seed": 42,
+  "timezone": "Asia/Kolkata",
+  "first_observation_date": "2026-01-01",
+  "numpy_version": "2.4.1",
+  "historical_start": "2021-01-01",
+  "historical_end": "2025-12-31",
+  "historical_inputs": {
+    "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv": "caf50a54b6dcdd7c7a032fb9b86c3c0385dcdc97dd81d5e7b41354e4d9b2ed9c",
+    "Data Collection/08_Code_and_Handover/scripts/capesize/FreightIQ_Capesize_2021_2025_Synthetic.csv": "4ead6fba520f7e96129e8c36c022d1cfac2a6e5b7c786b3996404ccea18043d0"
+  },
+  "capesize_config_sha256": "59dcc33db86c79d775fe9d45e40d9529e85a54e96a36bb930f06a8fe3fcc3236",
+  "innovation_block_days": 7,
+  "independent_freight_innovation_variance_share": 0.1,
+  "market_shock_percentile": 0.99,
+  "extreme_mad_multiplier": 3.0,
+  "acceptance": {
+    "minimum_statistical_days": 90,
+    "historical_range_padding_fraction": 0.5,
+    "material_family_outside_fraction": 0.33,
+    "material_single_series_extra_range": 1.0
+  }
+}

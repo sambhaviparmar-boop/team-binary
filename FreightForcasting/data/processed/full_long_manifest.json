@@ -1,0 +1,51 @@
+{
+  "file": "/Users/prakashkumargupta/EPAM Project/FrieghtIQ/FreightForcasting/data/processed/full_long.parquet",
+  "rows": 861840,
+  "columns": [
+    "assessment_date",
+    "lag_1",
+    "lag_7",
+    "lag_30",
+    "rolling_mean_7",
+    "rolling_mean_30",
+    "rolling_std_7",
+    "rolling_std_30",
+    "bdi_lag_1",
+    "bdi_lag_7",
+    "bdi_rolling_mean_7",
+    "bpi_lag_1",
+    "bpi_lag_7",
+    "bpi_rolling_mean_7",
+    "day_of_week",
+    "month",
+    "quarter",
+    "day_of_year",
+    "is_weekend",
+    "route_id",
+    "vessel_class",
+    "commodity",
+    "momentum_7",
+    "momentum_30",
+    "vol_ratio_7_30",
+    "rate_zscore_30",
+    "regime_break_flag",
+    "bdi_momentum_7",
+    "bpi_momentum_7",
+    "bdi_bpi_spread_ratio",
+    "horizon",
+    "target",
+    "target_date"
+  ],
+  "sha256": "9ad3bf950ee8607c0e9209aa17918482c5c92eb1163ca2222bb24eae5f8e35ab",
+  "assessment_date_range": [
+    "2021-01-01",
+    "2025-12-30"
+  ],
+  "target_date_range": [
+    "2021-01-02",
+    "2025-12-31"
+  ],
+  "rows_without_label_removed": 14640,
+  "boundary_rows_recovered_vs_legacy": 29280,
+  "created_utc": "2026-11-29T13:55:03+00:00"
+}

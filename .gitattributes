@@ -1,0 +1,12 @@
+"Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv" -text
+"Data Collection/07_Test_Evidence/historical_inputs/FreightIQ_Freight_Forecasting_2021_2025_Reviewed.csv" -text
+"Data Collection/08_Code_and_Handover/scripts/capesize/FreightIQ_Capesize_2021_2025_Synthetic.csv" -text
+"Data Collection/08_Code_and_Handover/scripts/capesize/capesize_config.json" -text whitespace=cr-at-eol
+"Data Collection/08_Code_and_Handover/scripts/capesize/generate_capesize_data.py" -text whitespace=cr-at-eol
+FreightForcasting/data/processed/capesize_evaluation/*.csv -text whitespace=cr-at-eol
+FreightForcasting/data/processed/models/quantile_models_capesize.interval_calibration.json -text whitespace=cr-at-eol
+FreightForcasting/data/simulated_live/*/*.csv -text
+FreightForcasting/data/simulated_live/*/*.json text eol=lf
+FreightForcasting/simulated_live/*_config.json text eol=lf
+FreightForcasting/simulated_live/boundary_manifest.json text eol=lf
+FreightForcasting/simulated_live/specs/**/*.json text eol=lf

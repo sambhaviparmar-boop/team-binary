@@ -1,0 +1,84 @@
+schema_version = 1
+document_type = "phase5_synthetic_cases"
+data_status = "assumed"
+source_reference = "Isolated Sprint 3 Phase 5 test-only scenarios; not operational maritime data"
+
+[[cases]]
+case_id = "T01-haldia-neap-78m"
+expected_behavior = "Wait for the synthetic 7.8 m neap slot; preserve explicit waiting and demurrage components."
+expected_status = "FEASIBLE"
+
+[[cases]]
+case_id = "T02-spring-no-wait"
+expected_behavior = "Arrival within a synthetic spring slot incurs no tide waiting."
+expected_status = "FEASIBLE"
+
+[[cases]]
+case_id = "T03-timezone-offset-mismatch"
+expected_behavior = "Reject a tide slot whose timestamp offset disagrees with its named IANA zone."
+expected_status = "INVALID_INPUT"
+
+[[cases]]
+case_id = "T04-arrival-outside-window"
+expected_behavior = "Reject an estimated arrival outside its declared arrival interval."
+expected_status = "INFEASIBLE"
+
+[[cases]]
+case_id = "T05-no-tide-record"
+expected_behavior = "Do not synthesize a tide slot when a tide-restricted port has no record."
+expected_status = "INSUFFICIENT_DATA"
+
+[[cases]]
+case_id = "T06-expired-tide-source"
+expected_behavior = "Block a tide record whose effective end date precedes the evaluation date."
+expected_status = "INSUFFICIENT_DATA"
+
+[[cases]]
+case_id = "T07-ukc-policy-missing"
+expected_behavior = "Require an explicit statement about whether allowable draft includes UKC."
+expected_status = "INSUFFICIENT_DATA"
+
+[[cases]]
+case_id = "T08-tide-height-unmapped"
+expected_behavior = "Do not convert tide height into vessel allowable draft without a sourced rule."
+expected_status = "UNSUPPORTED"
+
+[[cases]]
+case_id = "T09-transit-does-not-fit"
+expected_behavior = "Reject when vessel transit duration exceeds the selected tide window."
+expected_status = "INFEASIBLE"
+
+[[cases]]
+case_id = "T10-deadline-missed"
+expected_behavior = "Reject when waiting, transit, and handling exceed the explicit delivery deadline."
+expected_status = "INFEASIBLE"
+
+[[cases]]
+case_id = "T11-waiting-rate-missing"
+expected_behavior = "Keep physical feasibility separate from a missing waiting-cost input."
+expected_status = "COST_BLOCKED"
+
+[[cases]]
+case_id = "T12-wait-excluded-from-laytime"
+expected_behavior = "Charge waiting and demurrage only using the explicit contract counting policy."
+expected_status = "FEASIBLE"
+
+[[cases]]
+case_id = "T13-laytime-contract-missing"
+expected_behavior = "Do not assume zero demurrage when laytime or the counted-time rule is missing."
+expected_status = "COST_BLOCKED"
+
+[[cases]]
+case_id = "T14-channel-depth-minus-ukc"
+expected_behavior = "Use source channel depth minus explicitly supplied UKC; never use raw tide height."
+expected_status = "FEASIBLE"
+
+[[cases]]
+case_id = "X15-lighterage-capacity-short"
+expected_behavior = "Reject unsupported multi-operation lighterage when single-service capacity is too small."
+expected_status = "UNSUPPORTED"
+
+[[cases]]
+case_id = "X16-transfer-loss-or-cost-tie"
+expected_behavior = "Conserve transfer loss explicitly and independently verify alternative costs and ties."
+expected_status = "INFEASIBLE_OR_OPTIMAL"

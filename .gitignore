@@ -1,0 +1,23 @@
+.env*
+.venv/
+*.dump
+/.freightiq-backups/
+.DS_Store
+__pycache__/
+.ipynb_checkpoints/
+/.vscode/
+*.py[cod]
+/Microsoft/Windows/PowerShell/ModuleAnalysisCache
+/FreightForcasting/data/processed/capesize_h1_h60/*.parquet
+/FreightForcasting/data/processed/capesize_h1_h60/walk_forward/*.parquet
+
+# Sprint 3 snapshots and their row-level derivatives: redistribution rights unresolved.
+/Data Collection/02_Raw_Data/Sprint3/vessels.csv
+/Data Collection/02_Raw_Data/Sprint3/demurrage_costs.csv
+/Data Collection/02_Raw_Data/vessels.csv
+/Data Collection/02_Raw_Data/demurrage_costs.csv
+/Data Collection/03_Processed_Data/Sprint3/vessels_bulk_cleaned.csv
+/Data Collection/03_Processed_Data/Sprint3/vessels_rejected.csv
+/Data Collection/03_Processed_Data/Sprint3/demurrage_costs_cleaned.csv
+/Data Collection/03_Processed_Data/Sprint3/demurrage_rates_derived.csv
+/Data Collection/03_Processed_Data/Sprint3/demurrage_rejected.csv

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://freightiq.local/sprint3/optimization_request.schema.json",
+  "title": "FreightIQ Sprint 3 optimization request",
+  "type": "object",
+  "required": ["request_id", "as_of", "cargo"],
+  "properties": {
+    "request_id": {"type": "string", "minLength": 1},
+    "as_of": {"type": "string", "format": "date"},
+    "cargo": {
+      "type": "object",
+      "required": ["cargo_request_id", "quantity_tonnes", "commodity", "weight_basis"],
+      "properties": {
+        "cargo_request_id": {"type": "string"},
+        "quantity_tonnes": {"type": "number", "exclusiveMinimum": 0},
+        "commodity": {"type": "string"},
+        "weight_basis": {"enum": ["WMT", "DMT"]},
+        "moisture_percent": {"type": ["number", "null"], "minimum": 0, "exclusiveMaximum": 100}
+      }
+    }
+  },
+  "additionalProperties": true
+}

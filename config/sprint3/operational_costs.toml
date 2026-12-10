@@ -1,0 +1,32 @@
+schema_version = 1
+document_type = "operational_costs"
+data_status = "research_stage"
+allowed_record_statuses = ["verified", "research_stage", "calibrated", "assumed"]
+illustrative_sensitivity_ranges = [
+  { cost_code = "vessel_hire", minimum_amount = 20000, maximum_amount = 35000, currency = "USD", unit_basis = "day", scope = "research_sensitivity_only", data_status = "assumed", verification_status = "illustrative_unverified", source_tag = "assumed", source_reference = "Data Collection/08_Code_and_Handover/scripts/capesize/README.md, Anchor review", note = "Illustrative cycle-cost sensitivity, not a quoted hire rate." },
+  { cost_code = "sea_fuel_consumption", value = 43, unit_basis = "tonnes/day", scope = "research_sensitivity_only", data_status = "assumed", verification_status = "illustrative_unverified", source_tag = "assumed", source_reference = "Data Collection/08_Code_and_Handover/scripts/capesize/README.md, Anchor review", note = "Illustrative vessel consumption assumption; not a vessel-specific value." },
+  { cost_code = "fuel_price", minimum_amount = 500, maximum_amount = 700, currency = "USD", unit_basis = "tonne", scope = "research_sensitivity_only", data_status = "assumed", verification_status = "illustrative_unverified", source_tag = "assumed", source_reference = "Data Collection/08_Code_and_Handover/scripts/capesize/README.md, Anchor review", note = "Illustrative sensitivity only; no supplied VLSFO contract or bunker quote." },
+  { cost_code = "port_and_other_cost", minimum_amount = 200000, maximum_amount = 450000, currency = "USD", unit_basis = "round_voyage", scope = "research_sensitivity_only", data_status = "assumed", verification_status = "illustrative_unverified", source_tag = "assumed", source_reference = "Data Collection/08_Code_and_Handover/scripts/capesize/README.md, Anchor review", note = "Combined rough sensitivity, not a separated port, handling, lighterage, or transshipment tariff." }
+]
+missing_cost_inputs = [
+  "Port/berth dues and handling charges by commodity and tariff unit",
+  "Laytime, demurrage/despatch contract terms and port-specific daily rates",
+  "Waiting/day-cost policy and rate basis",
+  "Lighterage and transshipment service capacity, transfer loss, time, and tariffs",
+  "Bunkering price/consumption by candidate vessel and voyage",
+  "Approved currency-conversion policy if any cost is not USD"
+]
+
+[[records]]
+record_id = "review-demurrage-range"
+cost_code = "demurrage"
+minimum_amount = 20000
+maximum_amount = 40000
+currency = "USD"
+unit_basis = "day"
+scope = "review_range_only_not_port_tariff"
+data_status = "research_stage"
+verification_status = "unverified_review_range"
+source_tag = "review_value"
+source_reference = "02_Team_Binary_FreightIQ_Review.md, section 2; FreightIQ_Sprint3_Action_Plan.pdf, sections 6.4 and 7, pages 8 and 10"
+assumptions = "Mentor review range only. It is not a port-specific tariff, contract, default rate, or calibrated parameter."

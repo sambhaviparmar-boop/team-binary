@@ -1,0 +1,140 @@
+{
+  "alternatives": [
+    {
+      "booking_offset": 0,
+      "candidate_id": "panamax-now",
+      "cost_difference_from_selected": 126000.0,
+      "equivalent_optimum": false,
+      "objective_cost": 1026540.0
+    }
+  ],
+  "assumptions": [
+    "Bounded complete-plan stochastic selection.",
+    "No recourse after scenario realization."
+  ],
+  "baseline_comparisons": [],
+  "binding_constraints": [],
+  "constraint_explanations": [],
+  "cost_breakdown": [
+    {
+      "amount": 900000.0,
+      "cost_code": "expected_freight",
+      "currency": "USD"
+    },
+    {
+      "amount": 500.0,
+      "cost_code": "expected_port_charges",
+      "currency": "USD"
+    },
+    {
+      "amount": 40.0,
+      "cost_code": "expected_handling",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_tidal_waiting",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_congestion_waiting",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_demurrage",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_lighterage",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_transshipment",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_onward_delivery",
+      "currency": "USD"
+    },
+    {
+      "amount": 0.0,
+      "cost_code": "expected_other",
+      "currency": "USD"
+    },
+    {
+      "amount": 900540.0,
+      "cost_code": "expected_total",
+      "currency": "USD"
+    }
+  ],
+  "currency": "USD",
+  "data_provenance": [
+    {
+      "classification": "synthetic"
+    }
+  ],
+  "expected_cost": 900540.0,
+  "forecast_distributions": [],
+  "generated_at": "2026-12-06T23:40:06.815272+05:30",
+  "operational_ready": false,
+  "oracle_verification": {
+    "mismatches": [],
+    "verified": true
+  },
+  "rejected_candidates": [],
+  "request_id": "synthetic-stochastic",
+  "risk_metrics": {
+    "expected_cost": 900540.0,
+    "expected_demurrage": 0.0,
+    "expected_freight_cost": 900000.0,
+    "maximum_scenario_cost": 900540.0,
+    "minimum_scenario_cost": 900540.0,
+    "probability_of_exceeding_budget": null,
+    "probability_weighted_standard_deviation": 0.0
+  },
+  "run_id": "phase11-stochastic-synthetic",
+  "runner_up": {
+    "booking_offset": 0,
+    "candidate_id": "panamax-now",
+    "cost_difference_from_selected": 126000.0,
+    "equivalent_optimum": false,
+    "objective_cost": 1026540.0
+  },
+  "scenario_costs": [
+    {
+      "congestion_waiting_cost": 0.0,
+      "currency": "USD",
+      "demurrage_cost": 0.0,
+      "demurrage_days": 1.0,
+      "feasible": true,
+      "freight_cost": 900000.0,
+      "handling_cost": 40.0,
+      "lighterage_cost": 0.0,
+      "onward_delivery_cost": 0.0,
+      "other_cost": 0.0,
+      "port_charges": 500.0,
+      "probability_weight": 1.0,
+      "scenario_id": "q50:synthetic",
+      "tidal_waiting_cost": 0.0,
+      "total_cost": 900540.0,
+      "transshipment_cost": 0.0
+    }
+  ],
+  "schema_version": "sprint3-recommendation-v1",
+  "selected_plan": {
+    "booking_alternative": "now",
+    "booking_offset": 0,
+    "candidate_id": "supramax-now",
+    "transportation_mode": "complete_plan"
+  },
+  "solver_status": "OPTIMAL",
+  "warnings": [
+    "Discrete scenario extrema are not calibrated confidence bounds.",
+    "Synthetic development evidence only unless source provenance is operational."
+  ]
+}

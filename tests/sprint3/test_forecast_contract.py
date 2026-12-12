@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from optimization.forecast_adapter import FrozenForecastAdapter
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
 
 
 EXPECTED_TUPLES = frozenset({

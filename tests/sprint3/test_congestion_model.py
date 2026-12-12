@@ -2,8 +2,8 @@ from datetime import date
 
 import pytest
 
-from optimization.schemas import CongestionScenario, DataStatus, Provenance
-from optimization.scenario_generator import validate_congestion_scenario_set
+from optimization.cargo_request.schemas import CongestionScenario, DataStatus, Provenance
+from optimization.cost_and_uncertainty.scenario_generator import validate_congestion_scenario_set
 
 
 def test_congestion_dates_duplicate_wait_and_probability_validation():

@@ -4,10 +4,10 @@ import json
 from datetime import date
 from pathlib import Path
 
-from optimization.config import load_port_constraints, load_vessel_specs
-from optimization.constraints import evaluate_candidate_feasibility
-from optimization.oracle import verify_milp_result
-from optimization.schemas import (
+from optimization.reference_data.config import load_port_constraints, load_vessel_specs
+from optimization.physical_feasibility.constraints import evaluate_candidate_feasibility
+from optimization.independent_verification.oracle import verify_milp_result
+from optimization.cargo_request.schemas import (
     CandidateCostInput,
     CargoRequest,
     CostParameters,
@@ -17,12 +17,12 @@ from optimization.schemas import (
     ValidationMode,
     WeightBasis,
 )
-from optimization.solver import (
+from optimization.optimization.solver import (
     direct_candidate_id,
     prepare_direct_candidate_plans,
     solve_deterministic,
 )
-from optimization.vessel_intake import maximum_cargo_intake
+from optimization.physical_feasibility.vessel_intake import maximum_cargo_intake
 
 
 FIXTURE_DIR = Path(__file__).resolve().parents[2] / "tests" / "sprint3" / "fixtures"
@@ -211,6 +211,8 @@ def main() -> None:
         },
     }
     print(json.dumps(output, indent=2))
+    if not comparison.verified:
+        raise SystemExit("Deterministic oracle disagreement.")
 
 
 if __name__ == "__main__":

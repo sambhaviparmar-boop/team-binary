@@ -4,13 +4,13 @@ from datetime import date
 from pathlib import Path
 
 from decimal import Decimal
-from optimization.api_contract import build_recommendation_response
-from optimization.explainer import explain_deterministic_result
-from optimization.oracle import verify_milp_result
-from optimization.schemas import DeterministicOptimizationInput, ValidationMode
-from optimization.solver import solve_deterministic
+from optimization.final_recommendation.api_contract import build_recommendation_response
+from optimization.final_recommendation.explainer import explain_deterministic_result
+from optimization.independent_verification.oracle import verify_milp_result
+from optimization.cargo_request.schemas import DeterministicOptimizationInput, ValidationMode
+from optimization.optimization.solver import solve_deterministic
 from tests.sprint3.deterministic_fixtures import prepare_one_plan, synthetic_cargo, synthetic_cost_input
-from optimization.schemas import (
+from optimization.cargo_request.schemas import (
     BookingAlternative,
     BookingOption,
     CargoRequest,
@@ -25,12 +25,12 @@ from optimization.schemas import (
     StochasticCandidatePlan,
     StochasticOptimizationInput,
 )
-from optimization.stochastic_solver import solve_stochastic
-from optimization.oracle import verify_stochastic_milp_result
-from optimization.explainer import explain_stochastic_result
+from optimization.optimization.stochastic_solver import solve_stochastic
+from optimization.independent_verification.oracle import verify_stochastic_milp_result
+from optimization.final_recommendation.explainer import explain_stochastic_result
 
 
-def main() -> None:
+def main(*, report_dir: Path | None = None) -> None:
     cargo = synthetic_cargo(10_000)
     panamax = prepare_one_plan(
         vessel_class="Panamax",
@@ -138,6 +138,8 @@ def main() -> None:
         },
         data_classification="synthetic",
     )
+    if not (oracle.verified and stochastic_oracle.verified):
+        raise SystemExit("Explainability demo oracle disagreement.")
     payload = response.to_json()
     print(payload)
     example_path = (
@@ -146,10 +148,15 @@ def main() -> None:
         / "sprint3"
         / "example_optimal_response.json"
     )
-    example_path.write_text(payload + "\n")
+    if report_dir is None:
+        example_path.write_text(payload + "\n")
+    else:
+        (report_dir / "deterministic_recommendation.json").write_text(payload + "\n")
     stochastic_payload = stochastic_response.to_json()
     print(stochastic_payload)
     report_path = Path(__file__).resolve().parents[2] / "reports" / "sprint3" / "stochastic_recommendation.json"
+    if report_dir is not None:
+        report_path = report_dir / report_path.name
     report_path.write_text(stochastic_payload + "\n")
 
 

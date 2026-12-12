@@ -2,10 +2,10 @@
 
 import json
 
-from optimization.oracle import verify_transportation_result
-from optimization.schemas import WeightBasis
-from optimization.solver import solve_transportation_candidates
-from optimization.vessel_intake import maximum_cargo_intake
+from optimization.independent_verification.oracle import verify_transportation_result
+from optimization.cargo_request.schemas import WeightBasis
+from optimization.optimization.solver import solve_transportation_candidates
+from optimization.physical_feasibility.vessel_intake import maximum_cargo_intake
 from tests.sprint3.transfer_fixtures import (
     cargo,
     direct_plan,

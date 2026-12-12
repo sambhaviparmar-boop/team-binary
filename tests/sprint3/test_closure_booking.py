@@ -4,9 +4,9 @@ from decimal import Decimal
 
 import pytest
 
-from optimization.forecast_adapter import FrozenForecastAdapter
-from optimization.oracle import verify_stochastic_milp_result
-from optimization.stochastic_solver import solve_stochastic
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
+from optimization.independent_verification.oracle import verify_stochastic_milp_result
+from optimization.optimization.stochastic_solver import solve_stochastic
 from tests.sprint3.deterministic_fixtures import synthetic_cargo
 from validation.sprint3.stochastic_optimization_demo import build_request
 

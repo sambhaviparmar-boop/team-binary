@@ -1,9 +1,9 @@
 from dataclasses import replace
 from datetime import date
 
-from optimization.config import load_port_constraints, load_tide_windows, load_vessel_specs
-from optimization.constraints import evaluate_candidate_feasibility
-from optimization.schemas import (
+from optimization.reference_data.config import load_port_constraints, load_tide_windows, load_vessel_specs
+from optimization.physical_feasibility.constraints import evaluate_candidate_feasibility
+from optimization.cargo_request.schemas import (
     CargoRequest,
     FeasibilityStatus,
     PortConstraint,

@@ -5,10 +5,10 @@ from datetime import date
 from decimal import Decimal
 import math
 
-from optimization.forecast_adapter import FrozenForecastAdapter
-from optimization.cost_calculator import calculate_scenario_demurrage
-from optimization.oracle import verify_stochastic_milp_result
-from optimization.schemas import (
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
+from optimization.cost_and_uncertainty.cost_calculator import calculate_scenario_demurrage
+from optimization.independent_verification.oracle import verify_stochastic_milp_result
+from optimization.cargo_request.schemas import (
     BookingAlternative,
     BookingOption,
     CargoRequest,
@@ -25,11 +25,11 @@ from optimization.schemas import (
     StochasticOptimizationInput,
     ValidationMode,
 )
-from optimization.scenario_generator import (
+from optimization.cost_and_uncertainty.scenario_generator import (
     generate_joint_scenarios,
     generate_three_point_freight_scenarios,
 )
-from optimization.stochastic_solver import calculate_risk_metrics, solve_stochastic
+from optimization.optimization.stochastic_solver import calculate_risk_metrics, solve_stochastic
 
 
 def build_request(

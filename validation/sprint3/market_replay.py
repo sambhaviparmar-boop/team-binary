@@ -1,16 +1,16 @@
 """Point-in-time offline synthetic replay using frozen forecast origins."""
 
-import csv
 import json
 from datetime import date, timedelta
 from decimal import Decimal
 from pathlib import Path
 
-from optimization.baseline import evaluate_b0, evaluate_b1
-from optimization.forecast_adapter import FrozenForecastAdapter
-from optimization.oracle import verify_stochastic_milp_result
-from optimization.stochastic_solver import solve_stochastic
+from optimization.supporting_modules.baseline import evaluate_b0, evaluate_b1
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
+from optimization.independent_verification.oracle import verify_stochastic_milp_result
+from optimization.optimization.stochastic_solver import solve_stochastic
 from tests.sprint3.deterministic_fixtures import load_port, load_vessel, synthetic_cargo
+from validation.sprint3 import write_csv_report
 from validation.sprint3.stochastic_optimization_demo import build_request
 
 
@@ -83,15 +83,12 @@ def run_replay() -> tuple[dict, ...]:
     return tuple(rows)
 
 
-def main() -> None:
+def main(*, report_dir: Path = REPORT_DIR) -> None:
     rows = run_replay()
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    with (REPORT_DIR / "market_replay_results.csv").open("w", newline="") as handle:
-        fields = sorted({key for row in rows for key in row})
-        writer = csv.DictWriter(handle, fieldnames=fields)
-        writer.writeheader()
-        writer.writerows(rows)
-    (REPORT_DIR / "market_replay_results.json").write_text(json.dumps({"results": rows}, indent=2))
+    report_dir.mkdir(parents=True, exist_ok=True)
+    fields = sorted({key for row in rows for key in row})
+    write_csv_report(report_dir / "market_replay_results.csv", rows, fields)
+    (report_dir / "market_replay_results.json").write_text(json.dumps({"results": rows}, indent=2))
     print(json.dumps({"classification": "synthetic historical replay", "results": rows}, indent=2))
 
 

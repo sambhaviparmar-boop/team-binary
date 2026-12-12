@@ -1,10 +1,10 @@
 from datetime import date
 
-from optimization.cost_calculator import replace_freight_charge_with_forecast
-from optimization.forecast_adapter import FrozenForecastAdapter
-from optimization.oracle import verify_milp_result
-from optimization.schemas import DeterministicOptimizationInput, ValidationMode
-from optimization.solver import solve_deterministic
+from optimization.cost_and_uncertainty.cost_calculator import replace_freight_charge_with_forecast
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
+from optimization.independent_verification.oracle import verify_milp_result
+from optimization.cargo_request.schemas import DeterministicOptimizationInput, ValidationMode
+from optimization.optimization.solver import solve_deterministic
 from tests.sprint3.deterministic_fixtures import (
     synthetic_cargo,
     synthetic_cost_input,

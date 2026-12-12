@@ -5,15 +5,15 @@ from collections import Counter
 import json
 from pathlib import Path
 
-from optimization.data_loader import ResearchDatasetLoader
-from optimization.research_datasets import PROCESSED
-from optimization.schemas import ValidationMode
+from optimization.reference_data.data_loader import ResearchDatasetLoader
+from optimization.supporting_modules.research_datasets import PROCESSED
+from optimization.cargo_request.schemas import ValidationMode
 
 
-def main():
+def main(argv: list[str] | None = None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, default=PROCESSED)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     records = ResearchDatasetLoader(args.input_dir, mode=ValidationMode.DEVELOPMENT).load_vessels()
     audit = json.loads((args.input_dir / "vessel_validation.json").read_text())
     print(json.dumps({

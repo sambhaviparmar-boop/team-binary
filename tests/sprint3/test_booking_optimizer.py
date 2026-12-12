@@ -3,9 +3,9 @@ from decimal import Decimal
 
 import pytest
 
-from optimization.forecast_adapter import FrozenForecastAdapter
-from optimization.schemas import BookingAlternative, BookingOption, MissingRequiredDataError
-from optimization.schemas import propagate_booking_schedule
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
+from optimization.cargo_request.schemas import BookingAlternative, BookingOption, MissingRequiredDataError
+from optimization.cargo_request.schemas import propagate_booking_schedule
 
 
 def test_booking_now_requires_spot_and_future_requires_supported_forecast():

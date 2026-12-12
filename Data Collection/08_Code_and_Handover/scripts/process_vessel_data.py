@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from optimization.research_datasets import main
+from optimization.supporting_modules.research_datasets import main
 
 if __name__ == "__main__":
     main("vessel")

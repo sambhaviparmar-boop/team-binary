@@ -2,14 +2,14 @@ from datetime import date
 
 import pytest
 
-from optimization.schemas import (
+from optimization.cargo_request.schemas import (
     DataStatus,
     MissingRequiredDataError,
     Provenance,
     VesselSpec,
     WeightBasis,
 )
-from optimization.vessel_intake import (
+from optimization.physical_feasibility.vessel_intake import (
     assess_cargo_at_draft,
     available_cargo_capacity,
     convert_quantity_basis,

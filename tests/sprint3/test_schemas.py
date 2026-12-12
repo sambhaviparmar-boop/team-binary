@@ -2,7 +2,7 @@ from datetime import date, datetime
 
 import pytest
 
-from optimization.schemas import (
+from optimization.cargo_request.schemas import (
     BerthSpec,
     CargoRequest,
     CongestionScenario,

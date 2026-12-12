@@ -2,9 +2,9 @@
 import csv
 import json
 
-from optimization.data_loader import ResearchDatasetLoader
-from optimization.research_datasets import PROCESSED
-from optimization.schemas import ValidationMode
+from optimization.reference_data.data_loader import ResearchDatasetLoader
+from optimization.supporting_modules.research_datasets import PROCESSED
+from optimization.cargo_request.schemas import ValidationMode
 
 
 def main():

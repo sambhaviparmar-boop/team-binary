@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from optimization.config import load_config, require_usable_config, records_as_mappings
-from optimization.schemas import ConfigurationError, DataStatus
+from optimization.reference_data.config import load_config, require_usable_config, records_as_mappings
+from optimization.cargo_request.schemas import ConfigurationError, DataStatus
 
 
 ROOT = Path(__file__).resolve().parents[2]

@@ -3,12 +3,12 @@ import random
 
 import pytest
 
-from optimization.oracle import (
+from optimization.independent_verification.oracle import (
     enumerate_transportation_plans,
     verify_transportation_result,
 )
-from optimization.schemas import FeasibilityStatus, SolverStatus
-from optimization.solver import solve_transportation_candidates
+from optimization.cargo_request.schemas import FeasibilityStatus, SolverStatus
+from optimization.optimization.solver import solve_transportation_candidates
 from tests.sprint3.transfer_fixtures import (
     direct_plan,
     lighterage_plan,

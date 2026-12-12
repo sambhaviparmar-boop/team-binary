@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 
-from optimization.research_datasets import PROCESSED, RAW
+from optimization.supporting_modules.research_datasets import PROCESSED, RAW
 
 
 def main():

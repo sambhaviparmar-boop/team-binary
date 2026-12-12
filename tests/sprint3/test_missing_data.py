@@ -1,11 +1,11 @@
 import pytest
 
-from optimization.cost_calculator import (
+from optimization.cost_and_uncertainty.cost_calculator import (
     ExpectedValuePolicyRequiredError,
     require_expected_value_policy,
 )
-from optimization.schemas import MissingRequiredDataError
-from optimization.vessel_intake import require_fields
+from optimization.cargo_request.schemas import MissingRequiredDataError
+from optimization.physical_feasibility.vessel_intake import require_fields
 
 
 def test_vessel_intake_reports_missing_mandatory_fields():

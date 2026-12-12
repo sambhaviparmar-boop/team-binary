@@ -2,9 +2,9 @@ from datetime import date
 from decimal import Decimal
 import random
 
-from optimization.forecast_adapter import FrozenForecastAdapter
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
 
-from optimization.schemas import (
+from optimization.cargo_request.schemas import (
     CargoRequest,
     DataClassification,
     FeasibilityStatus,
@@ -18,18 +18,18 @@ from optimization.schemas import (
     JointScenario,
     DependencePolicy,
 )
-from optimization.stochastic_solver import (
+from optimization.optimization.stochastic_solver import (
     generate_bounded_booking_candidate_ids,
     solve_stochastic,
 )
-from optimization.oracle import verify_stochastic_milp_result
+from optimization.independent_verification.oracle import verify_stochastic_milp_result
 
 
 def test_stochastic_solver_ties_and_nonanticipativity():
     cargo = CargoRequest("c1", 1000, "coal", "WMT")
     candidates = []
     for candidate_id, cost in (("A", 100.0), ("B", 100.0), ("C", 110.0)):
-        from optimization.schemas import ScenarioCostBreakdown
+        from optimization.cargo_request.schemas import ScenarioCostBreakdown
         breakdown = ExpectedCostBreakdown(
             cost, cost, 0.0, "USD",
             (
@@ -79,7 +79,7 @@ def test_stochastic_solver_ties_and_nonanticipativity():
 
 
 def _candidate(candidate_id: str, costs: tuple[float, ...], expected: float, feasible: bool = True):
-    from optimization.schemas import ScenarioCostBreakdown
+    from optimization.cargo_request.schemas import ScenarioCostBreakdown
     scenarios = tuple(
         ScenarioCostBreakdown(
             f"s{i}", 1.0 / len(costs), cost, 0, 0, 0, 0, 0, 0, 0, 0, 0,

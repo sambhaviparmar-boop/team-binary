@@ -1,8 +1,8 @@
 from datetime import date
 from decimal import Decimal
 
-from optimization.oracle import enumerate_stochastic_candidates
-from optimization.schemas import (
+from optimization.independent_verification.oracle import enumerate_stochastic_candidates
+from optimization.cargo_request.schemas import (
     BookingAlternative,
     BookingOption,
     CargoRequest,

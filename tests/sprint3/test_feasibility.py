@@ -1,9 +1,9 @@
 from datetime import date
 from pathlib import Path
 
-from optimization.config import load_port_constraints, load_tide_windows, load_vessel_specs
-from optimization.constraints import evaluate_candidate_feasibility
-from optimization.schemas import CargoRequest, FeasibilityStatus, WeightBasis
+from optimization.reference_data.config import load_port_constraints, load_tide_windows, load_vessel_specs
+from optimization.physical_feasibility.constraints import evaluate_candidate_feasibility
+from optimization.cargo_request.schemas import CargoRequest, FeasibilityStatus, WeightBasis
 
 
 FIXTURES = Path(__file__).parent / "fixtures"
@@ -38,7 +38,7 @@ def test_candidate_enumeration_returns_feasible_and_rejected_combinations():
 
 
 def test_zero_candidate_inputs_are_missing_data_not_empty_success():
-    from optimization.schemas import MissingRequiredDataError
+    from optimization.cargo_request.schemas import MissingRequiredDataError
     import pytest
 
     cargo = CargoRequest("empty", 1, "coal", WeightBasis.WMT)

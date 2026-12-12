@@ -3,13 +3,13 @@ from decimal import Decimal
 
 import pytest
 
-from optimization.forecast_adapter import FrozenForecastAdapter
-from optimization.scenario_generator import (
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
+from optimization.cost_and_uncertainty.scenario_generator import (
     calculate_discrete_expected_freight_rate,
     generate_joint_scenarios,
     generate_three_point_freight_scenarios,
 )
-from optimization.schemas import (
+from optimization.cargo_request.schemas import (
     CongestionScenario,
     DependencePolicy,
     Provenance,

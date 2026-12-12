@@ -1,4 +1,4 @@
-from optimization.baseline import compare_costs
+from optimization.supporting_modules.baseline import compare_costs
 
 
 def test_comparison_oracle_hand_arithmetic():

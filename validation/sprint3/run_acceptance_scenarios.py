@@ -1,12 +1,14 @@
 """Run Phase 8 synthetic S1-S10 fixture checks and emit acceptance reports."""
 
-import csv
 import json
 import subprocess
+import sys
 import time
 import hashlib
 from pathlib import Path
 import tomllib
+
+from validation.sprint3 import write_csv_report
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -40,7 +42,7 @@ EXECUTION_DEPTH = {
 }
 
 
-def main() -> None:
+def main(*, report_dir: Path = REPORT_DIR) -> None:
     payload = tomllib.loads(FIXTURE.read_text())
     fixture_checksum = hashlib.sha256(FIXTURE.read_bytes()).hexdigest()
     records = []
@@ -52,7 +54,7 @@ def main() -> None:
         if fixture["status"] in {"synthetic_representable", "blocked"}:
             completed = subprocess.run(
                 [
-                    str(ROOT / ".venv" / "bin" / "python"),
+                    sys.executable,
                     "-m",
                     "pytest",
                     "-q",
@@ -68,8 +70,8 @@ def main() -> None:
                 status = "PASS"
         depth, oracle = EXECUTION_DEPTH[scenario_id]
         if status == "FAIL":
-            print(completed.stdout)
-            print(completed.stderr)
+            print(completed.stdout, file=sys.stderr)
+            print(completed.stderr, file=sys.stderr)
         records.append({
             "scenario_id": scenario_id,
             "objective": fixture["objective"],
@@ -90,15 +92,11 @@ def main() -> None:
             ),
         })
 
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    (REPORT_DIR / "scenario_acceptance.json").write_text(
+    report_dir.mkdir(parents=True, exist_ok=True)
+    (report_dir / "scenario_acceptance.json").write_text(
         json.dumps({"fixture_checksum_sha256": fixture_checksum, "scenarios": records}, indent=2)
     )
-    fieldnames = list(records[0])
-    with (REPORT_DIR / "scenario_acceptance.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerows(records)
+    write_csv_report(report_dir / "scenario_acceptance.csv", records, list(records[0]))
 
     counts = {
         status: sum(record["status"] == status for record in records)
@@ -120,7 +118,7 @@ def main() -> None:
         lines.append(
             f"| {record['scenario_id']} | {record['status']} | {record['expected_outcome']} | NOT RUN |"
         )
-    (REPORT_DIR / "SCENARIO_ACCEPTANCE_REPORT.md").write_text("\n".join(lines) + "\n")
+    (report_dir / "SCENARIO_ACCEPTANCE_REPORT.md").write_text("\n".join(lines) + "\n")
     print(json.dumps({"counts": counts, "scenarios": records}, indent=2))
     if counts["FAIL"]:
         raise SystemExit(1)

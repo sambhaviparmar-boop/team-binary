@@ -4,26 +4,26 @@ import argparse
 from datetime import date, datetime, time
 from pathlib import Path
 
-from optimization.constraints import evaluate_candidate_feasibility
-from optimization.data_loader import TomlReferenceDataLoader
-from optimization.schemas import (
+from optimization.physical_feasibility.constraints import evaluate_candidate_feasibility
+from optimization.reference_data.data_loader import TomlReferenceDataLoader
+from optimization.cargo_request.schemas import (
     CargoRequest,
     FeasibilityStatus,
     ValidationMode,
     WeightBasis,
 )
-from optimization.vessel_intake import maximum_cargo_intake
+from optimization.physical_feasibility.vessel_intake import maximum_cargo_intake
 
 
 FIXTURE_DIR = Path(__file__).resolve().parents[2] / "tests" / "sprint3" / "fixtures"
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(
         description="Evaluate synthetic Sprint 3 vessel/port physical feasibility."
     )
     parser.add_argument("--as-of", type=date.fromisoformat, default=date(2026, 12, 5))
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     snapshot = TomlReferenceDataLoader(
         FIXTURE_DIR,

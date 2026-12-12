@@ -6,12 +6,12 @@ import tomllib
 
 import pytest
 
-from optimization.data_loader import ResearchDatasetLoader
-from optimization.research_datasets import (
+from optimization.reference_data.data_loader import ResearchDatasetLoader
+from optimization.supporting_modules.research_datasets import (
     CONFIG, RAW, derive_vessel_class, normalize_type, process_demurrage,
     process_vessels, valid_imo, vessel_ranges,
 )
-from optimization.schemas import ValidationMode
+from optimization.cargo_request.schemas import ValidationMode
 
 
 def rules():
@@ -139,7 +139,7 @@ def test_supplied_snapshots_end_to_end(tmp_path):
 
 
 def test_published_lighterage_components_are_not_solver_tariffs():
-    from optimization.research_datasets import PROCESSED
+    from optimization.supporting_modules.research_datasets import PROCESSED
 
     loader = ResearchDatasetLoader(PROCESSED, mode=ValidationMode.DEVELOPMENT)
     rows = loader.load_lighterage_references()

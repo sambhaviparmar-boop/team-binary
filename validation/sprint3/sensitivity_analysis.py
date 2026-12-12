@@ -1,16 +1,15 @@
 """Oracle-checked one-at-a-time sensitivity over bounded synthetic fixtures."""
 
-import csv
 from datetime import date
 from decimal import Decimal
 from functools import partial
 import json
 from pathlib import Path
 
-from optimization.forecast_adapter import FrozenForecastAdapter
-from optimization.oracle import verify_milp_result, verify_stochastic_milp_result, verify_transportation_result
-from optimization.solver import solve_deterministic, solve_transportation_candidates
-from optimization.stochastic_solver import solve_stochastic
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
+from optimization.independent_verification.oracle import verify_milp_result, verify_stochastic_milp_result, verify_transportation_result
+from optimization.optimization.solver import solve_deterministic, solve_transportation_candidates
+from optimization.optimization.stochastic_solver import solve_stochastic
 from tests.sprint3.deterministic_fixtures import (
     optimization_input, prepare_one_plan, synthetic_cargo, synthetic_cost_input,
 )
@@ -18,6 +17,7 @@ from tests.sprint3.transfer_fixtures import (
     direct_plan, lighterage_plan, lighterage_service, rate,
     transportation_request, transshipment_plan, transshipment_service,
 )
+from validation.sprint3 import write_csv_report
 from validation.sprint3.stochastic_optimization_demo import build_request
 
 REPORT_DIR = Path(__file__).resolve().parents[2] / "reports" / "sprint3"
@@ -119,7 +119,7 @@ def run_sensitivity() -> tuple[dict, ...]:
     return tuple(rows)
 
 
-def render_chart(rows):
+def render_chart(rows, *, report_dir: Path = REPORT_DIR):
     import matplotlib
 
     matplotlib.use("Agg")
@@ -139,20 +139,16 @@ def render_chart(rows):
              xlabel="Change vs each case's baseline (%)")
     axis.grid(axis="x", alpha=0.20)
     axis.set_axisbelow(True)
-    figure.savefig(REPORT_DIR / "sensitivity_cost_changes.png", dpi=160)
+    figure.savefig(report_dir / "sensitivity_cost_changes.png", dpi=160)
     plt.close(figure)
 
 
-def main() -> None:
+def main(*, report_dir: Path = REPORT_DIR) -> None:
     rows = run_sensitivity()
-    REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    with (REPORT_DIR / "sensitivity_results.csv").open("w", newline="") as handle:
-        fields = list(rows[0])
-        writer = csv.DictWriter(handle, fieldnames=fields)
-        writer.writeheader()
-        writer.writerows(rows)
-    (REPORT_DIR / "sensitivity_results.json").write_text(json.dumps({"results": rows}, indent=2))
-    render_chart(rows)
+    report_dir.mkdir(parents=True, exist_ok=True)
+    write_csv_report(report_dir / "sensitivity_results.csv", rows, list(rows[0]))
+    (report_dir / "sensitivity_results.json").write_text(json.dumps({"results": rows}, indent=2))
+    render_chart(rows, report_dir=report_dir)
     print(json.dumps({"classification": "synthetic sensitivity results", "results": rows}, indent=2))
 
 

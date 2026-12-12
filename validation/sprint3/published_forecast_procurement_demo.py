@@ -11,15 +11,15 @@ from psycopg import Error as DatabaseError
 
 from FreightForcasting.simulated_live.database.connection import ResearchTargetError
 from FreightForcasting.simulated_live.forecast_contract import RESEARCH_ONLY
-from optimization.api_contract import build_recommendation_response
-from optimization.config import load_port_constraints, load_vessel_specs
-from optimization.constraints import evaluate_candidate_feasibility
-from optimization.cost_calculator import calculate_forecast_freight_cost
-from optimization.explainer import explain_stochastic_result
-from optimization.oracle import verify_stochastic_milp_result
-from optimization.published_forecast_adapter import PublishedForecastAdapter
-from optimization.schemas import CargoRequest, FeasibilityStatus, ValidationMode
-from optimization.stochastic_solver import solve_stochastic
+from optimization.final_recommendation.api_contract import build_recommendation_response
+from optimization.reference_data.config import load_port_constraints, load_vessel_specs
+from optimization.physical_feasibility.constraints import evaluate_candidate_feasibility
+from optimization.cost_and_uncertainty.cost_calculator import calculate_forecast_freight_cost
+from optimization.final_recommendation.explainer import explain_stochastic_result
+from optimization.independent_verification.oracle import verify_stochastic_milp_result
+from optimization.freight_forecasting.published_forecast_adapter import PublishedForecastAdapter
+from optimization.cargo_request.schemas import CargoRequest, FeasibilityStatus, ValidationMode
+from optimization.optimization.stochastic_solver import solve_stochastic
 from validation.sprint3.stochastic_optimization_demo import build_request
 
 

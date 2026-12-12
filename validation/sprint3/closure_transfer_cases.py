@@ -5,10 +5,10 @@ from decimal import Decimal
 import json
 from pathlib import Path
 
-from optimization.forecast_adapter import FrozenForecastAdapter
-from optimization.oracle import verify_stochastic_milp_result, verify_transportation_result
-from optimization.solver import solve_transportation_candidates
-from optimization.stochastic_solver import solve_stochastic
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
+from optimization.independent_verification.oracle import verify_stochastic_milp_result, verify_transportation_result
+from optimization.optimization.solver import solve_transportation_candidates
+from optimization.optimization.stochastic_solver import solve_stochastic
 from tests.sprint3.deterministic_fixtures import synthetic_cargo
 from tests.sprint3.transfer_fixtures import (
     direct_plan, lighterage_plan, tide_slot, transportation_request, transshipment_plan, vessel,
@@ -76,9 +76,10 @@ def run():
     }
 
 
-def main():
+def main(*, report_dir: Path | None = None) -> None:
     result = json.dumps(run(), indent=2) + "\n"
-    path = Path(__file__).resolve().parents[2] / "reports/sprint3/closure_transfer_thresholds.json"
+    reports = report_dir or Path(__file__).resolve().parents[2] / "reports/sprint3"
+    path = reports / "closure_transfer_thresholds.json"
     path.write_text(result)
     print(result, end="")
 

@@ -4,17 +4,17 @@ import argparse
 import json
 from pathlib import Path
 
-from optimization.cost_calculator import calculate_scenario_demurrage
-from optimization.data_loader import ResearchDatasetLoader
-from optimization.research_datasets import PROCESSED
-from optimization.schemas import ValidationMode
+from optimization.cost_and_uncertainty.cost_calculator import calculate_scenario_demurrage
+from optimization.reference_data.data_loader import ResearchDatasetLoader
+from optimization.supporting_modules.research_datasets import PROCESSED
+from optimization.cargo_request.schemas import ValidationMode
 
 
-def main():
+def main(argv: list[str] | None = None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input-dir", type=Path, default=PROCESSED)
     parser.add_argument("--demurrage-id", required=True)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     records = ResearchDatasetLoader(args.input_dir, mode=ValidationMode.DEVELOPMENT).load_demurrage_rates()
     selected = next((row for row in records if row["demurrage_id"] == args.demurrage_id), None)
     if selected is None:

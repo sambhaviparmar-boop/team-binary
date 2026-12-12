@@ -3,16 +3,16 @@ import random
 
 import pytest
 
-from optimization import solver as solver_module
-from optimization.oracle import enumerate_direct_plans, verify_milp_result
-from optimization.schemas import (
+from optimization.optimization import solver as solver_module
+from optimization.independent_verification.oracle import enumerate_direct_plans, verify_milp_result
+from optimization.cargo_request.schemas import (
     DataClassification,
     DeterministicOptimizationInput,
     FeasibilityStatus,
     SolverStatus,
     ValidationMode,
 )
-from optimization.solver import (
+from optimization.optimization.solver import (
     ScipUnavailableError,
     direct_candidate_id,
     prepare_direct_candidate_plans,

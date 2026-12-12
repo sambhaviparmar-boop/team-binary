@@ -14,8 +14,8 @@ from psycopg import errors
 from FreightForcasting.simulated_live.database.forecast_ledger_reader import read_forecast_publications
 from FreightForcasting.simulated_live.database.forecast_sync import archive_connection
 from FreightForcasting.simulated_live.forecast_contract import RESEARCH_ONLY
-from optimization.published_forecast_adapter import PublishedForecastAdapter
-from optimization.scenario_generator import generate_three_point_freight_scenarios
+from optimization.freight_forecasting.published_forecast_adapter import PublishedForecastAdapter
+from optimization.cost_and_uncertainty.scenario_generator import generate_three_point_freight_scenarios
 from validation.sprint3.published_forecast_procurement_demo import PLANNING_AS_OF, SCENARIO, replay
 
 
@@ -35,7 +35,7 @@ def model_calls_forbidden(monkeypatch):
     from lightgbm import Booster
     from FreightForcasting.forecast_inference import ForecastInference
     from FreightForcasting.simulated_live.inference import DateIndependentInference
-    from optimization.forecast_adapter import FrozenForecastAdapter
+    from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
 
     def forbidden(*args, **kwargs):
         pytest.fail("Archived forecast consumption attempted model loading or inference.")

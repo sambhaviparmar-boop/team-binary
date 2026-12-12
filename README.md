@@ -182,15 +182,21 @@ Team Binary developed FreightIQ under the EPAM Center of Excellence program.
 ## Sprint 3 optimization
 
 Sprint 3 provides deterministic and stochastic optimization, independent oracle
-checks, and synthetic validation demos. See the [runbook](docs/sprint3/RUNBOOK.md),
-[demo guide](validation/sprint3/README.md), and [current blockers](reports/sprint3/FINAL_BLOCKER_REGISTER.md).
+checks, and synthetic validation demos. The [step-wise package map](reports/sprint3/SPRINT3_FINAL_REPORT.md#step-wise-optimization-package)
+follows Cargo Request → Reference Data → Physical Feasibility → Transportation
+Alternatives → Freight Forecasting → Cost and Uncertainty → Optimization →
+Independent Verification → Final Recommendation. This is a navigation guide,
+not a mandatory runtime sequence; stages share schemas and other helpers.
+See the [runbook](docs/sprint3/RUNBOOK.md),
+[demo guide](validation/sprint3/README.md), and [current blockers](reports/sprint3/SPRINT3_FINAL_REPORT.md#final-blocker-register-archive).
 Run the regression suite with `.venv/bin/python -m pytest -v tests/sprint3`.
+Run the local demos with `.venv/bin/python -m validation.sprint3.run --mode all`.
 
 The vessel and demurrage CSVs are development-only research data. See the
 [dataset integration report](reports/sprint3/DATASET_INTEGRATION_REPORT.md) for
 processing commands and the differences between screened data and operational inputs.
 
-For final Sprint 3 status see the [closure decision](reports/sprint3/SPRINT3_CLOSURE_REPORT.md),
-[acceptance execution-depth audit](reports/sprint3/FINAL_ACCEPTANCE_REPORT.md) and
+For final Sprint 3 status see the [closure decision](reports/sprint3/SPRINT3_FINAL_REPORT.md#reports-sprint3-sprint3-closure-report-md),
+[acceptance execution-depth audit](reports/sprint3/SPRINT3_FINAL_REPORT.md#final-acceptance-report-archive) and
 [pending approvals](reports/sprint3/PENDING_APPROVALS.md). Private reference
 snapshots and row-level derivatives stay local pending redistribution approval.

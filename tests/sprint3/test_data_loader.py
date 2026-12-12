@@ -3,8 +3,8 @@ from pathlib import Path
 
 import pytest
 
-from optimization.data_loader import TomlReferenceDataLoader
-from optimization.schemas import (
+from optimization.reference_data.data_loader import TomlReferenceDataLoader
+from optimization.cargo_request.schemas import (
     DataStatus,
     MissingRequiredDataError,
     ValidationMode,

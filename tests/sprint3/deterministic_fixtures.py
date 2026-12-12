@@ -3,9 +3,9 @@
 from datetime import date
 from pathlib import Path
 
-from optimization.config import load_port_constraints, load_vessel_specs
-from optimization.constraints import evaluate_candidate_feasibility
-from optimization.schemas import (
+from optimization.reference_data.config import load_port_constraints, load_vessel_specs
+from optimization.physical_feasibility.constraints import evaluate_candidate_feasibility
+from optimization.cargo_request.schemas import (
     CandidateCostInput,
     CargoRequest,
     CostParameters,
@@ -15,7 +15,7 @@ from optimization.schemas import (
     ValidationMode,
     WeightBasis,
 )
-from optimization.solver import direct_candidate_id, prepare_direct_candidate_plans
+from optimization.optimization.solver import direct_candidate_id, prepare_direct_candidate_plans
 
 
 FIXTURES = Path(__file__).parent / "fixtures"

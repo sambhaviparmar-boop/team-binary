@@ -5,13 +5,13 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from optimization.config import load_port_constraints, load_vessel_specs
-from optimization.cost_calculator import (
+from optimization.reference_data.config import load_port_constraints, load_vessel_specs
+from optimization.cost_and_uncertainty.cost_calculator import (
     calculate_scoped_cost_breakdown,
     calculate_shipping_leg_cost,
     combine_cost_breakdowns,
 )
-from optimization.schemas import (
+from optimization.cargo_request.schemas import (
     ArrivalWindow,
     CargoAllocation,
     CargoRequest,
@@ -34,8 +34,8 @@ from optimization.schemas import (
     WaitingDecision,
     WeightBasis,
 )
-from optimization.tide_optimizer import TideOptimizationRequest, evaluate_tide_slots
-from optimization.vessel_intake import maximum_cargo_intake
+from optimization.transportation_alternatives.tide_optimizer import TideOptimizationRequest, evaluate_tide_slots
+from optimization.physical_feasibility.vessel_intake import maximum_cargo_intake
 
 
 FIXTURE_DIR = Path(__file__).parent / "fixtures"
@@ -344,7 +344,7 @@ def make_lighterage_request(
     waits = (waiting_decision(panamax, cargo(retained), selected_slot=slot),)
     if excess > 0:
         waits += (waiting_decision(handymax, cargo(excess), selected_slot=slot),)
-    from optimization.transfer_optimizer import LighterageRequest
+    from optimization.transportation_alternatives.transfer_optimizer import LighterageRequest
 
     return LighterageRequest(
         cargo=selected_cargo,
@@ -362,7 +362,7 @@ def make_lighterage_request(
 
 
 def make_lighterage_evaluation(**kwargs):
-    from optimization.transfer_optimizer import evaluate_lighterage
+    from optimization.transportation_alternatives.transfer_optimizer import evaluate_lighterage
 
     return evaluate_lighterage(make_lighterage_request(**kwargs))
 
@@ -433,7 +433,7 @@ def lighterage_plan(
     request = make_lighterage_request(
         loss_percent=loss_percent, service=service, allowable_draft_m=allowable_draft_m,
     )
-    from optimization.transfer_optimizer import evaluate_lighterage
+    from optimization.transportation_alternatives.transfer_optimizer import evaluate_lighterage
 
     evaluation = evaluate_lighterage(request)
     decision = evaluation.decision
@@ -472,7 +472,7 @@ def transshipment_plan(
     storage_hours: float = 24.0,
     service: TransferService | None = None,
 ) -> MultiLegTransportationPlan:
-    from optimization.transfer_optimizer import (
+    from optimization.transportation_alternatives.transfer_optimizer import (
         TransshipmentRequest,
         evaluate_transshipment,
     )

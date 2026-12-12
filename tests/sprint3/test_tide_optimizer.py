@@ -4,12 +4,12 @@ from zoneinfo import ZoneInfo
 
 import pytest
 
-from optimization.schemas import (
+from optimization.cargo_request.schemas import (
     ArrivalWindow,
     DraftLimitKind,
     FeasibilityStatus,
 )
-from optimization.tide_optimizer import TideOptimizationRequest, evaluate_tide_slots
+from optimization.transportation_alternatives.tide_optimizer import TideOptimizationRequest, evaluate_tide_slots
 from tests.sprint3.transfer_fixtures import (
     EVALUATION_DATE,
     TZ,

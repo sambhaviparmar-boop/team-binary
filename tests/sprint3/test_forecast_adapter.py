@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from optimization.forecast_adapter import (
+from optimization.freight_forecasting.forecast_adapter import (
     FrozenForecastAdapter,
     InsufficientForecastHistoryError,
     StaleForecastDataError,

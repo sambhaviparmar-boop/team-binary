@@ -25,8 +25,8 @@ Recommended sequence:
 
 ## Sprint 3 closure supplement
 
-The [closure decision](../../reports/sprint3/SPRINT3_CLOSURE_REPORT.md) and
-[pending-task register](../../reports/sprint3/PENDING_TASK_REGISTER.csv) record
+The [closure decision](../../reports/sprint3/SPRINT3_FINAL_REPORT.md#reports-sprint3-sprint3-closure-report-md) and
+[pending-task register](../../reports/sprint3/SPRINT3_FINAL_REPORT.md#cleanup-and-integrity) record
 current statuses. Published [transfer charge components](../../reports/sprint3/LIGHTERAGE_DATASET_ANALYSIS.md)
 and [Dhamra design references](../../reports/sprint3/DHAMRA_TRANSSHIPMENT_DATA_REPORT.md)
 remain unapproved for cost/feasibility. Synthetic fixture checks, complete

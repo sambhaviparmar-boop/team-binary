@@ -5,8 +5,8 @@ from pathlib import Path
 import hashlib
 import tomllib
 
-from optimization.forecast_adapter import FrozenForecastAdapter
-from optimization.schemas import (
+from optimization.freight_forecasting.forecast_adapter import FrozenForecastAdapter
+from optimization.cargo_request.schemas import (
     BookingAlternative,
     BookingOption,
     CargoRequest,
@@ -21,9 +21,9 @@ from optimization.schemas import (
     StochasticCandidatePlan,
     StochasticOptimizationInput,
 )
-from optimization.stochastic_solver import solve_stochastic
-from optimization.oracle import verify_milp_result, verify_stochastic_milp_result
-from optimization.constraints import evaluate_candidate_feasibility
+from optimization.optimization.stochastic_solver import solve_stochastic
+from optimization.independent_verification.oracle import verify_milp_result, verify_stochastic_milp_result
+from optimization.physical_feasibility.constraints import evaluate_candidate_feasibility
 from tests.sprint3.deterministic_fixtures import (
     load_port,
     load_vessel,
@@ -31,8 +31,8 @@ from tests.sprint3.deterministic_fixtures import (
     synthetic_cargo,
     synthetic_cost_input,
 )
-from optimization.solver import solve_deterministic
-from optimization.schemas import DeterministicOptimizationInput, ValidationMode
+from optimization.optimization.solver import solve_deterministic
+from optimization.cargo_request.schemas import DeterministicOptimizationInput, ValidationMode
 
 
 FIXTURE_PATH = Path(__file__).parent / "fixtures" / "acceptance" / "phase8_s1_s10.toml"
@@ -228,7 +228,7 @@ def test_s7_future_booking_after_tight_laycan_is_rejected():
         contractual_laycan_end=date(2025, 9, 20),
         final_delivery_deadline=date(2025, 11, 1),
     )
-    from optimization.schemas import propagate_booking_schedule
+    from optimization.cargo_request.schemas import propagate_booking_schedule
     try:
         propagate_booking_schedule(option, decision_origin=date(2025, 9, 1), vessel_ready_offset_days=20)
     except ValueError:

@@ -1,19 +1,19 @@
 """Synthetic baseline comparison for FreightIQ, B0 and B1."""
 
 import json
-import csv
 from pathlib import Path
 from datetime import date
 from decimal import Decimal
 
-from optimization.baseline import evaluate_b0, evaluate_b1, compare_costs
-from optimization.schemas import BaselinePolicy, CargoRequest, DataClassification, DeterministicOptimizationInput, HandlingMode, ValidationMode, WeightBasis
-from optimization.solver import solve_deterministic
-from optimization.oracle import verify_milp_result
+from optimization.supporting_modules.baseline import evaluate_b0, evaluate_b1, compare_costs
+from optimization.cargo_request.schemas import BaselinePolicy, CargoRequest, DataClassification, DeterministicOptimizationInput, HandlingMode, ValidationMode, WeightBasis
+from optimization.optimization.solver import solve_deterministic
+from optimization.independent_verification.oracle import verify_milp_result
 from tests.sprint3.deterministic_fixtures import load_vessel, load_port, prepare_one_plan, synthetic_cost_input
+from validation.sprint3 import write_csv_report
 
 
-def main() -> None:
+def main(*, report_dir: Path | None = None) -> None:
     origin = date(2026, 12, 5)
     cargo = CargoRequest("PHASE9-SYNTHETIC", 10000, "coking_coal", WeightBasis.WMT, 8.0)
     panamax = load_vessel("Panamax")
@@ -46,7 +46,7 @@ def main() -> None:
     if solver_result.selected_plan is None:
         raise SystemExit("FreightIQ synthetic comparison has no selected plan.")
     selected = solver_result.selected_plan
-    from optimization.schemas import BaselineDecision
+    from optimization.cargo_request.schemas import BaselineDecision
     freightiq = BaselineDecision(
         BaselinePolicy.FREIGHTIQ,
         cargo.request_id,
@@ -83,15 +83,13 @@ def main() -> None:
         ],
     }
     print(json.dumps(output, indent=2, sort_keys=True))
-    reports = Path(__file__).resolve().parents[2] / "reports" / "sprint3"
+    reports = report_dir or Path(__file__).resolve().parents[2] / "reports" / "sprint3"
     reports.mkdir(parents=True, exist_ok=True)
     (reports / "baseline_comparison.json").write_text(json.dumps(output, indent=2))
-    with (reports / "baseline_comparison.csv").open("w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["policy", "cost", "vessel", "port", "mode"])
-        writer.writeheader()
-        for policy, key in (("B0", "b0"), ("B1", "b1"), ("FreightIQ", "freightiq")):
-            row = output[key]
-            writer.writerow({"policy": policy, "cost": row["cost"], "vessel": row["vessel"], "port": row["port"], "mode": row["mode"]})
+    rows = ({"policy": policy, **output[key]}
+            for policy, key in (("B0", "b0"), ("B1", "b1"), ("FreightIQ", "freightiq")))
+    write_csv_report(reports / "baseline_comparison.csv", rows,
+                     ("policy", "cost", "vessel", "port", "mode"))
 
 
 if __name__ == "__main__":

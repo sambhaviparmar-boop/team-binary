@@ -3,8 +3,8 @@ from datetime import timedelta
 
 import pytest
 
-from optimization.schemas import FeasibilityStatus, HandlingMode
-from optimization.transfer_optimizer import (
+from optimization.cargo_request.schemas import FeasibilityStatus, HandlingMode
+from optimization.transportation_alternatives.transfer_optimizer import (
     LighterageRequest,
     TransshipmentRequest,
     evaluate_lighterage,

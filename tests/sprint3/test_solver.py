@@ -1,4 +1,4 @@
-from optimization.solver import create_scip_solver
+from optimization.optimization.solver import create_scip_solver
 
 
 def test_scip_backend_available():

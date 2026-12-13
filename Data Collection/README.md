@@ -15,15 +15,15 @@ This sprint does not present the data as fully operational or independently appr
 
 ## Repository structure
 
-- [01_Sprint_Plan](./01_Sprint_Plan/README.md) — sprint goals, scope, completed work, acceptance criteria, and remaining blockers
-- [02_Data_Sources](./02_Data_Sources) — source register and data inventory for raw inputs and reference datasets
-- [03_Processed_Data](./03_Processed_Data) — processed/cleaned copies of project datasets and dictionaries
-- [04_Database](./04_Database) — schema, setup guidance, and database recreation notes
-- [05_Port_and_TradeLane](./05_Port_and_TradeLane) — port, berth, and trade-lane reference material
-- [06_Validation](./06_Validation) — validation scripts, checks, and related assets
-- [07_Test_Evidence](./07_Test_Evidence) — read-only database snapshot, evidence index, and acceptance materials
-- [08_Code_and_Handover](./08_Code_and_Handover/README.md) — execution guidance, environment setup, and handover notes
-- [SPRINT1_ACCEPTANCE_REPORT.md](./SPRINT1_ACCEPTANCE_REPORT.md) — summary of the sprint’s status and recommendation
+- [01_Sprint_Plan](01_Sprint_Plan/README.md) — sprint goals, scope, completed work, acceptance criteria, and remaining blockers
+- [02_Data_Sources](02_Data_Sources) — source register and data inventory for raw inputs and reference datasets
+- [03_Processed_Data](03_Processed_Data) — processed/cleaned copies of project datasets and dictionaries
+- [04_Database](04_Database) — schema, setup guidance, and database recreation notes
+- [05_Port_and_TradeLane](05_Port_and_TradeLane) — port, berth, and trade-lane reference material
+- [06_Validation](06_Validation) — validation scripts, checks, and related assets
+- [07_Test_Evidence](07_Test_Evidence) — read-only database snapshot, evidence index, and acceptance materials
+- [08_Code_and_Handover](08_Code_and_Handover/README.md) — execution guidance, environment setup, and handover notes
+- [SPRINT1_ACCEPTANCE_REPORT.md](SPRINT1_ACCEPTANCE_REPORT.md) — summary of the sprint’s status and recommendation
 
 ## Current status
 
@@ -38,10 +38,10 @@ These are documented in the sprint acceptance report and validation evidence, an
 
 ## Recommended reading order
 
-1. Start with [01_Sprint_Plan](./01_Sprint_Plan/README.md) for scope and acceptance context.
-2. Review [02_Data_Sources](./02_Data_Sources) and [03_Processed_Data](./03_Processed_Data) to understand dataset provenance.
-3. Read [04_Database](./04_Database) and [08_Code_and_Handover](./08_Code_and_Handover/README.md) for setup and execution details.
-4. Check [07_Test_Evidence](./07_Test_Evidence) and [SPRINT1_ACCEPTANCE_REPORT.md](./SPRINT1_ACCEPTANCE_REPORT.md) for validation results and known limitations.
+1. Start with [01_Sprint_Plan](01_Sprint_Plan/README.md) for scope and acceptance context.
+2. Review [02_Data_Sources](02_Data_Sources) and [03_Processed_Data](03_Processed_Data) to understand dataset provenance.
+3. Read [04_Database](04_Database) and [08_Code_and_Handover](08_Code_and_Handover/README.md) for setup and execution details.
+4. Check [07_Test_Evidence](07_Test_Evidence) and [SPRINT1_ACCEPTANCE_REPORT.md](SPRINT1_ACCEPTANCE_REPORT.md) for validation results and known limitations.
 
 ## Prerequisites and local database startup
 
@@ -76,17 +76,17 @@ docker compose --env-file .env -f "Data Collection/04_Database/docker-compose.ym
 ```
 
 For a **new, empty database volume**, Compose initializes the schema from
-[04_Database/sql/001_schema.sql](./04_Database/sql/001_schema.sql). Initialization
+[04_Database/sql/001_schema.sql](04_Database/sql/001_schema.sql). Initialization
 scripts run only on the first start of an empty volume; starting Compose does
 not migrate an existing database. Do not remove volumes, drop tables, or replay
 schema scripts against a database containing data. See
-[04_Database/README.md](./04_Database/README.md) before any recreation or
+[04_Database/README.md](04_Database/README.md) before any recreation or
 migration.
 
 ## Run the SQL validation queries
 
 The complete set of seven read-only database checks is in
-[06_Validation/sql/validation_queries.sql](./06_Validation/sql/validation_queries.sql).
+[06_Validation/sql/validation_queries.sql](06_Validation/sql/validation_queries.sql).
 With the database running and the shell at the repository root, execute the
 whole file with `psql` inside the database container:
 
@@ -209,9 +209,9 @@ Additional script behavior:
   database.
 
 The SQL seeds
-[002_seed_berths_research.sql](./04_Database/sql/002_seed_berths_research.sql)
+[002_seed_berths_research.sql](04_Database/sql/002_seed_berths_research.sql)
 and
-[003_extend_derived_distance_proxies.sql](./04_Database/sql/003_extend_derived_distance_proxies.sql)
+[003_extend_derived_distance_proxies.sql](04_Database/sql/003_extend_derived_distance_proxies.sql)
 are optional research data scripts, not required for the read-only checks.
 Review their contents and provenance before applying them to a new database.
 They do not independently verify berth details or route distances.

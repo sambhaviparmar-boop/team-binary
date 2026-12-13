@@ -1,0 +1,21 @@
+requirement_id,status,source,implementation,test_or_evidence,limitation
+physical_constraints,PASS,Action Plan 6.2-6.4,sprint3/optimization/physical_feasibility/constraints.py,sprint3/tests/test_constraints.py,Bounded supplied candidates
+deterministic_milp,PASS,Action Plan 6.4,sprint3/optimization/optimization/solver.py,sprint3/tests/test_deterministic_solver.py,Complete-plan bounded selector
+tide_waiting,PASS,Action Plan 6.5,sprint3/optimization/transportation_alternatives/tide_optimizer.py,sprint3/tests/test_tide_optimizer.py,Synthetic/source-fixture dependent
+lighterage,PASS,Action Plan 6.5,sprint3/optimization/transportation_alternatives/transfer_optimizer.py,sprint3/tests/test_transfer_optimizer.py,Operational tariffs missing
+transshipment,PASS synthetic,Action Plan 6.5,sprint3/optimization/transportation_alternatives/transfer_optimizer.py,sprint3/tests/test_transfer_optimizer.py,Dhamra/S2 blocked
+forecast_adapter,PASS,Action Plan 5.1,sprint3/optimization/freight_forecasting/forecast_adapter.py,sprint3/tests/test_forecast_adapter.py,Only 12 tuples 30/60 horizons
+stochastic_scenarios,PASS synthetic,Action Plan 6.6,sprint3/optimization/cost_and_uncertainty/scenario_generator.py,sprint3/tests/test_scenario_generator.py,Congestion policy incomplete
+booking_time,PASS synthetic,Action Plan 6.6,sprint3/optimization/cargo_request/schemas.py,sprint3/tests/test_booking_optimizer.py,Operational laycan missing
+independent_oracle,PASS,Action Plan 9,sprint3/optimization/independent_verification/oracle.py,randomized oracle tests,Finite candidate set
+B0_baseline,PASS policy; PARTIAL evidence,Action Plan 10.1,sprint3/optimization/supporting_modules/baseline.py,sprint3/tests/test_evaluation.py,Synthetic comparison only
+B1_baseline,PASS policy; PARTIAL evidence,Action Plan 10.1,sprint3/optimization/supporting_modules/baseline.py,sprint3/tests/test_evaluation.py,Synthetic comparison only
+S1_s10,BLOCKED formal,Action Plan 9,sprint3/tests/test_acceptance_scenarios.py,9 PASS 1 BLOCKED synthetic,Operational data absent
+API_contract,PASS synthetic,Phase 10,sprint3/optimization/final_recommendation/api_contract.py,JSON schema tests,No production server
+database_persistence,BLOCKED,Migration 004,Data Collection SQL,Read-only database checks,Migration not applied pending approval
+closure_tariff_reference,PARTIAL,Action Plan DM-4,Explicit research-only reference loader,LIGHTERAGE_DATASET_ANALYSIS.md,Published components are not binding service costs
+closure_dhamra,BLOCKED,Action Plan S2,Published design reference and direct rejection,DHAMRA_TRANSSHIPMENT_DATA_REPORT.md,No complete Dhamra onward and alternative schedule
+closure_replay,PARTIAL,Action Plan 10.2,Synthetic point-in-time booking replay,market_replay_results.csv,No held-out commercial replay
+closure_sensitivity,PASS,Action Plan VL-4,Rebuilt bounded scenarios with independent oracle,sensitivity_results.csv,No operational calibration
+closure_index_load,BLOCKED,Action Plan data gap,Disposable ingestion successful,closure_logs/disposable_database.log,Verified deployment requires approval
+closure_formal_acceptance,NOT RUN,Action Plan 9,Depth-aware runner,FINAL_ACCEPTANCE_REPORT.md,Operating evidence and approvals missing

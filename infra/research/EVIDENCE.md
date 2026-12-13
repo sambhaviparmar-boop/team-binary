@@ -4,7 +4,7 @@ The accepted integrated run had 371 passes and eight failures across 379 tests. 
 
 | Test | Required original evidence |
 |---|---|
-| test_supplied_snapshots_end_to_end | Repository-root `Data Collection/02_Raw_Data/Sprint3/vessels.csv` and `demurrage_costs.csv` with the pinned hashes and redistribution approval |
+| test_supplied_snapshots_end_to_end | Repository-root `sprint3/data/raw/vessels.csv` and `demurrage_costs.csv` with the pinned hashes and redistribution approval |
 | test_archived_canonical_screen_parity | `2026-12-05-v2/statistical_comparison.json` |
 | test_prior_protected_artifact_checksums | `phase_2_2/integrity.json` and authenticated referenced artifacts |
 | test_archived_reference_artifact_checksums | `phase2_integrity.json` and referenced artifacts |

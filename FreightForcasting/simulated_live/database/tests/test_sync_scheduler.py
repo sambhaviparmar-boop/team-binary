@@ -32,8 +32,8 @@ from FreightForcasting.simulated_live.database.forecast_projection import Foreca
 from FreightForcasting.simulated_live.database.forecast_sync import _existing
 from FreightForcasting.simulated_live.database.sync_lock import SyncBusy
 from FreightForcasting.simulated_live.forecast_contract import RESEARCH_ONLY
-from optimization.freight_forecasting import published_forecast_adapter as adapter_module
-from validation.sprint3 import published_forecast_procurement_demo as demo
+from sprint3.optimization.freight_forecasting import published_forecast_adapter as adapter_module
+from sprint3.validation import published_forecast_procurement_demo as demo
 from test_forecast_schema import _role, fixture, verify_canonical
 
 

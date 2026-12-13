@@ -58,7 +58,7 @@ $ledger = (Resolve-Path 'FreightForcasting/data/simulated_live/ledger/rolling_re
 For research access the dashboard reads only `.env.research-projection`, which contains the projection-only connection and cluster identifiers. It does not load the worker credentials. To launch the dashboard:
 
 ```powershell
-.\.venv\Scripts\python -m streamlit run sprint3_demo/app.py --server.address 127.0.0.1 --server.port 8501 --server.headless true
+.\.venv\Scripts\python -m streamlit run sprint3/demo/app.py --server.address 127.0.0.1 --server.port 8503 --server.headless true
 ```
 
 Both schedulers are foreground processes and are intentionally not started by Compose. When separately authorized, start each command in its own PowerShell window from the repository root:

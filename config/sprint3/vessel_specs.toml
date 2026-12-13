@@ -1,0 +1,105 @@
+schema_version = 1
+document_type = "vessel_specs"
+data_status = "research_stage"
+allowed_record_statuses = ["verified", "research_stage", "calibrated", "assumed"]
+missing_fields = [
+  "Vessel-specific LOA, beam, arrival/laden/light draft, hydrostatics or TPC",
+  "Verified usable cargo capacity after bunkers, stores, ballast and loading condition",
+  "Sourced class-specific Handymax and Supramax particulars",
+  "Verified speed, fuel consumption and daily operating cost for candidate vessels"
+]
+
+[[records]]
+record_id = "plan-capesize-typical-range"
+vessel_class = "Capesize"
+dwt_min_tonnes = 120000
+dwt_max_tonnes = 200000
+laden_draft_min_m = 16.0
+laden_draft_max_m = 18.0
+loa_m = ""
+beam_m = ""
+usable_cargo_capacity_tonnes = ""
+data_status = "research_stage"
+verification_status = "unverified_review_value"
+source_tag = "review_value"
+source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, section 6.3, page 7"
+assumptions = "Typical class ranges explicitly marked [Verify]; not vessel particulars or operational limits."
+
+[[records]]
+record_id = "plan-panamax-typical-range"
+vessel_class = "Panamax"
+dwt_min_tonnes = 60000
+dwt_max_tonnes = 80000
+laden_draft_min_m = 12.0
+laden_draft_max_m = 14.5
+loa_m = ""
+beam_m = ""
+usable_cargo_capacity_tonnes = ""
+data_status = "research_stage"
+verification_status = "unverified_review_value"
+source_tag = "review_value"
+source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, section 6.3, page 7"
+assumptions = "Typical class ranges explicitly marked [Verify]; not vessel particulars or operational limits."
+
+[[records]]
+record_id = "plan-supramax-handymax-shared-range"
+vessel_class = "Supramax/Handymax (combined; not allocated)"
+dwt_min_tonnes = 35000
+dwt_max_tonnes = 60000
+laden_draft_min_m = 10.0
+laden_draft_max_m = 12.8
+loa_m = ""
+beam_m = ""
+usable_cargo_capacity_tonnes = ""
+data_status = "research_stage"
+verification_status = "unverified_review_value"
+source_tag = "review_value"
+source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, section 6.3, page 8"
+assumptions = "Source groups these classes; do not assign this range to either subclass independently."
+
+[[records]]
+record_id = "handymax-class-specific-particulars"
+vessel_class = "Handymax"
+dwt_min_tonnes = ""
+dwt_max_tonnes = ""
+laden_draft_min_m = ""
+laden_draft_max_m = ""
+loa_m = ""
+beam_m = ""
+usable_cargo_capacity_tonnes = ""
+data_status = "research_stage"
+verification_status = "missing_class_specific_source"
+source_tag = "missing"
+source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, sections 3.2 and 6.3, pages 4 and 8"
+assumptions = "Only a combined Supramax/Handymax range is supplied; exact Handymax particulars are missing."
+
+[[records]]
+record_id = "supramax-class-specific-particulars"
+vessel_class = "Supramax"
+dwt_min_tonnes = ""
+dwt_max_tonnes = ""
+laden_draft_min_m = ""
+laden_draft_max_m = ""
+loa_m = ""
+beam_m = ""
+usable_cargo_capacity_tonnes = ""
+data_status = "research_stage"
+verification_status = "missing_class_specific_source"
+source_tag = "missing"
+source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, sections 3.2 and 6.3, pages 4 and 8"
+assumptions = "Only a combined Supramax/Handymax range is supplied; exact Supramax particulars are missing."
+
+[[records]]
+record_id = "existing-capesize-synthetic-scenario"
+vessel_class = "Capesize"
+nominal_vessel_dwt_tonnes = 150000
+scenario_cargo_quantity_tonnes = 120000
+loa_m = ""
+beam_m = ""
+laden_draft_m = ""
+usable_cargo_capacity_tonnes = ""
+data_status = "assumed"
+verification_status = "synthetic_scenario_only"
+source_tag = "assumed"
+source_reference = "Data Collection/08_Code_and_Handover/scripts/capesize/capesize_config.json"
+assumptions = "Scenario-generation assumptions for Paradip and Visakhapatnam only; not a vessel profile, usable capacity, or Haldia forecast."

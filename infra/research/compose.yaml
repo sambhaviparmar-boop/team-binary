@@ -1,0 +1,19 @@
+services:
+  research-db:
+    image: timescale/timescaledb:latest-pg16
+    container_name: freightiq-integrated-research
+    restart: unless-stopped
+    env_file:
+      - ../../.env.research-docker
+    ports:
+      - "127.0.0.1:55437:5432"
+    volumes:
+      - research_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d freightiq_research_test"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  research_data:
+    name: freightiq-integrated-research-data

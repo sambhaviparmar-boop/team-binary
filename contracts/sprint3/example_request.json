@@ -1,0 +1,11 @@
+{
+  "request_id": "synthetic-phase10-request",
+  "as_of": "2026-12-05",
+  "cargo": {
+    "cargo_request_id": "synthetic-direct-cargo",
+    "quantity_tonnes": 10000,
+    "commodity": "coking_coal",
+    "weight_basis": "WMT",
+    "moisture_percent": 10
+  }
+}

@@ -1,0 +1,204 @@
+schema_version = 1
+document_type = "port_berth_constraints"
+data_status = "research_stage"
+allowed_record_statuses = ["verified", "research_stage", "calibrated", "assumed"]
+missing_data = [
+  "No Dhamra port/berth record or berth-specific constraints are present in the inspected Sprint 1 reference export.",
+  "No beam limits are present for the listed berth records.",
+  "No current allowable-draft schedule, effective dates, berth availability, UKC, channel limits, or vessel-specific permissions are available.",
+  "Haldia design draft and present depth must not be interpreted as allowable vessel draft."
+]
+
+review_reference_ranges = [
+  { port = "Haldia", field = "indicative_draft_range_m", minimum = 7.5, maximum = 8.5, source_tag = "review_value", verification_status = "unverified", source_reference = "02_Team_Binary_FreightIQ_Review.md, section 3B; FreightIQ_Sprint3_Action_Plan.pdf, sections 1.2 and 6.3, pages 2 and 7", note = "Review range only; not a current berth/channel allowable-draft record." },
+  { port = "Paradip", field = "review_draft_m", value = 14.5, source_tag = "review_value", verification_status = "unverified", source_reference = "02_Team_Binary_FreightIQ_Review.md, section 3B; FreightIQ_Sprint3_Action_Plan.pdf, sections 1.2 and 6.3, pages 2 and 7", note = "General review value; berth-specific and tide/arrangement conditions still apply." }
+]
+
+[[records]]
+port = "Haldia"
+berth = "New Berth No. 1"
+cargo_type = "Dry bulk: coke, coal, ore, limestone"
+published_design_draft_m = 10.0
+published_present_depth_m = 7.1
+berth_loa_m = 238.0
+published_design_max_dwt_tonnes = 75000
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Syama Prasad Mookerjee Port Authority Haldia Dock Complex Administrative Report 2024-25"
+assumptions = "Design draft and present depth are not current allowable vessel draft. Confirm current draft forecast and restrictions."
+
+[[records]]
+port = "Haldia"
+berth = "New Berth No. 2"
+cargo_type = "Dry bulk: coke, coal, ore, limestone; also POL/chemicals"
+published_design_draft_m = 12.2
+published_present_depth_m = 8.1
+berth_loa_m = 239.0
+published_design_max_dwt_tonnes = 75000
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Syama Prasad Mookerjee Port Authority Haldia Dock Complex Administrative Report 2024-25"
+assumptions = "Design draft and present depth are not current allowable vessel draft. Confirm current draft forecast and restrictions."
+
+[[records]]
+port = "Haldia"
+berth = "New Berth No. 3"
+cargo_type = "Mechanized berth for thermal coal"
+published_design_draft_m = 12.2
+published_present_depth_m = 9.1
+berth_loa_m = 239.0
+published_design_max_dwt_tonnes = 75000
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Syama Prasad Mookerjee Port Authority Haldia Dock Complex Administrative Report 2024-25"
+assumptions = "Design draft and present depth are not current allowable vessel draft. Confirm current draft forecast and restrictions."
+
+[[records]]
+port = "Paradip"
+berth = "Berth No. 03 (New Coal Import Berth)"
+cargo_type = "Coking coal"
+published_reference_draft_m = 16.0
+berth_loa_m = 300.0
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Paradip Port Authority berth specifications"
+assumptions = "Published value is tide/arrangement-conditioned; do not use as unconditional draft limit."
+
+[[records]]
+port = "Paradip"
+berth = "Berth No. 05 (Coal Berth - 01)"
+cargo_type = "Thermal coal"
+published_reference_draft_m = 14.5
+berth_loa_m = 300.0
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Paradip Port Authority berth specifications"
+assumptions = "Published baseline; higher draft and current operations are conditional and require confirmation."
+
+[[records]]
+port = "Paradip"
+berth = "Berth No. 06 (Coal Berth - 02)"
+cargo_type = "Thermal coal"
+published_reference_draft_m = 14.5
+berth_loa_m = 300.0
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Paradip Port Authority berth specifications"
+assumptions = "Published value; verify current operational restrictions."
+
+[[records]]
+port = "Paradip"
+berth = "Berth No. 07 (East Quay - 03)"
+cargo_type = "Thermal coal"
+published_reference_draft_m = 14.5
+berth_loa_m = 300.0
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Paradip Port Authority berth specifications"
+assumptions = "Published value; arrangement-specific total LOA can apply when multiple vessels are alongside."
+
+[[records]]
+port = "Paradip"
+berth = "Berth No. 08 (East Quay - 02)"
+cargo_type = "Thermal coal"
+published_reference_draft_m = 14.5
+berth_loa_m = 300.0
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Paradip Port Authority berth specifications"
+assumptions = "Published value; verify current operational restrictions."
+
+[[records]]
+port = "Visakhapatnam"
+berth = "EQ1"
+cargo_type = "Steam coal"
+published_reference_draft_m = 14.5
+berth_loa_m = 240.0
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Visakhapatnam Port Authority berth particulars"
+assumptions = "Beam is not supplied in the repository export; verify current allowable-draft schedule."
+
+[[records]]
+port = "Visakhapatnam"
+berth = "EQ7 (PPP)"
+cargo_type = "Includes thermal coal"
+published_reference_draft_m = 14.5
+berth_loa_m = 240.0
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Visakhapatnam Port Authority berth particulars"
+assumptions = "Beam is not supplied in the repository export; verify current allowable-draft schedule."
+
+[[records]]
+port = "Visakhapatnam"
+berth = "VGCB"
+cargo_type = "Coal; fully mechanized coal terminal"
+published_reference_draft_m = 18.1
+berth_loa_m = 300.0
+published_berth_design_dwt_tonnes = 200000
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Visakhapatnam Port Authority berth particulars"
+assumptions = "Draft is subject to tide and operating conditions; design DWT is not an individual vessel limit."
+
+[[records]]
+port = "Visakhapatnam"
+berth = "WQ2"
+cargo_type = "Thermal coal, coking coal, multi-cargo"
+published_reference_draft_m = 13.5
+berth_loa_m = 240.0
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Visakhapatnam Port Authority berth particulars"
+assumptions = "Beam is not supplied in the repository export; verify current allowable-draft schedule."
+
+[[records]]
+port = "Visakhapatnam"
+berth = "WQ3"
+cargo_type = "Coal"
+published_reference_draft_m = 13.5
+berth_loa_m = 240.0
+allowable_draft_m = ""
+max_beam_m = ""
+data_status = "research_stage"
+verification_status = "partially_verified"
+source_tag = "research_stage"
+source_reference = "Data Collection/05_Port_and_TradeLane/berths_read_only_export.csv; 002_seed_berths_research.sql; Visakhapatnam Port Authority berth particulars"
+assumptions = "Beam is not supplied in the repository export; verify current allowable-draft schedule."

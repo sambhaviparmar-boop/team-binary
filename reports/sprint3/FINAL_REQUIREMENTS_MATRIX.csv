@@ -1,0 +1,21 @@
+requirement_id,status,source,implementation,test_or_evidence,limitation
+physical_constraints,PASS,Action Plan 6.2-6.4,optimization/constraints.py,tests/sprint3/test_constraints.py,Bounded supplied candidates
+deterministic_milp,PASS,Action Plan 6.4,optimization/solver.py,tests/sprint3/test_deterministic_solver.py,Complete-plan bounded selector
+tide_waiting,PASS,Action Plan 6.5,optimization/tide_optimizer.py,tests/sprint3/test_tide_optimizer.py,Synthetic/source-fixture dependent
+lighterage,PASS,Action Plan 6.5,optimization/transfer_optimizer.py,tests/sprint3/test_transfer_optimizer.py,Operational tariffs missing
+transshipment,PASS synthetic,Action Plan 6.5,optimization/transfer_optimizer.py,tests/sprint3/test_transfer_optimizer.py,Dhamra/S2 blocked
+forecast_adapter,PASS,Action Plan 5.1,optimization/forecast_adapter.py,tests/sprint3/test_forecast_adapter.py,Only 12 tuples 30/60 horizons
+stochastic_scenarios,PASS synthetic,Action Plan 6.6,optimization/scenario_generator.py,tests/sprint3/test_scenario_generator.py,Congestion policy incomplete
+booking_time,PASS synthetic,Action Plan 6.6,optimization/schemas.py,tests/sprint3/test_booking_optimizer.py,Operational laycan missing
+independent_oracle,PASS,Action Plan 9,optimization/oracle.py,randomized oracle tests,Finite candidate set
+B0_baseline,PASS policy; PARTIAL evidence,Action Plan 10.1,optimization/baseline.py,tests/sprint3/test_baseline.py,Synthetic comparison only
+B1_baseline,PASS policy; PARTIAL evidence,Action Plan 10.1,optimization/baseline.py,tests/sprint3/test_baseline.py,Synthetic comparison only
+S1_s10,BLOCKED formal,Action Plan 9,tests/sprint3/test_acceptance_scenarios.py,9 PASS 1 BLOCKED synthetic,Operational data absent
+API_contract,PASS synthetic,Phase 10,optimization/api_contract.py,JSON schema tests,No production server
+database_persistence,BLOCKED,Migration 004,Data Collection SQL,Read-only database checks,Migration not applied pending approval
+closure_tariff_reference,PARTIAL,Action Plan DM-4,Explicit research-only reference loader,LIGHTERAGE_DATASET_ANALYSIS.md,Published components are not binding service costs
+closure_dhamra,BLOCKED,Action Plan S2,Published design reference and direct rejection,DHAMRA_TRANSSHIPMENT_DATA_REPORT.md,No complete Dhamra onward and alternative schedule
+closure_replay,PARTIAL,Action Plan 10.2,Synthetic point-in-time booking replay,market_replay_results.csv,No held-out commercial replay
+closure_sensitivity,PASS,Action Plan VL-4,Rebuilt bounded scenarios with independent oracle,sensitivity_results.csv,No operational calibration
+closure_index_load,BLOCKED,Action Plan data gap,Disposable ingestion successful,closure_logs/disposable_database.log,Verified deployment requires approval
+closure_formal_acceptance,NOT RUN,Action Plan 9,Depth-aware runner,FINAL_ACCEPTANCE_REPORT.md,Operating evidence and approvals missing

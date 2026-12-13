@@ -10,3 +10,48 @@ __pycache__/
 /Microsoft/Windows/PowerShell/ModuleAnalysisCache
 /FreightForcasting/data/processed/capesize_h1_h60/*.parquet
 /FreightForcasting/data/processed/capesize_h1_h60/walk_forward/*.parquet
+
+# Sprint 3 snapshots and their row-level derivatives: redistribution rights unresolved.
+/Data Collection/02_Raw_Data/Sprint3/vessels.csv
+/Data Collection/02_Raw_Data/Sprint3/demurrage_costs.csv
+/Data Collection/02_Raw_Data/vessels.csv
+/Data Collection/02_Raw_Data/demurrage_costs.csv
+/Data Collection/03_Processed_Data/Sprint3/vessels_bulk_cleaned.csv
+/Data Collection/03_Processed_Data/Sprint3/vessels_rejected.csv
+/Data Collection/03_Processed_Data/Sprint3/demurrage_costs_cleaned.csv
+/Data Collection/03_Processed_Data/Sprint3/demurrage_rates_derived.csv
+/Data Collection/03_Processed_Data/Sprint3/demurrage_rejected.csv
+
+# Disposable verification output
+/reports/sprint3/closure_logs/
+/reports/sprint3/regression_logs/
+/reports/sprint3/final_execution/logs/
+# Reproducible exports from legacy Sprint 3 demo commands
+/reports/sprint3/baseline_comparison.csv
+/reports/sprint3/baseline_comparison.json
+/reports/sprint3/closure_acceptance/
+/reports/sprint3/closure_transfer_thresholds.json
+/reports/sprint3/market_replay_results.csv
+/reports/sprint3/market_replay_results.json
+/reports/sprint3/scenario_acceptance.csv
+/reports/sprint3/scenario_acceptance.json
+/reports/sprint3/sensitivity_cost_changes.png
+/reports/sprint3/sensitivity_results.csv
+/reports/sprint3/sensitivity_results.json
+/reports/sprint3/stochastic_recommendation.json
+.pytest_cache/
+
+# Private runtime state and separately distributed authenticated inputs
+/FreightForcasting/data/simulated_live/
+/verification_output/defect-resolution/
+/verification_output/final-system-test/
+/verification_output/pre-merge/
+/reports/FreightIQ_Failure_Classification.md
+/reports/FreightIQ_Final_System_Test_Report.md
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+/pgdata/
+/infra/research/pgdata/

@@ -1,0 +1,71 @@
+schema_version = 1
+document_type = "vessel_specs"
+data_status = "assumed"
+
+[[records]]
+record_id = "synthetic-handymax"
+vessel_class = "Handymax"
+dwt_tonnes = 45000
+usable_cargo_capacity_tonnes = 38000
+loa_m = 180
+beam_m = 30
+light_draft_m = 5.5
+laden_draft_m = 10.5
+speed_knots = 12.5
+data_status = "assumed"
+verification_status = "synthetic_test_only"
+source_tag = "synthetic"
+source_reference = "Sprint 3 Phase 3 isolated synthetic test fixture"
+effective_from = 2026-01-01
+effective_to = 2027-12-31
+
+[[records]]
+record_id = "synthetic-supramax"
+vessel_class = "Supramax"
+dwt_tonnes = 58000
+usable_cargo_capacity_tonnes = 50000
+loa_m = 200
+beam_m = 32
+light_draft_m = 6
+laden_draft_m = 12
+speed_knots = 13
+data_status = "assumed"
+verification_status = "synthetic_test_only"
+source_tag = "synthetic"
+source_reference = "Sprint 3 Phase 3 isolated synthetic test fixture"
+effective_from = 2026-01-01
+effective_to = 2027-12-31
+
+[[records]]
+record_id = "synthetic-panamax"
+vessel_class = "Panamax"
+dwt_tonnes = 75000
+usable_cargo_capacity_tonnes = 65000
+loa_m = 225
+beam_m = 32
+light_draft_m = 7
+laden_draft_m = 14
+speed_knots = 14
+data_status = "assumed"
+verification_status = "synthetic_test_only"
+source_tag = "synthetic"
+source_reference = "Sprint 3 Phase 3 isolated synthetic test fixture"
+effective_from = 2026-01-01
+effective_to = 2027-12-31
+
+[[records]]
+record_id = "synthetic-capesize"
+vessel_class = "Capesize"
+dwt_tonnes = 150000
+usable_cargo_capacity_tonnes = 120000
+loa_m = 290
+beam_m = 45
+light_draft_m = 10
+laden_draft_m = 18
+speed_knots = 12
+data_status = "assumed"
+verification_status = "synthetic_test_only"
+source_tag = "synthetic"
+source_reference = "Sprint 3 Phase 3 isolated synthetic test fixture"
+effective_from = 2026-01-01
+effective_to = 2027-12-31

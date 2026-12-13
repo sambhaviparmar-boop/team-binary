@@ -1,0 +1,155 @@
+schema_version = 1
+fixture_version = "phase8-synthetic-v1"
+document_type = "s1_s10_acceptance_fixtures"
+data_classification = "synthetic"
+source_document = "FreightIQ_Sprint3_Action_Plan.pdf"
+
+[[records]]
+scenario_id = "S1"
+objective = "Haldia Panamax neap-tide lighterage-versus-wait"
+status = "synthetic_representable"
+cargo_quantity_tonnes = 60000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Panamax"]
+candidate_ports = ["Haldia"]
+handling_modes = ["lighterage", "direct"]
+booking_offsets = [0]
+expected_outcome = "lighterage"
+source_reference = "Action Plan sections 6.5 and 9"
+
+[[records]]
+scenario_id = "S2"
+objective = "Reject direct Capesize Haldia and require supported transfer or smaller vessel"
+status = "blocked"
+cargo_quantity_tonnes = 120000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Capesize", "Supramax"]
+candidate_ports = ["Haldia", "Dhamra"]
+handling_modes = ["direct", "transshipment"]
+booking_offsets = [0, 30, 60]
+expected_outcome = "blocked_missing_dhamra_and_supported_forecast"
+source_reference = "Action Plan section 9"
+
+[[records]]
+scenario_id = "S3"
+objective = "Coking coal berth compatibility"
+status = "synthetic_representable"
+cargo_quantity_tonnes = 10000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Panamax"]
+candidate_ports = ["Paradip"]
+handling_modes = ["direct"]
+booking_offsets = [0]
+expected_outcome = "mechanized_berth_only"
+source_reference = "Action Plan section 9"
+
+[[records]]
+scenario_id = "S4"
+objective = "Exclude Visakhapatnam oversized vessel"
+status = "synthetic_representable"
+cargo_quantity_tonnes = 10000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Panamax", "Capesize"]
+candidate_ports = ["Visakhapatnam"]
+handling_modes = ["direct"]
+booking_offsets = [0]
+expected_outcome = "Panamax"
+source_reference = "Action Plan section 9"
+
+[[records]]
+scenario_id = "S5"
+objective = "Paradip congestion above five days at 15 percent"
+status = "synthetic_representable"
+cargo_quantity_tonnes = 10000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Panamax"]
+candidate_ports = ["Paradip"]
+handling_modes = ["direct"]
+booking_offsets = [0]
+expected_outcome = "scenario_demurrage_in_expected_cost"
+source_reference = "Action Plan sections 7 and 9"
+
+[[records]]
+scenario_id = "S6"
+objective = "Q90 plus-30 spike versus falling Q50"
+status = "synthetic_representable"
+cargo_quantity_tonnes = 10000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Panamax"]
+candidate_ports = ["Paradip"]
+handling_modes = ["direct"]
+booking_offsets = [0, 30, 60]
+expected_outcome = "book_now_or_supported_wait_decision"
+source_reference = "Action Plan section 9"
+
+[[records]]
+scenario_id = "S7"
+objective = "Tight laycan forces immediate booking"
+status = "synthetic_representable"
+cargo_quantity_tonnes = 10000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Panamax"]
+candidate_ports = ["Paradip"]
+handling_modes = ["direct"]
+booking_offsets = [0, 30, 60]
+expected_outcome = "book_now"
+source_reference = "Action Plan section 9"
+
+[[records]]
+scenario_id = "S8"
+objective = "Small parcel favors smaller vessel"
+status = "synthetic_representable"
+cargo_quantity_tonnes = 40000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Supramax", "Panamax", "Capesize"]
+candidate_ports = ["Paradip"]
+handling_modes = ["direct"]
+booking_offsets = [0]
+expected_outcome = "Supramax"
+source_reference = "Action Plan section 9"
+
+[[records]]
+scenario_id = "S9"
+objective = "Three-day Bay of Bengal port closure"
+status = "synthetic_representable"
+cargo_quantity_tonnes = 10000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Panamax"]
+candidate_ports = ["Visakhapatnam"]
+handling_modes = ["direct"]
+booking_offsets = [0]
+expected_outcome = "closure_cost_increase"
+source_reference = "Action Plan section 9"
+
+[[records]]
+scenario_id = "S10"
+objective = "No vessel satisfies draft LOA and laycan"
+status = "synthetic_representable"
+cargo_quantity_tonnes = 130000
+commodity = "coking_coal"
+weight_basis = "WMT"
+moisture_percent = 8.0
+candidate_vessels = ["Panamax", "Capesize"]
+candidate_ports = ["Haldia"]
+handling_modes = ["direct"]
+booking_offsets = [0]
+expected_outcome = "infeasible"
+source_reference = "Action Plan sections 7 and 9"

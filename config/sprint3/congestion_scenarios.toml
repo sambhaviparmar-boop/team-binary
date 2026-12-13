@@ -1,0 +1,25 @@
+schema_version = 1
+document_type = "congestion_scenarios"
+data_status = "research_stage"
+allowed_record_statuses = ["verified", "research_stage", "calibrated", "assumed"]
+required_scenario_labels = ["normal", "moderate", "severe"]
+label_source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, section 6.6, page 9"
+probability_sum_requirement = "Weights must sum to 1 within each complete port-specific scenario set (Action Plan task DM-4, page 10)."
+missing_scenario_parameters = [
+  "Port-specific normal/moderate/severe delay values and probabilities",
+  "Complete probability distributions summing to one for each port",
+  "Observed or approved calibration data for congestion probabilities",
+  "Explicit dependence policy between freight-rate and congestion scenarios"
+]
+
+[[records]]
+record_id = "S5-paradip-over-five-day-congestion"
+port = "Paradip"
+wait_days_condition = "greater_than_5"
+probability_weight = 0.15
+scenario_set_complete = false
+data_status = "research_stage"
+verification_status = "acceptance_condition_not_observed_congestion_data"
+source_tag = "review_value"
+source_reference = "FreightIQ_Sprint3_Action_Plan.pdf, section 9, page 12"
+assumptions = "Acceptance-test stress condition only. Remaining probability mass and other delay values are unspecified."

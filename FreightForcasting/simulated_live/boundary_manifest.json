@@ -1,0 +1,2694 @@
+{
+  "closing_proxies": {
+    "bdi_proxy_value": 1511.9,
+    "bpi_proxy_value": 1559.5
+  },
+  "column_order": [
+    "bdi_proxy_value",
+    "bpi_proxy_value",
+    "AUS-HYD-HLD/Handymax/thermal_coal",
+    "AUS-HYD-HLD/Supramax/thermal_coal",
+    "AUS-HYD-PRD/Capesize/coking_coal",
+    "AUS-HYD-PRD/Capesize/thermal_coal",
+    "AUS-HYD-PRD/Panamax/coking_coal",
+    "AUS-HYD-PRD/Panamax/thermal_coal",
+    "AUS-HYD-PRD/Supramax/thermal_coal",
+    "AUS-HYD-VIZ/Capesize/coking_coal",
+    "AUS-HYD-VIZ/Capesize/thermal_coal",
+    "AUS-HYD-VIZ/Panamax/coking_coal",
+    "AUS-HYD-VIZ/Panamax/thermal_coal",
+    "AUS-HYD-VIZ/Supramax/thermal_coal"
+  ],
+  "config_sha256": "bf5eefd8e2eb164c4287c519d1c8bb312a456ce70a8f84abe967b664643846a2",
+  "fixed_extreme_thresholds": {
+    "AUS-HYD-HLD/Handymax/thermal_coal": {
+      "median": -9.876380643758509e-05,
+      "threshold": 0.04685896021703175
+    },
+    "AUS-HYD-HLD/Supramax/thermal_coal": {
+      "median": -0.0005194286401875026,
+      "threshold": 0.04484722547466679
+    },
+    "AUS-HYD-PRD/Capesize/coking_coal": {
+      "median": 0.00021144177418541688,
+      "threshold": 0.05457059045631935
+    },
+    "AUS-HYD-PRD/Capesize/thermal_coal": {
+      "median": 0.00038995324183277447,
+      "threshold": 0.05692058610056076
+    },
+    "AUS-HYD-PRD/Panamax/coking_coal": {
+      "median": -6.462453149458369e-05,
+      "threshold": 0.03503083260204715
+    },
+    "AUS-HYD-PRD/Panamax/thermal_coal": {
+      "median": -0.00019963068389916572,
+      "threshold": 0.032714886791120834
+    },
+    "AUS-HYD-PRD/Supramax/thermal_coal": {
+      "median": 5.872507856174991e-05,
+      "threshold": 0.04127959821765165
+    },
+    "AUS-HYD-VIZ/Capesize/coking_coal": {
+      "median": -0.00010202238409728892,
+      "threshold": 0.05380548435009916
+    },
+    "AUS-HYD-VIZ/Capesize/thermal_coal": {
+      "median": 0.0002569611692075924,
+      "threshold": 0.0537396408322658
+    },
+    "AUS-HYD-VIZ/Panamax/coking_coal": {
+      "median": -0.00041198561802202605,
+      "threshold": 0.0399061564644495
+    },
+    "AUS-HYD-VIZ/Panamax/thermal_coal": {
+      "median": -0.00032928005566024154,
+      "threshold": 0.03730772076235763
+    },
+    "AUS-HYD-VIZ/Supramax/thermal_coal": {
+      "median": -0.0003788775797159971,
+      "threshold": 0.043382760283509854
+    },
+    "bdi_proxy_value": {
+      "median": -0.00019972438101945045,
+      "threshold": 0.16505857776834715
+    },
+    "bpi_proxy_value": {
+      "median": -0.00019770660404461182,
+      "threshold": 0.13964405781878642
+    }
+  },
+  "historical_date_coverage": [
+    "2021-01-01",
+    "2025-12-31"
+  ],
+  "historical_days": 1826,
+  "historical_inputs": {
+    "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv": "caf50a54b6dcdd7c7a032fb9b86c3c0385dcdc97dd81d5e7b41354e4d9b2ed9c",
+    "Data Collection/08_Code_and_Handover/scripts/capesize/FreightIQ_Capesize_2021_2025_Synthetic.csv": "4ead6fba520f7e96129e8c36c022d1cfac2a6e5b7c786b3996404ccea18043d0"
+  },
+  "historical_observations": 21912,
+  "historical_statistics": {
+    "daily_return_correlations": {
+      "AUS-HYD-HLD/Handymax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 1.0,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.24357900184191644,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.02256841265131892,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.009872833650504483,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.2848089686009641,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.2771611182224697,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.2573052618455862,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.009447068158193824,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.05198128255800302,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.25752241098751405,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.27376951039525244,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.21194371947265622,
+        "bdi_proxy_value": 0.09100215228524966,
+        "bpi_proxy_value": 0.02172213059160143
+      },
+      "AUS-HYD-HLD/Supramax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.24357900184191644,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 1.0,
+        "AUS-HYD-PRD/Capesize/coking_coal": -0.004886159301598964,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.015367266476255205,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.28394392861742934,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.27980781612943345,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.24124210455564232,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.01381216383690337,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.00050728507108156,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.2637999524952036,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.3102423358650632,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.23522844507220747,
+        "bdi_proxy_value": 0.07603267155210225,
+        "bpi_proxy_value": 0.001155723092652201
+      },
+      "AUS-HYD-PRD/Capesize/coking_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.02256841265131892,
+        "AUS-HYD-HLD/Supramax/thermal_coal": -0.004886159301598964,
+        "AUS-HYD-PRD/Capesize/coking_coal": 1.0,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.02208867062175435,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.028318888433062614,
+        "AUS-HYD-PRD/Panamax/thermal_coal": -0.002239561914582338,
+        "AUS-HYD-PRD/Supramax/thermal_coal": -0.00420917479639043,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.04416109030062084,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.004974695507336596,
+        "AUS-HYD-VIZ/Panamax/coking_coal": -0.020693377339555844,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.011516896136131575,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": -0.01729527348630555,
+        "bdi_proxy_value": 0.060695663547687,
+        "bpi_proxy_value": 0.05077777833936423
+      },
+      "AUS-HYD-PRD/Capesize/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.009872833650504483,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.015367266476255205,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.02208867062175435,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 1.0,
+        "AUS-HYD-PRD/Panamax/coking_coal": -0.0015309521866756998,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.013903284964744725,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.010664273638587723,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.040253239815056366,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.007307172401111808,
+        "AUS-HYD-VIZ/Panamax/coking_coal": -0.011618507871016912,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.000392965186847935,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": -0.018815356933563704,
+        "bdi_proxy_value": 0.051390176274879004,
+        "bpi_proxy_value": 0.041621134938534234
+      },
+      "AUS-HYD-PRD/Panamax/coking_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.2848089686009641,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.28394392861742934,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.028318888433062614,
+        "AUS-HYD-PRD/Capesize/thermal_coal": -0.0015309521866756998,
+        "AUS-HYD-PRD/Panamax/coking_coal": 1.0,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.36804472638740376,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.3332201236562208,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.009439994421756434,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.026511027557522326,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.3499483948424628,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.3538207876228636,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.3535033303696183,
+        "bdi_proxy_value": 0.08162396287595018,
+        "bpi_proxy_value": 0.0376058547987255
+      },
+      "AUS-HYD-PRD/Panamax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.2771611182224697,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.27980781612943345,
+        "AUS-HYD-PRD/Capesize/coking_coal": -0.002239561914582338,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.013903284964744725,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.36804472638740376,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 1.0,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.30606584032363715,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.03406983114733551,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.026756244219173383,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.3720353001749793,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.3165865795562336,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.31604952810079534,
+        "bdi_proxy_value": 0.10572602346848192,
+        "bpi_proxy_value": 0.020250628183206457
+      },
+      "AUS-HYD-PRD/Supramax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.2573052618455862,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.24124210455564232,
+        "AUS-HYD-PRD/Capesize/coking_coal": -0.00420917479639043,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.010664273638587723,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.3332201236562208,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.30606584032363715,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 1.0,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.003348447924947866,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.007081885909772393,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.31857518882697894,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.30706623562186514,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.31804140089597416,
+        "bdi_proxy_value": 0.08771842853985458,
+        "bpi_proxy_value": 0.03569510145313772
+      },
+      "AUS-HYD-VIZ/Capesize/coking_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.009447068158193824,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.01381216383690337,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.04416109030062084,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.040253239815056366,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.009439994421756434,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.03406983114733551,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.003348447924947866,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 1.0,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.02688282266661372,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.01226572027890397,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": -0.009787617216691758,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.007345347473320271,
+        "bdi_proxy_value": 0.12268764495863518,
+        "bpi_proxy_value": 0.006257928238431441
+      },
+      "AUS-HYD-VIZ/Capesize/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": -0.05198128255800302,
+        "AUS-HYD-HLD/Supramax/thermal_coal": -0.00050728507108156,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.004974695507336596,
+        "AUS-HYD-PRD/Capesize/thermal_coal": -0.007307172401111808,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.026511027557522326,
+        "AUS-HYD-PRD/Panamax/thermal_coal": -0.026756244219173383,
+        "AUS-HYD-PRD/Supramax/thermal_coal": -0.007081885909772393,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.02688282266661372,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 1.0,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.0109676035234943,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": -0.0023870412988102048,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": -0.04308512557151774,
+        "bdi_proxy_value": 0.0644460814534033,
+        "bpi_proxy_value": -0.01278168077302814
+      },
+      "AUS-HYD-VIZ/Panamax/coking_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.25752241098751405,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.2637999524952036,
+        "AUS-HYD-PRD/Capesize/coking_coal": -0.020693377339555844,
+        "AUS-HYD-PRD/Capesize/thermal_coal": -0.011618507871016912,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.3499483948424628,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.3720353001749793,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.31857518882697894,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.01226572027890397,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.0109676035234943,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 1.0,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.3289664624417585,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.29262323730565365,
+        "bdi_proxy_value": 0.08799652789927406,
+        "bpi_proxy_value": 0.03458397284180822
+      },
+      "AUS-HYD-VIZ/Panamax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.27376951039525244,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.3102423358650632,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.011516896136131575,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.000392965186847935,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.3538207876228636,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.3165865795562336,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.30706623562186514,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.009787617216691758,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.0023870412988102048,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.3289664624417585,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 1.0,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.30028271416178665,
+        "bdi_proxy_value": 0.09588723300148942,
+        "bpi_proxy_value": 0.030339659938601216
+      },
+      "AUS-HYD-VIZ/Supramax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.21194371947265622,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.23522844507220747,
+        "AUS-HYD-PRD/Capesize/coking_coal": -0.01729527348630555,
+        "AUS-HYD-PRD/Capesize/thermal_coal": -0.018815356933563704,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.3535033303696183,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.31604952810079534,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.31804140089597416,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.007345347473320271,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.04308512557151774,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.29262323730565365,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.30028271416178665,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 1.0,
+        "bdi_proxy_value": 0.13981855666508955,
+        "bpi_proxy_value": 0.05172098857265286
+      },
+      "bdi_proxy_value": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.09100215228524966,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.07603267155210225,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.060695663547687,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.051390176274879004,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.08162396287595018,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.10572602346848192,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.08771842853985458,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.12268764495863518,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.0644460814534033,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.08799652789927406,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.09588723300148942,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.13981855666508955,
+        "bdi_proxy_value": 1.0,
+        "bpi_proxy_value": 0.023237710684384405
+      },
+      "bpi_proxy_value": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.02172213059160143,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.001155723092652201,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.05077777833936423,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.041621134938534234,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.0376058547987255,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.020250628183206457,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.03569510145313772,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.006257928238431441,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.01278168077302814,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.03458397284180822,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.030339659938601216,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.05172098857265286,
+        "bdi_proxy_value": 0.023237710684384405,
+        "bpi_proxy_value": 1.0
+      }
+    },
+    "dates": 1826,
+    "level_correlations": {
+      "AUS-HYD-HLD/Handymax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 1.0,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.9842825237796872,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.08109553652658824,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.06491044252951124,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.9866360803802855,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.9881317010174698,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.9861418861042743,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.2552939777110714,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.09373554981895925,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.9859660909928106,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.9873330715450525,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.9825491543119992,
+        "bdi_proxy_value": 0.6542391190006691,
+        "bpi_proxy_value": 0.695512588204472
+      },
+      "AUS-HYD-HLD/Supramax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.9842825237796872,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 1.0,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.08171497982365188,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.06690473469873989,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.9887559873407049,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.9895513467703029,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.9869209077118788,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.26330642511897884,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.10736236454918166,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.9885891710378293,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.9887920998245777,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.9862553385956614,
+        "bdi_proxy_value": 0.6592205042377662,
+        "bpi_proxy_value": 0.6892050300032186
+      },
+      "AUS-HYD-PRD/Capesize/coking_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.08109553652658824,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.08171497982365188,
+        "AUS-HYD-PRD/Capesize/coking_coal": 1.0,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.4824400086403843,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.09266288549842297,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.0903859415431466,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.08966659299570846,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.41068879774401673,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.2297545348423314,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.08580476877003353,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.09205750864356033,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.08202758915212786,
+        "bdi_proxy_value": -0.07223006403019275,
+        "bpi_proxy_value": -0.054047361915363835
+      },
+      "AUS-HYD-PRD/Capesize/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.06491044252951124,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.06690473469873989,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.4824400086403843,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 1.0,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.07799923987270947,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.07695980777332279,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.07547179939713794,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.26887246627380845,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.002187917758964513,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.073895727733818,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.07721559599185221,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.07596766932223221,
+        "bdi_proxy_value": -0.02462164852330608,
+        "bpi_proxy_value": 0.12941249035794275
+      },
+      "AUS-HYD-PRD/Panamax/coking_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.9866360803802855,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.9887559873407049,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.09266288549842297,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.07799923987270947,
+        "AUS-HYD-PRD/Panamax/coking_coal": 1.0,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.9918343390662441,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.9902896766303999,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.265841154968405,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.10980199145163644,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.9923680338059704,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.9918202848241237,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.990422653790026,
+        "bdi_proxy_value": 0.6478928807227298,
+        "bpi_proxy_value": 0.6987804438508661
+      },
+      "AUS-HYD-PRD/Panamax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.9881317010174698,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.9895513467703029,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.0903859415431466,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.07695980777332279,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.9918343390662441,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 1.0,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.9900923011696711,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.25256520665904036,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.09599645144872193,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.9912364095288325,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.9917402851907365,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.9895452047744316,
+        "bdi_proxy_value": 0.6587357306320148,
+        "bpi_proxy_value": 0.695024067748848
+      },
+      "AUS-HYD-PRD/Supramax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.9861418861042743,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.9869209077118788,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.08966659299570846,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.07547179939713794,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.9902896766303999,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.9900923011696711,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 1.0,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.254852395507992,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.1067116112991379,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.9899127487516359,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.9892016675601829,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.9860853678682545,
+        "bdi_proxy_value": 0.6630460514139748,
+        "bpi_proxy_value": 0.6991348001287386
+      },
+      "AUS-HYD-VIZ/Capesize/coking_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": -0.2552939777110714,
+        "AUS-HYD-HLD/Supramax/thermal_coal": -0.26330642511897884,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.41068879774401673,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.26887246627380845,
+        "AUS-HYD-PRD/Panamax/coking_coal": -0.265841154968405,
+        "AUS-HYD-PRD/Panamax/thermal_coal": -0.25256520665904036,
+        "AUS-HYD-PRD/Supramax/thermal_coal": -0.254852395507992,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 1.0,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.1050710195445513,
+        "AUS-HYD-VIZ/Panamax/coking_coal": -0.26248026037478833,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": -0.2514946581113122,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": -0.2705597507789874,
+        "bdi_proxy_value": -0.27243001934225153,
+        "bpi_proxy_value": -0.1725151300686078
+      },
+      "AUS-HYD-VIZ/Capesize/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.09373554981895925,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.10736236454918166,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.2297545348423314,
+        "AUS-HYD-PRD/Capesize/thermal_coal": -0.002187917758964513,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.10980199145163644,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.09599645144872193,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.1067116112991379,
+        "AUS-HYD-VIZ/Capesize/coking_coal": 0.1050710195445513,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 1.0,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.10811261673668505,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.10179480596784879,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.0920675750959138,
+        "bdi_proxy_value": 0.14029936244677857,
+        "bpi_proxy_value": -0.03046087892824775
+      },
+      "AUS-HYD-VIZ/Panamax/coking_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.9859660909928106,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.9885891710378293,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.08580476877003353,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.073895727733818,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.9923680338059704,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.9912364095288325,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.9899127487516359,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.26248026037478833,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.10811261673668505,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 1.0,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.9898008239310849,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.9892740162339483,
+        "bdi_proxy_value": 0.6624058091296822,
+        "bpi_proxy_value": 0.7007766593251481
+      },
+      "AUS-HYD-VIZ/Panamax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.9873330715450525,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.9887920998245777,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.09205750864356033,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.07721559599185221,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.9918202848241237,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.9917402851907365,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.9892016675601829,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.2514946581113122,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.10179480596784879,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.9898008239310849,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 1.0,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.9887790237248013,
+        "bdi_proxy_value": 0.6571025782896698,
+        "bpi_proxy_value": 0.6999903098753354
+      },
+      "AUS-HYD-VIZ/Supramax/thermal_coal": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.9825491543119992,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.9862553385956614,
+        "AUS-HYD-PRD/Capesize/coking_coal": 0.08202758915212786,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.07596766932223221,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.990422653790026,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.9895452047744316,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.9860853678682545,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.2705597507789874,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.0920675750959138,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.9892740162339483,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.9887790237248013,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 1.0,
+        "bdi_proxy_value": 0.6538280917796001,
+        "bpi_proxy_value": 0.6953570640809472
+      },
+      "bdi_proxy_value": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.6542391190006691,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.6592205042377662,
+        "AUS-HYD-PRD/Capesize/coking_coal": -0.07223006403019275,
+        "AUS-HYD-PRD/Capesize/thermal_coal": -0.02462164852330608,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.6478928807227298,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.6587357306320148,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.6630460514139748,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.27243001934225153,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": 0.14029936244677857,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.6624058091296822,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.6571025782896698,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.6538280917796001,
+        "bdi_proxy_value": 1.0,
+        "bpi_proxy_value": 0.5034996029034954
+      },
+      "bpi_proxy_value": {
+        "AUS-HYD-HLD/Handymax/thermal_coal": 0.695512588204472,
+        "AUS-HYD-HLD/Supramax/thermal_coal": 0.6892050300032186,
+        "AUS-HYD-PRD/Capesize/coking_coal": -0.054047361915363835,
+        "AUS-HYD-PRD/Capesize/thermal_coal": 0.12941249035794275,
+        "AUS-HYD-PRD/Panamax/coking_coal": 0.6987804438508661,
+        "AUS-HYD-PRD/Panamax/thermal_coal": 0.695024067748848,
+        "AUS-HYD-PRD/Supramax/thermal_coal": 0.6991348001287386,
+        "AUS-HYD-VIZ/Capesize/coking_coal": -0.1725151300686078,
+        "AUS-HYD-VIZ/Capesize/thermal_coal": -0.03046087892824775,
+        "AUS-HYD-VIZ/Panamax/coking_coal": 0.7007766593251481,
+        "AUS-HYD-VIZ/Panamax/thermal_coal": 0.6999903098753354,
+        "AUS-HYD-VIZ/Supramax/thermal_coal": 0.6953570640809472,
+        "bdi_proxy_value": 0.5034996029034954,
+        "bpi_proxy_value": 1.0
+      }
+    },
+    "scenario_spreads": {
+      "AUS-HYD-HLD/Handymax/thermal_coal | AUS-HYD-HLD/Supramax/thermal_coal": {
+        "left_above_right_fraction": 0.8970427163198248,
+        "rate_ratio": {
+          "max": 1.168149354717454,
+          "mean": 1.048654031579989,
+          "median": 1.0481112657643374,
+          "min": 0.9415693672564115,
+          "p01": 0.9618687187150483,
+          "p05": 0.9866673523095173,
+          "p25": 1.0211538844581836,
+          "p75": 1.076080228394395,
+          "p95": 1.110656626208598,
+          "p99": 1.1407745671203025,
+          "sd": 0.038470132413979216
+        },
+        "relationship": "vessel_class",
+        "return_correlation": 0.24357900184191644,
+        "spread_usd_dmt": {
+          "max": 6.063000000000002,
+          "mean": 1.2486741511500545,
+          "median": 1.1865000000000006,
+          "min": -1.9699999999999989,
+          "p01": -0.9412499999999993,
+          "p05": -0.31324999999999736,
+          "p25": 0.5432499999999987,
+          "p75": 1.8974999999999982,
+          "p95": 3.0432500000000013,
+          "p99": 4.1305,
+          "sd": 1.0441227600947645
+        }
+      },
+      "AUS-HYD-HLD/Supramax/thermal_coal | AUS-HYD-PRD/Supramax/thermal_coal": {
+        "left_above_right_fraction": 0.8373493975903614,
+        "rate_ratio": {
+          "max": 1.1457127322736431,
+          "mean": 1.0343043378033234,
+          "median": 1.033800882648584,
+          "min": 0.9301746928619563,
+          "p01": 0.9614980043628641,
+          "p05": 0.9797966188597139,
+          "p25": 1.0102982683538633,
+          "p75": 1.0569930227165032,
+          "p95": 1.0934088793356063,
+          "p99": 1.1185412381957254,
+          "sd": 0.03438916648197124
+        },
+        "relationship": "destination",
+        "return_correlation": 0.24124210455564232,
+        "spread_usd_dmt": {
+          "max": 4.556000000000001,
+          "mean": 0.8348647316538884,
+          "median": 0.7974999999999994,
+          "min": -1.9350000000000023,
+          "p01": -1.01375,
+          "p05": -0.5187499999999989,
+          "p25": 0.25299999999999745,
+          "p75": 1.3724999999999978,
+          "p95": 2.3497500000000002,
+          "p99": 3.1292500000000008,
+          "sd": 0.8671100764644286
+        }
+      },
+      "AUS-HYD-HLD/Supramax/thermal_coal | AUS-HYD-VIZ/Supramax/thermal_coal": {
+        "left_above_right_fraction": 0.9759036144578314,
+        "rate_ratio": {
+          "max": 1.225924084203547,
+          "mean": 1.0659306293193247,
+          "median": 1.06447267272413,
+          "min": 0.9335568059379864,
+          "p01": 0.9878583392898043,
+          "p05": 1.0094827154703365,
+          "p25": 1.041836896057573,
+          "p75": 1.0898604697024328,
+          "p95": 1.128576372144516,
+          "p99": 1.1554629275963098,
+          "sd": 0.036406106906412425
+        },
+        "relationship": "destination",
+        "return_correlation": 0.23522844507220747,
+        "spread_usd_dmt": {
+          "max": 5.170000000000002,
+          "mean": 1.5650158817086528,
+          "median": 1.4804999999999993,
+          "min": -2.219999999999999,
+          "p01": -0.32150000000000034,
+          "p05": 0.20924999999999994,
+          "p25": 0.9435000000000011,
+          "p75": 2.1457500000000005,
+          "p95": 3.1970000000000045,
+          "p99": 3.670500000000003,
+          "sd": 0.9090130732937047
+        }
+      },
+      "AUS-HYD-PRD/Capesize/coking_coal | AUS-HYD-PRD/Capesize/thermal_coal": {
+        "left_above_right_fraction": 0.7913472070098576,
+        "rate_ratio": {
+          "max": 1.4570303321780451,
+          "mean": 1.1242874830333336,
+          "median": 1.1285080498911708,
+          "min": 0.7822036085739362,
+          "p01": 0.8434223716403997,
+          "p05": 0.8878645184090901,
+          "p25": 1.0239138283483868,
+          "p75": 1.2265519830322078,
+          "p95": 1.3438983854550781,
+          "p99": 1.4148486671900693,
+          "sd": 0.1394445249385316
+        },
+        "relationship": "commodity",
+        "return_correlation": 0.02208867062175435,
+        "spread_usd_dmt": {
+          "max": 7.428417,
+          "mean": 2.0240619561883904,
+          "median": 2.3296850000000004,
+          "min": -5.097327,
+          "p01": -3.520311499999999,
+          "p05": -2.2635235000000016,
+          "p25": 0.48049474999999964,
+          "p75": 3.7859187500000004,
+          "p95": 5.4775635000000005,
+          "p99": 6.4466275,
+          "sd": 2.3740106588921877
+        }
+      },
+      "AUS-HYD-PRD/Capesize/coking_coal | AUS-HYD-PRD/Panamax/coking_coal": {
+        "left_above_right_fraction": 0.22782037239868566,
+        "rate_ratio": {
+          "max": 1.240728924132501,
+          "mean": 0.8485831321688028,
+          "median": 0.8521466026695097,
+          "min": 0.44759478191227203,
+          "p01": 0.46917060247416786,
+          "p05": 0.5449607200869936,
+          "p25": 0.709634262771186,
+          "p75": 0.9780481328304761,
+          "p95": 1.141835174917929,
+          "p99": 1.2052574235931175,
+          "sd": 0.1800792993534396
+        },
+        "relationship": "vessel_class",
+        "return_correlation": 0.028318888433062614,
+        "spread_usd_dmt": {
+          "max": 4.422711,
+          "mean": -4.562625154435925,
+          "median": -3.452091499999998,
+          "min": -19.10727,
+          "p01": -17.38417275,
+          "p05": -15.057355500000002,
+          "p25": -8.247924000000001,
+          "p75": -0.4720814999999998,
+          "p95": 2.617598749999998,
+          "p99": 3.827972999999999,
+          "sd": 5.441168982268443
+        }
+      },
+      "AUS-HYD-PRD/Capesize/coking_coal | AUS-HYD-VIZ/Capesize/coking_coal": {
+        "left_above_right_fraction": 0.6944140197152245,
+        "rate_ratio": {
+          "max": 1.543825924845017,
+          "mean": 1.0701628999076718,
+          "median": 1.0524296619162417,
+          "min": 0.797435829751406,
+          "p01": 0.8535087918846577,
+          "p05": 0.890059721939729,
+          "p25": 0.9782950175710352,
+          "p75": 1.1364442226279534,
+          "p95": 1.3262113030853973,
+          "p99": 1.4692571443394347,
+          "sd": 0.13063095002359137
+        },
+        "relationship": "destination",
+        "return_correlation": 0.04416109030062084,
+        "spread_usd_dmt": {
+          "max": 7.758834,
+          "mean": 1.1925689665936472,
+          "median": 1.019334999999998,
+          "min": -4.039584000000001,
+          "p01": -2.9459945,
+          "p05": -2.1577177499999998,
+          "p25": -0.404814,
+          "p75": 2.5240547500000012,
+          "p95": 5.439165250000001,
+          "p99": 6.6016365,
+          "sd": 2.2398896230760137
+        }
+      },
+      "AUS-HYD-PRD/Capesize/thermal_coal | AUS-HYD-PRD/Panamax/thermal_coal": {
+        "left_above_right_fraction": 0.22289156626506024,
+        "rate_ratio": {
+          "max": 1.3287433032958893,
+          "mean": 0.8565253430196496,
+          "median": 0.8515389057513852,
+          "min": 0.4331438425644147,
+          "p01": 0.4692647110487843,
+          "p05": 0.5382601644327657,
+          "p25": 0.7341392971797012,
+          "p75": 0.9842586716749522,
+          "p95": 1.196199439009237,
+          "p99": 1.2867319150632985,
+          "sd": 0.19117835700729063
+        },
+        "relationship": "vessel_class",
+        "return_correlation": 0.013903284964744725,
+        "spread_usd_dmt": {
+          "max": 5.326298999999999,
+          "mean": -3.8541947776560788,
+          "median": -3.2050124999999996,
+          "min": -18.253373999999997,
+          "p01": -16.221698500000002,
+          "p05": -13.852594499999999,
+          "p25": -5.8518497499999995,
+          "p75": -0.31666725000000007,
+          "p95": 3.2506977499999987,
+          "p99": 4.563801750000001,
+          "sd": 5.041865361751693
+        }
+      },
+      "AUS-HYD-PRD/Capesize/thermal_coal | AUS-HYD-PRD/Supramax/thermal_coal": {
+        "left_above_right_fraction": 0.09693318729463307,
+        "rate_ratio": {
+          "max": 1.2165486135082269,
+          "mean": 0.761806402349712,
+          "median": 0.7571376757817386,
+          "min": 0.3781867620645997,
+          "p01": 0.40604177623965243,
+          "p05": 0.48475369301692245,
+          "p25": 0.6498403331089093,
+          "p75": 0.8768561907397218,
+          "p95": 1.0572100336575039,
+          "p99": 1.1680283919126382,
+          "sd": 0.17069249776834783
+        },
+        "relationship": "vessel_class",
+        "return_correlation": 0.010664273638587723,
+        "spread_usd_dmt": {
+          "max": 3.7654050000000012,
+          "mean": -6.5969340985761225,
+          "median": -5.695825,
+          "min": -22.487074999999997,
+          "p01": -20.3133785,
+          "p05": -17.8079475,
+          "p25": -8.67772325,
+          "p75": -2.651589750000001,
+          "p95": 1.1067389999999993,
+          "p99": 2.9451927500000004,
+          "sd": 5.545275751249376
+        }
+      },
+      "AUS-HYD-PRD/Capesize/thermal_coal | AUS-HYD-VIZ/Capesize/thermal_coal": {
+        "left_above_right_fraction": 0.5815991237677984,
+        "rate_ratio": {
+          "max": 1.5446623734160805,
+          "mean": 1.050589213761121,
+          "median": 1.0457206891543622,
+          "min": 0.6915248176237723,
+          "p01": 0.7356000394187184,
+          "p05": 0.8144931617697166,
+          "p25": 0.9118920560158471,
+          "p75": 1.1640492417942874,
+          "p95": 1.3518093982891086,
+          "p99": 1.4629773163439843,
+          "sd": 0.16814960360368802
+        },
+        "relationship": "destination",
+        "return_correlation": -0.007307172401111808,
+        "spread_usd_dmt": {
+          "max": 8.65147,
+          "mean": 0.7555013422782036,
+          "median": 0.8047354999999978,
+          "min": -5.938287000000001,
+          "p01": -5.015660250000001,
+          "p05": -3.4897172500000004,
+          "p25": -1.5522242499999996,
+          "p75": 2.64578075,
+          "p95": 5.841461,
+          "p99": 7.290926750000002,
+          "sd": 2.885346110912157
+        }
+      },
+      "AUS-HYD-PRD/Panamax/coking_coal | AUS-HYD-PRD/Panamax/thermal_coal": {
+        "left_above_right_fraction": 1.0,
+        "rate_ratio": {
+          "max": 1.234016413582977,
+          "mean": 1.1239385843967606,
+          "median": 1.12417440085156,
+          "min": 1.0458438287153653,
+          "p01": 1.0618230191931062,
+          "p05": 1.0766193030028015,
+          "p25": 1.1019810099843104,
+          "p75": 1.14387565122381,
+          "p95": 1.172288229315889,
+          "p99": 1.1929742040154483,
+          "sd": 0.029767981466439865
+        },
+        "relationship": "commodity",
+        "return_correlation": 0.36804472638740376,
+        "spread_usd_dmt": {
+          "max": 6.2769999999999975,
+          "mean": 2.7324923329682367,
+          "median": 2.6469999999999985,
+          "min": 0.7309999999999999,
+          "p01": 1.0989999999999993,
+          "p05": 1.4815000000000005,
+          "p25": 2.0802500000000013,
+          "p75": 3.2600000000000007,
+          "p95": 4.364749999999999,
+          "p99": 5.237499999999999,
+          "sd": 0.881576815320734
+        }
+      },
+      "AUS-HYD-PRD/Panamax/coking_coal | AUS-HYD-VIZ/Panamax/coking_coal": {
+        "left_above_right_fraction": 0.9145673603504929,
+        "rate_ratio": {
+          "max": 1.1251617509258847,
+          "mean": 1.0359380873885138,
+          "median": 1.0350541432284888,
+          "min": 0.9472551644988524,
+          "p01": 0.9787388352507664,
+          "p05": 0.9935218076049637,
+          "p25": 1.018281994016552,
+          "p75": 1.0528039023552842,
+          "p95": 1.0813324052374171,
+          "p99": 1.102955305396851,
+          "sd": 0.02637910752448436
+        },
+        "relationship": "destination",
+        "return_correlation": 0.3499483948424628,
+        "spread_usd_dmt": {
+          "max": 3.636999999999997,
+          "mean": 0.8582612267250821,
+          "median": 0.8044999999999991,
+          "min": -1.102999999999998,
+          "p01": -0.5020000000000007,
+          "p05": -0.14199999999999946,
+          "p25": 0.42325000000000124,
+          "p75": 1.2360000000000007,
+          "p95": 2.041750000000002,
+          "p99": 2.7312499999999993,
+          "sd": 0.665505812946568
+        }
+      },
+      "AUS-HYD-PRD/Panamax/thermal_coal | AUS-HYD-PRD/Supramax/thermal_coal": {
+        "left_above_right_fraction": 0.0,
+        "rate_ratio": {
+          "max": 0.9776557711950971,
+          "mean": 0.8896699816105484,
+          "median": 0.8894401816371078,
+          "min": 0.8076309367373756,
+          "p01": 0.8304813648784689,
+          "p05": 0.8470278302925625,
+          "p25": 0.8727092268968069,
+          "p75": 0.9061033215064012,
+          "p95": 0.9339965260072158,
+          "p99": 0.9493121369613408,
+          "sd": 0.025810708516611755
+        },
+        "relationship": "vessel_class",
+        "return_correlation": 0.30606584032363715,
+        "spread_usd_dmt": {
+          "max": -0.6179999999999986,
+          "mean": -2.742739320920044,
+          "median": -2.6884999999999977,
+          "min": -6.375,
+          "p01": -5.190749999999999,
+          "p05": -4.325749999999998,
+          "p25": -3.2952500000000002,
+          "p75": -2.0869999999999997,
+          "p95": -1.396250000000001,
+          "p99": -1.0897499999999996,
+          "sd": 0.8876124601460046
+        }
+      },
+      "AUS-HYD-PRD/Panamax/thermal_coal | AUS-HYD-VIZ/Panamax/thermal_coal": {
+        "left_above_right_fraction": 0.9238773274917853,
+        "rate_ratio": {
+          "max": 1.1275512586987997,
+          "mean": 1.0390815911367308,
+          "median": 1.0391032927384791,
+          "min": 0.9582805708614257,
+          "p01": 0.9770021769162451,
+          "p05": 0.9945152011559957,
+          "p25": 1.019710593555451,
+          "p75": 1.0582239530611481,
+          "p95": 1.0838705134188673,
+          "p99": 1.0965074323100186,
+          "sd": 0.027160254018709452
+        },
+        "relationship": "destination",
+        "return_correlation": 0.3165865795562336,
+        "spread_usd_dmt": {
+          "max": 2.789999999999999,
+          "mean": 0.8166106243154435,
+          "median": 0.7974999999999994,
+          "min": -1.2190000000000012,
+          "p01": -0.5077500000000006,
+          "p05": -0.11749999999999883,
+          "p25": 0.39424999999999866,
+          "p75": 1.2029999999999994,
+          "p95": 1.8580000000000014,
+          "p99": 2.3129999999999997,
+          "sd": 0.599354690492891
+        }
+      },
+      "AUS-HYD-PRD/Supramax/thermal_coal | AUS-HYD-VIZ/Supramax/thermal_coal": {
+        "left_above_right_fraction": 0.8116100766703176,
+        "rate_ratio": {
+          "max": 1.1786725098146627,
+          "mean": 1.031150200903678,
+          "median": 1.0288029505909853,
+          "min": 0.9177139174502739,
+          "p01": 0.9560403367909229,
+          "p05": 0.976838787035987,
+          "p25": 1.0063965242836557,
+          "p75": 1.053312640613378,
+          "p95": 1.0938978216124173,
+          "p99": 1.1229663255924105,
+          "sd": 0.03541969740988475
+        },
+        "relationship": "destination",
+        "return_correlation": 0.31804140089597416,
+        "spread_usd_dmt": {
+          "max": 3.9140000000000015,
+          "mean": 0.7301511500547644,
+          "median": 0.6660000000000004,
+          "min": -2.809000000000001,
+          "p01": -1.161500000000001,
+          "p05": -0.5429999999999993,
+          "p25": 0.14425000000000043,
+          "p75": 1.2435,
+          "p95": 2.2857499999999993,
+          "p99": 2.9247500000000013,
+          "sd": 0.8567041055921248
+        }
+      },
+      "AUS-HYD-VIZ/Capesize/coking_coal | AUS-HYD-VIZ/Capesize/thermal_coal": {
+        "left_above_right_fraction": 0.7990142387732749,
+        "rate_ratio": {
+          "max": 1.5176098401920817,
+          "mean": 1.0976118974913436,
+          "median": 1.1033848092154876,
+          "min": 0.6415002029828231,
+          "p01": 0.7039564001311435,
+          "p05": 0.8761152612287564,
+          "p25": 1.0172857715295924,
+          "p75": 1.1859632920655363,
+          "p95": 1.2925671228605347,
+          "p99": 1.4188328023221546,
+          "sd": 0.133735531131788
+        },
+        "relationship": "commodity",
+        "return_correlation": 0.02688282266661372,
+        "spread_usd_dmt": {
+          "max": 8.253233000000002,
+          "mean": 1.5869943318729465,
+          "median": 1.7554619999999979,
+          "min": -7.296883000000001,
+          "p01": -5.741160749999999,
+          "p05": -2.407263500000001,
+          "p25": 0.30939525000000057,
+          "p75": 3.09660325,
+          "p95": 4.911764749999999,
+          "p99": 6.892297999999999,
+          "sd": 2.3280483416799926
+        }
+      },
+      "AUS-HYD-VIZ/Capesize/coking_coal | AUS-HYD-VIZ/Panamax/coking_coal": {
+        "left_above_right_fraction": 0.2086527929901424,
+        "rate_ratio": {
+          "max": 1.35592102851907,
+          "mean": 0.8325592861460478,
+          "median": 0.8467094732077898,
+          "min": 0.37680077318066457,
+          "p01": 0.40433058354683327,
+          "p05": 0.5393094543154962,
+          "p25": 0.6782834657075814,
+          "p75": 0.9681906425829442,
+          "p95": 1.1510684642341236,
+          "p99": 1.2447509718625531,
+          "sd": 0.19826453138996644
+        },
+        "relationship": "vessel_class",
+        "return_correlation": 0.01226572027890397,
+        "spread_usd_dmt": {
+          "max": 6.2150929999999995,
+          "mean": -4.8969328943044905,
+          "median": -3.410774,
+          "min": -21.117729000000004,
+          "p01": -19.89520375,
+          "p05": -15.1048875,
+          "p25": -8.265546750000002,
+          "p75": -0.6268262499999997,
+          "p95": 2.7146557499999986,
+          "p99": 4.339502,
+          "sd": 5.8269524413458536
+        }
+      },
+      "AUS-HYD-VIZ/Capesize/thermal_coal | AUS-HYD-VIZ/Panamax/thermal_coal": {
+        "left_above_right_fraction": 0.22453450164293537,
+        "rate_ratio": {
+          "max": 1.366269858322702,
+          "mean": 0.8546205305554478,
+          "median": 0.8438662505631609,
+          "min": 0.5167428836185677,
+          "p01": 0.5477729286891139,
+          "p05": 0.5973113915189107,
+          "p25": 0.690723130148372,
+          "p75": 0.980991277364563,
+          "p95": 1.1580125919217044,
+          "p99": 1.2723273817885317,
+          "sd": 0.18074262725632728
+        },
+        "relationship": "vessel_class",
+        "return_correlation": -0.0023870412988102048,
+        "spread_usd_dmt": {
+          "max": 5.4548570000000005,
+          "mean": -3.793085495618839,
+          "median": -3.0853889999999984,
+          "min": -16.688318000000002,
+          "p01": -13.203409999999998,
+          "p05": -11.415625999999998,
+          "p25": -7.4846717499999995,
+          "p75": -0.35618524999999845,
+          "p95": 2.5637659999999984,
+          "p99": 4.127093749999999,
+          "sd": 4.515784865785992
+        }
+      },
+      "AUS-HYD-VIZ/Capesize/thermal_coal | AUS-HYD-VIZ/Supramax/thermal_coal": {
+        "left_above_right_fraction": 0.06736035049288061,
+        "rate_ratio": {
+          "max": 1.2024498877201277,
+          "mean": 0.7541653774473644,
+          "median": 0.7447055098073019,
+          "min": 0.4429483547072274,
+          "p01": 0.48556446402557357,
+          "p05": 0.5253644963385977,
+          "p25": 0.6068060729317573,
+          "p75": 0.8753080020556065,
+          "p95": 1.0225358491486145,
+          "p99": 1.1191701248790837,
+          "sd": 0.16002339609676555
+        },
+        "relationship": "vessel_class",
+        "return_correlation": -0.04308512557151774,
+        "spread_usd_dmt": {
+          "max": 3.4258570000000006,
+          "mean": -6.622284290799562,
+          "median": -5.8602915,
+          "min": -22.413529999999998,
+          "p01": -17.18134,
+          "p05": -15.211224999999999,
+          "p25": -10.31255425,
+          "p75": -2.58590775,
+          "p95": 0.4120437499999996,
+          "p99": 2.07238875,
+          "sd": 5.110426602302948
+        }
+      },
+      "AUS-HYD-VIZ/Panamax/coking_coal | AUS-HYD-VIZ/Panamax/thermal_coal": {
+        "left_above_right_fraction": 1.0,
+        "rate_ratio": {
+          "max": 1.232348574061748,
+          "mean": 1.1274044702016657,
+          "median": 1.1270145652412817,
+          "min": 1.0367364173782492,
+          "p01": 1.0522601681992139,
+          "p05": 1.075126602116402,
+          "p25": 1.10493747220436,
+          "p75": 1.1490316565775178,
+          "p95": 1.182303141275245,
+          "p99": 1.2078317971721506,
+          "sd": 0.032620966268436795
+        },
+        "relationship": "commodity",
+        "return_correlation": 0.3289664624417585,
+        "spread_usd_dmt": {
+          "max": 6.018999999999998,
+          "mean": 2.6908417305585974,
+          "median": 2.599499999999999,
+          "min": 0.7830000000000013,
+          "p01": 1.0264999999999995,
+          "p05": 1.4822500000000023,
+          "p25": 2.0772499999999985,
+          "p75": 3.15475,
+          "p95": 4.3450000000000015,
+          "p99": 5.144250000000003,
+          "sd": 0.8756808423602657
+        }
+      },
+      "AUS-HYD-VIZ/Panamax/thermal_coal | AUS-HYD-VIZ/Supramax/thermal_coal": {
+        "left_above_right_fraction": 0.0,
+        "rate_ratio": {
+          "max": 0.9745817543211017,
+          "mean": 0.8826979652200776,
+          "median": 0.8827761127458733,
+          "min": 0.7868659660836905,
+          "p01": 0.8162118465903498,
+          "p05": 0.8393627403379107,
+          "p25": 0.8647558545514379,
+          "p75": 0.9007879586256781,
+          "p95": 0.9270762574755405,
+          "p99": 0.9408575147768671,
+          "sd": 0.026730863354450837
+        },
+        "relationship": "vessel_class",
+        "return_correlation": 0.30028271416178665,
+        "spread_usd_dmt": {
+          "max": -0.5500000000000007,
+          "mean": -2.829198795180723,
+          "median": -2.7040000000000006,
+          "min": -7.291999999999998,
+          "p01": -5.613750000000001,
+          "p05": -4.718999999999996,
+          "p25": -3.273250000000001,
+          "p75": -2.2047499999999998,
+          "p95": -1.5652500000000007,
+          "p99": -1.1382499999999993,
+          "sd": 0.933276947792422
+        }
+      }
+    },
+    "series": {
+      "AUS-HYD-HLD/Handymax/thermal_coal": {
+        "absolute_return_autocorrelation_1d": 0.1684549124709672,
+        "daily_log_return": {
+          "max": 0.06416081386621819,
+          "mean": -0.00020352915424302946,
+          "median": -9.876380643758509e-05,
+          "min": -0.06457678961646751,
+          "p01": -0.03798640783510779,
+          "p05": -0.027140563048310983,
+          "p25": -0.010819160416155604,
+          "p75": 0.010341827371628032,
+          "p95": 0.025794800678608877,
+          "p99": 0.039374382001209636,
+          "sd": 0.0161951182369044
+        },
+        "fixed_threshold_extreme_rate": 0.008767123287671232,
+        "level": {
+          "max": 47.634,
+          "mean": 26.843725629791894,
+          "median": 26.0,
+          "min": 17.627,
+          "p01": 18.1375,
+          "p05": 19.02475,
+          "p25": 22.58125,
+          "p75": 30.13525,
+          "p95": 37.089,
+          "p99": 39.59025,
+          "sd": 5.699154541842415
+        },
+        "level_autocorrelation_1d": 0.9969613857101164,
+        "level_autocorrelation_7d": 0.9645922598600656,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.018807995115320164,
+          "10": -0.02698985763170425,
+          "11": -0.046019250044944116,
+          "12": -0.06254262441328873,
+          "2": -0.04495389188132748,
+          "3": 0.011012056993090269,
+          "4": 0.009202204276594461,
+          "5": 0.07385559837427813,
+          "6": 0.07842432646631137,
+          "7": 0.05189585675136987,
+          "8": -0.001417595754155343,
+          "9": -0.027256242840592915
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.09100215228524966,
+          "bpi_proxy_value": 0.02172213059160143
+        },
+        "reported_extreme_rate": 0.008767123287671232,
+        "return_autocorrelation_1d": 0.13770280301191973,
+        "rolling_30d_volatility": {
+          "max": 0.031301634596174646,
+          "mean": 0.015651569415274052,
+          "median": 0.015079533581987232,
+          "min": 0.008922933615857673,
+          "p01": 0.010309847052752685,
+          "p05": 0.011436395488764493,
+          "p25": 0.013336242590366818,
+          "p75": 0.01705450732238144,
+          "p95": 0.022677327494327684,
+          "p99": 0.025124541888731707,
+          "sd": 0.0033637726991553006
+        },
+        "weekly_log_return": {
+          "max": 0.2726990021208233,
+          "mean": -0.0015541274092508565,
+          "median": -0.0020492560324014697,
+          "min": -0.3470160035696095,
+          "p01": -0.16519213720751946,
+          "p05": -0.07917586823054439,
+          "p25": -0.029223636669660324,
+          "p75": 0.026017014543444628,
+          "p95": 0.07919132857372876,
+          "p99": 0.1660018083382634,
+          "sd": 0.05530457593717587
+        }
+      },
+      "AUS-HYD-HLD/Supramax/thermal_coal": {
+        "absolute_return_autocorrelation_1d": 0.13822666622026578,
+        "daily_log_return": {
+          "max": 0.06023826886355632,
+          "mean": -0.00021044069443353774,
+          "median": -0.0005194286401875026,
+          "min": -0.08253309676634712,
+          "p01": -0.03739116244386114,
+          "p05": -0.02554630927175383,
+          "p25": -0.009656867424266302,
+          "p75": 0.010232955079042316,
+          "p95": 0.02531974244135613,
+          "p99": 0.03705503193888266,
+          "sd": 0.015701316527083266
+        },
+        "fixed_threshold_extreme_rate": 0.008767123287671232,
+        "level": {
+          "max": 43.462,
+          "mean": 25.59505147864184,
+          "median": 24.741999999999997,
+          "min": 16.932,
+          "p01": 17.61025,
+          "p05": 18.215,
+          "p25": 21.61175,
+          "p75": 28.771250000000002,
+          "p95": 35.694,
+          "p99": 37.26775,
+          "sd": 5.331733643942769
+        },
+        "level_autocorrelation_1d": 0.9970278760008374,
+        "level_autocorrelation_7d": 0.9686591403885512,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.03122439971771307,
+          "10": -0.037926642839333446,
+          "11": -0.059242933984390955,
+          "12": -0.06766155093699355,
+          "2": -0.05085333056137209,
+          "3": 0.02107543364504405,
+          "4": 0.016075997403626197,
+          "5": 0.06728882501481825,
+          "6": 0.06716231798003403,
+          "7": 0.06266623081563383,
+          "8": 0.023451749077549877,
+          "9": -0.01511855056588729
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.07603267155210225,
+          "bpi_proxy_value": 0.001155723092652201
+        },
+        "reported_extreme_rate": 0.008767123287671232,
+        "return_autocorrelation_1d": 0.14103835342282356,
+        "rolling_30d_volatility": {
+          "max": 0.031608138049552405,
+          "mean": 0.015210092293884318,
+          "median": 0.01466037368028418,
+          "min": 0.008928469293164185,
+          "p01": 0.009756432402651189,
+          "p05": 0.011354049055785534,
+          "p25": 0.01327765159822305,
+          "p75": 0.016001975546717766,
+          "p95": 0.021801175012897706,
+          "p99": 0.02529160915951899,
+          "sd": 0.003209867352753849
+        },
+        "weekly_log_return": {
+          "max": 0.29515421115557583,
+          "mean": -0.0015156694938316141,
+          "median": -0.001709819664232004,
+          "min": -0.34133699616211066,
+          "p01": -0.16450518996741986,
+          "p05": -0.07997128040125596,
+          "p25": -0.023438325572757934,
+          "p75": 0.021248012844380604,
+          "p95": 0.07899949609784525,
+          "p99": 0.14607902458503805,
+          "sd": 0.052311751264716065
+        }
+      },
+      "AUS-HYD-PRD/Capesize/coking_coal": {
+        "absolute_return_autocorrelation_1d": 0.0038502761019143816,
+        "daily_log_return": {
+          "max": 0.06983266200702554,
+          "mean": -2.739344374156611e-05,
+          "median": 0.00021144177418541688,
+          "min": -0.0876620061134501,
+          "p01": -0.04614045629234068,
+          "p05": -0.0315416992016103,
+          "p25": -0.012300650875629593,
+          "p75": 0.012233418938360163,
+          "p95": 0.03071196048741127,
+          "p99": 0.04447967489266391,
+          "sd": 0.01899933267272347
+        },
+        "fixed_threshold_extreme_rate": 0.007123287671232876,
+        "level": {
+          "max": 26.793781,
+          "mean": 20.187314604600218,
+          "median": 20.154664,
+          "min": 14.385074,
+          "p01": 15.15177725,
+          "p05": 16.787381,
+          "p25": 18.72782825,
+          "p75": 21.730590499999998,
+          "p95": 23.73870875,
+          "p99": 24.82139775,
+          "sd": 2.142841772020405
+        },
+        "level_autocorrelation_1d": 0.9836438133104184,
+        "level_autocorrelation_7d": 0.8865181624447378,
+        "monthly_log_level_vs_window_mean": {
+          "1": 0.004487310070607098,
+          "10": -0.11806941962481687,
+          "11": -0.10712307468306959,
+          "12": -0.07941110162010467,
+          "2": 0.06615613083657879,
+          "3": 0.07262013076868845,
+          "4": 0.06592169875092457,
+          "5": 0.06830098295954246,
+          "6": 0.0743349595863334,
+          "7": 0.02335474669000881,
+          "8": -0.0047264642544204705,
+          "9": -0.06076173779639449
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.060695663547687,
+          "bpi_proxy_value": 0.05077777833936423
+        },
+        "reported_extreme_rate": 0.007123287671232876,
+        "return_autocorrelation_1d": 0.00981641966911484,
+        "rolling_30d_volatility": {
+          "max": 0.028531879076347785,
+          "mean": 0.01884464330655911,
+          "median": 0.01874075325474511,
+          "min": 0.012019642863378487,
+          "p01": 0.013523263245367692,
+          "p05": 0.014624020257875089,
+          "p25": 0.01711125239874662,
+          "p75": 0.020621673688101493,
+          "p95": 0.023256677760137026,
+          "p99": 0.025815427759687735,
+          "sd": 0.0026245404195934146
+        },
+        "weekly_log_return": {
+          "max": 0.13319564580057008,
+          "mean": -0.00015071761499992346,
+          "median": 0.003340047606892771,
+          "min": -0.19278267444424824,
+          "p01": -0.12484041916874963,
+          "p05": -0.08745007650184085,
+          "p25": -0.03245950521173424,
+          "p75": 0.03481001852854626,
+          "p95": 0.07874853125994247,
+          "p99": 0.1020566774101989,
+          "sd": 0.050322911383602044
+        }
+      },
+      "AUS-HYD-PRD/Capesize/thermal_coal": {
+        "absolute_return_autocorrelation_1d": 0.02009400569799615,
+        "daily_log_return": {
+          "max": 0.08942104406817686,
+          "mean": -8.355615135661384e-05,
+          "median": 0.00038995324183277447,
+          "min": -0.08038508338664085,
+          "p01": -0.049142915470626373,
+          "p05": -0.030549309644066103,
+          "p25": -0.012935702913781988,
+          "p75": 0.01288127200194955,
+          "p95": 0.030492700348193045,
+          "p99": 0.04631320938047301,
+          "sd": 0.019317335423861423
+        },
+        "fixed_threshold_extreme_rate": 0.007671232876712329,
+        "level": {
+          "max": 24.914696,
+          "mean": 18.163252648411827,
+          "median": 18.0276755,
+          "min": 12.809796,
+          "p01": 13.4548635,
+          "p05": 14.388955750000001,
+          "p25": 16.37858575,
+          "p75": 19.776671,
+          "p95": 22.554597,
+          "p99": 23.91517125,
+          "sd": 2.487368502180363
+        },
+        "level_autocorrelation_1d": 0.9900341137404334,
+        "level_autocorrelation_7d": 0.9346568343789122,
+        "monthly_log_level_vs_window_mean": {
+          "1": 0.04961845692529998,
+          "10": -0.10891688464284188,
+          "11": -0.061160332432035336,
+          "12": -0.012147751181481148,
+          "2": 0.06806769706809668,
+          "3": 0.08436962128539305,
+          "4": 0.08633459663441734,
+          "5": 0.05314897595906132,
+          "6": 0.04641570830861319,
+          "7": 0.02740044179955392,
+          "8": -0.08754474771160137,
+          "9": -0.14169932393616946
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.051390176274879004,
+          "bpi_proxy_value": 0.041621134938534234
+        },
+        "reported_extreme_rate": 0.007671232876712329,
+        "return_autocorrelation_1d": -0.009429909316054046,
+        "rolling_30d_volatility": {
+          "max": 0.029123607825741173,
+          "mean": 0.019154781667725683,
+          "median": 0.01889193553940969,
+          "min": 0.01256806011411504,
+          "p01": 0.013784270344626641,
+          "p05": 0.014766473614825769,
+          "p25": 0.017130588060010922,
+          "p75": 0.021048307796040146,
+          "p95": 0.02415806594886899,
+          "p99": 0.026782941747264317,
+          "sd": 0.002832668545554546
+        },
+        "weekly_log_return": {
+          "max": 0.17550137424873524,
+          "mean": -0.0007734296350508275,
+          "median": -0.0007838989478328173,
+          "min": -0.14842179532911093,
+          "p01": -0.1128325578965495,
+          "p05": -0.07990347607394713,
+          "p25": -0.03527742475092133,
+          "p75": 0.033980927246432646,
+          "p95": 0.07752816166165294,
+          "p99": 0.11215478082980934,
+          "sd": 0.049032405994224475
+        }
+      },
+      "AUS-HYD-PRD/Panamax/coking_coal": {
+        "absolute_return_autocorrelation_1d": 0.3128944974873488,
+        "daily_log_return": {
+          "max": 0.06056618890366261,
+          "mean": -0.00018794322019615963,
+          "median": -6.462453149458369e-05,
+          "min": -0.08067619691608918,
+          "p01": -0.03178823838830322,
+          "p05": -0.02005602784582212,
+          "p25": -0.008041741029468419,
+          "p75": 0.007678521634576718,
+          "p95": 0.01954165246843606,
+          "p99": 0.031412813799349286,
+          "sd": 0.01305620570744169
+        },
+        "fixed_threshold_extreme_rate": 0.0136986301369863,
+        "level": {
+          "max": 41.027,
+          "mean": 24.749939759036145,
+          "median": 23.9555,
+          "min": 16.121,
+          "p01": 16.59375,
+          "p05": 17.50875,
+          "p25": 21.165,
+          "p75": 27.36875,
+          "p95": 34.326499999999996,
+          "p99": 36.24525,
+          "sd": 5.203956577760652
+        },
+        "level_autocorrelation_1d": 0.9980557696142269,
+        "level_autocorrelation_7d": 0.9730076412117751,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.026294699995061954,
+          "10": -0.03343917622029835,
+          "11": -0.05133728981824337,
+          "12": -0.06752107082653502,
+          "2": -0.02910413569717729,
+          "3": 0.018008877008719892,
+          "4": 0.012679235942080425,
+          "5": 0.060178007290924374,
+          "6": 0.07500582794098953,
+          "7": 0.04687670678292877,
+          "8": 0.019429974152676444,
+          "9": -0.02680312530927509
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.08162396287595018,
+          "bpi_proxy_value": 0.0376058547987255
+        },
+        "reported_extreme_rate": 0.014246575342465753,
+        "return_autocorrelation_1d": 0.2676179925640749,
+        "rolling_30d_volatility": {
+          "max": 0.030939625036883193,
+          "mean": 0.012203869252213069,
+          "median": 0.011185327855731295,
+          "min": 0.00702362833089527,
+          "p01": 0.0076917616910379405,
+          "p05": 0.008369871669899926,
+          "p25": 0.009819808091946595,
+          "p75": 0.013262484641041267,
+          "p95": 0.019032612475991202,
+          "p99": 0.02615009577023369,
+          "sd": 0.003700808020120017
+        },
+        "weekly_log_return": {
+          "max": 0.28799355885385536,
+          "mean": -0.0013711223159242859,
+          "median": -0.00048785388309191546,
+          "min": -0.3627657851212138,
+          "p01": -0.15940837872346492,
+          "p05": -0.07512521622721877,
+          "p25": -0.021238575909469537,
+          "p75": 0.0184680144588949,
+          "p95": 0.07046880308708571,
+          "p99": 0.1484048575916427,
+          "sd": 0.05017996942180788
+        }
+      },
+      "AUS-HYD-PRD/Panamax/thermal_coal": {
+        "absolute_return_autocorrelation_1d": 0.2630060233455159,
+        "daily_log_return": {
+          "max": 0.06956082742883885,
+          "mean": -0.0002195148306065157,
+          "median": -0.00019963068389916572,
+          "min": -0.07331589732260113,
+          "p01": -0.03363753305479403,
+          "p05": -0.020016086325744364,
+          "p25": -0.007609539317408043,
+          "p75": 0.007098729948446625,
+          "p95": 0.020107949927340125,
+          "p99": 0.03222915402771056,
+          "sd": 0.012659388574534452
+        },
+        "fixed_threshold_extreme_rate": 0.021369863013698632,
+        "level": {
+          "max": 36.669,
+          "mean": 22.017447426067907,
+          "median": 21.3615,
+          "min": 14.808,
+          "p01": 15.11575,
+          "p05": 15.593,
+          "p25": 18.469,
+          "p75": 24.36075,
+          "p95": 30.35825,
+          "p99": 31.905250000000002,
+          "sd": 4.581193763516045
+        },
+        "level_autocorrelation_1d": 0.9981161206709442,
+        "level_autocorrelation_7d": 0.9735638007405212,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.031977636843650625,
+          "10": -0.03847555980102957,
+          "11": -0.05063539095749192,
+          "12": -0.07656165576394258,
+          "2": -0.04035623616540507,
+          "3": 0.013631026163287707,
+          "4": 0.01588620665255913,
+          "5": 0.07022902325558755,
+          "6": 0.07840824441597549,
+          "7": 0.05500756832585507,
+          "8": 0.02197424873690812,
+          "9": -0.02001211265768399
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.10572602346848192,
+          "bpi_proxy_value": 0.020250628183206457
+        },
+        "reported_extreme_rate": 0.021369863013698632,
+        "return_autocorrelation_1d": 0.22292722873250082,
+        "rolling_30d_volatility": {
+          "max": 0.028351209570677435,
+          "mean": 0.011901548151692318,
+          "median": 0.011018758684678016,
+          "min": 0.006862602610424298,
+          "p01": 0.00772279938624098,
+          "p05": 0.008153246943126951,
+          "p25": 0.009775414035011865,
+          "p75": 0.012887808632669891,
+          "p95": 0.019162184941666306,
+          "p99": 0.023970279909746883,
+          "sd": 0.0033909725441730165
+        },
+        "weekly_log_return": {
+          "max": 0.2827129235678698,
+          "mean": -0.0015326424929119743,
+          "median": -0.0014276909527817239,
+          "min": -0.3444693076673566,
+          "p01": -0.1465579705106954,
+          "p05": -0.06913929050234194,
+          "p25": -0.02055737643456146,
+          "p75": 0.018561464711993603,
+          "p95": 0.06725848652282111,
+          "p99": 0.14670371641110985,
+          "sd": 0.04777763473108996
+        }
+      },
+      "AUS-HYD-PRD/Supramax/thermal_coal": {
+        "absolute_return_autocorrelation_1d": 0.2549679365890334,
+        "daily_log_return": {
+          "max": 0.06504433344104932,
+          "mean": -0.00020824476931554042,
+          "median": 5.872507856174991e-05,
+          "min": -0.09054413629639146,
+          "p01": -0.03523459533316076,
+          "p05": -0.02320400970234564,
+          "p25": -0.009742146947484542,
+          "p75": 0.009003733375784417,
+          "p95": 0.02297128756266575,
+          "p99": 0.03708972054316467,
+          "sd": 0.014896706081313268
+        },
+        "fixed_threshold_extreme_rate": 0.01315068493150685,
+        "level": {
+          "max": 40.932,
+          "mean": 24.760186746987948,
+          "median": 23.953,
+          "min": 16.461,
+          "p01": 16.917,
+          "p05": 17.47325,
+          "p25": 21.1735,
+          "p75": 27.318,
+          "p95": 34.1505,
+          "p99": 35.945,
+          "sd": 5.147395743151415
+        },
+        "level_autocorrelation_1d": 0.9973166960087276,
+        "level_autocorrelation_7d": 0.9675832792100822,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.027019072607610717,
+          "10": -0.03659174188445302,
+          "11": -0.05248930964307297,
+          "12": -0.06938824648927167,
+          "2": -0.037861947129858464,
+          "3": 0.010612898439888774,
+          "4": 0.012067166407494057,
+          "5": 0.07237698717840768,
+          "6": 0.08333924126319925,
+          "7": 0.04823504668847889,
+          "8": 0.012531924149010276,
+          "9": -0.018443256382485007
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.08771842853985458,
+          "bpi_proxy_value": 0.03569510145313772
+        },
+        "reported_extreme_rate": 0.01315068493150685,
+        "return_autocorrelation_1d": 0.20666831333886998,
+        "rolling_30d_volatility": {
+          "max": 0.032357133348648516,
+          "mean": 0.014183345501795515,
+          "median": 0.013268310324805284,
+          "min": 0.008488056560691066,
+          "p01": 0.009075212111800431,
+          "p05": 0.010063820302176858,
+          "p25": 0.01178863668971101,
+          "p75": 0.01529427625042752,
+          "p95": 0.022285736743954537,
+          "p99": 0.028814585957608062,
+          "sd": 0.0038461866623487216
+        },
+        "weekly_log_return": {
+          "max": 0.32239268726201864,
+          "mean": -0.0014499676152467818,
+          "median": -0.0015184675330686126,
+          "min": -0.38148718403095705,
+          "p01": -0.16988083363672368,
+          "p05": -0.07605226635916176,
+          "p25": -0.02490538265596065,
+          "p75": 0.02372836822608404,
+          "p95": 0.07198837577083038,
+          "p99": 0.14784844451249896,
+          "sd": 0.05346344553251424
+        }
+      },
+      "AUS-HYD-VIZ/Capesize/coking_coal": {
+        "absolute_return_autocorrelation_1d": 0.019457973120343433,
+        "daily_log_return": {
+          "max": 0.07814893612230156,
+          "mean": -3.609726547407769e-05,
+          "median": -0.00010202238409728892,
+          "min": -0.06765834406231885,
+          "p01": -0.046355927355832195,
+          "p05": -0.030637331297498082,
+          "p25": -0.012736691102579023,
+          "p75": 0.01165401214133599,
+          "p95": 0.029916221419482265,
+          "p99": 0.04669282509746683,
+          "sd": 0.01896751837044391
+        },
+        "fixed_threshold_extreme_rate": 0.010410958904109589,
+        "level": {
+          "max": 24.719139,
+          "mean": 18.99474563800657,
+          "median": 19.030761,
+          "min": 12.768271,
+          "p01": 13.4401905,
+          "p05": 16.2112385,
+          "p25": 17.621544749999998,
+          "p75": 20.2378925,
+          "p95": 22.407549500000002,
+          "p99": 23.438682,
+          "sd": 1.9753981400639404
+        },
+        "level_autocorrelation_1d": 0.9830912405031538,
+        "level_autocorrelation_7d": 0.8974554717122489,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.028314537029134,
+          "10": -0.05597027227718199,
+          "11": -0.06442797852060167,
+          "12": -0.042533254702979306,
+          "2": 0.030537219038789143,
+          "3": 0.045106844136928004,
+          "4": 0.08656420746813964,
+          "5": 0.1087115961781886,
+          "6": 0.06423052687752806,
+          "7": -0.0033890422013684862,
+          "8": -0.07267732793044646,
+          "9": -0.06437021476800053
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.12268764495863518,
+          "bpi_proxy_value": 0.006257928238431441
+        },
+        "reported_extreme_rate": 0.010410958904109589,
+        "return_autocorrelation_1d": -0.03972592532041186,
+        "rolling_30d_volatility": {
+          "max": 0.02726844050794782,
+          "mean": 0.018739443519085113,
+          "median": 0.018166000845822455,
+          "min": 0.012728722672097776,
+          "p01": 0.013946773022623078,
+          "p05": 0.014850029173253614,
+          "p25": 0.016692262766793968,
+          "p75": 0.02043012808236997,
+          "p95": 0.024228772310192583,
+          "p99": 0.02568320102379927,
+          "sd": 0.002792418854039124
+        },
+        "weekly_log_return": {
+          "max": 0.15595074280779242,
+          "mean": 0.00012889318381473726,
+          "median": 8.494583804230516e-05,
+          "min": -0.17063831683944786,
+          "p01": -0.10849045098085934,
+          "p05": -0.07420887390845876,
+          "p25": -0.032486694368517366,
+          "p75": 0.03215946307008055,
+          "p95": 0.07919373971814947,
+          "p99": 0.10779153700282788,
+          "sd": 0.04714345519950954
+        }
+      },
+      "AUS-HYD-VIZ/Capesize/thermal_coal": {
+        "absolute_return_autocorrelation_1d": 0.011325527734279256,
+        "daily_log_return": {
+          "max": 0.10218705292134622,
+          "mean": 1.541360031141809e-05,
+          "median": 0.0002569611692075924,
+          "min": -0.07791461000351596,
+          "p01": -0.0420267534782497,
+          "p05": -0.030602336045639954,
+          "p25": -0.011937818708694259,
+          "p75": 0.012176150012988884,
+          "p95": 0.028496606579806637,
+          "p99": 0.045300833070727,
+          "sd": 0.018571627875926134
+        },
+        "fixed_threshold_extreme_rate": 0.009863013698630137,
+        "level": {
+          "max": 22.230773,
+          "mean": 17.407751306133626,
+          "median": 17.342641,
+          "min": 13.53192,
+          "p01": 14.217180500000001,
+          "p05": 15.146014749999999,
+          "p25": 16.362734000000003,
+          "p75": 18.44456975,
+          "p95": 19.7979715,
+          "p99": 20.482171,
+          "sd": 1.456833374182406
+        },
+        "level_autocorrelation_1d": 0.9754569225524458,
+        "level_autocorrelation_7d": 0.830750606239318,
+        "monthly_log_level_vs_window_mean": {
+          "1": 0.017915385808291884,
+          "10": -0.09490676821839816,
+          "11": -0.0692142109697027,
+          "12": 0.008902036261042134,
+          "2": 0.04141512052597607,
+          "3": 0.02978713322251547,
+          "4": 0.014840418277208833,
+          "5": 0.020290200868178232,
+          "6": 0.026734866679640756,
+          "7": 0.027342399552094943,
+          "8": 0.02607172492488896,
+          "9": -0.047873470114134786
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.0644460814534033,
+          "bpi_proxy_value": -0.01278168077302814
+        },
+        "reported_extreme_rate": 0.009863013698630137,
+        "return_autocorrelation_1d": -0.00542852162125574,
+        "rolling_30d_volatility": {
+          "max": 0.025675492220198944,
+          "mean": 0.018407626120855596,
+          "median": 0.01821726188670022,
+          "min": 0.012094871408682071,
+          "p01": 0.012681935131783357,
+          "p05": 0.013945433701161107,
+          "p25": 0.015980383729853873,
+          "p75": 0.02072776516417133,
+          "p95": 0.02334589004878803,
+          "p99": 0.024929284386820412,
+          "sd": 0.002965047972278112
+        },
+        "weekly_log_return": {
+          "max": 0.1729018505430271,
+          "mean": -5.8702413631408606e-05,
+          "median": -0.0003673892217954666,
+          "min": -0.14913721354514564,
+          "p01": -0.1112016902183014,
+          "p05": -0.08024969659679008,
+          "p25": -0.03292477847704012,
+          "p75": 0.03240855987611502,
+          "p95": 0.07982970127096026,
+          "p99": 0.11644953816657919,
+          "sd": 0.04852614400523449
+        }
+      },
+      "AUS-HYD-VIZ/Panamax/coking_coal": {
+        "absolute_return_autocorrelation_1d": 0.24321344298019987,
+        "daily_log_return": {
+          "max": 0.06999097517296571,
+          "mean": -0.0002196704363918264,
+          "median": -0.00041198561802202605,
+          "min": -0.07515153215587445,
+          "p01": -0.03356348692499413,
+          "p05": -0.022500617619230476,
+          "p25": -0.009010469537183319,
+          "p75": 0.008928154349542528,
+          "p95": 0.022401182323394494,
+          "p99": 0.03357969757872468,
+          "sd": 0.014264619019463659
+        },
+        "fixed_threshold_extreme_rate": 0.010958904109589041,
+        "level": {
+          "max": 38.789,
+          "mean": 23.89167853231106,
+          "median": 23.1325,
+          "min": 15.845,
+          "p01": 16.3065,
+          "p05": 16.895,
+          "p25": 20.33125,
+          "p75": 26.597,
+          "p95": 33.2565,
+          "p99": 34.576499999999996,
+          "sd": 4.987858967933954
+        },
+        "level_autocorrelation_1d": 0.9975980231557767,
+        "level_autocorrelation_7d": 0.9696943642828725,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.024229666677924477,
+          "10": -0.027453509435648726,
+          "11": -0.0534234167247325,
+          "12": -0.06666506089975188,
+          "2": -0.029442898425123154,
+          "3": 0.016405398833946094,
+          "4": 0.02222231891903581,
+          "5": 0.06130280746517469,
+          "6": 0.0719828866482124,
+          "7": 0.04225005929663128,
+          "8": 0.010756090630364756,
+          "9": -0.025883787509453526
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.08799652789927406,
+          "bpi_proxy_value": 0.03458397284180822
+        },
+        "reported_extreme_rate": 0.010958904109589041,
+        "return_autocorrelation_1d": 0.2033094281232863,
+        "rolling_30d_volatility": {
+          "max": 0.030737817283789645,
+          "mean": 0.013626510913100439,
+          "median": 0.012913772907730048,
+          "min": 0.00701310087211714,
+          "p01": 0.008142309105021676,
+          "p05": 0.00979510959494816,
+          "p25": 0.011666062540546772,
+          "p75": 0.01440820161215466,
+          "p95": 0.019470798977620524,
+          "p99": 0.027343502626621757,
+          "sd": 0.0034515612387006063
+        },
+        "weekly_log_return": {
+          "max": 0.2971285711491527,
+          "mean": -0.0014928263533178462,
+          "median": -0.0005541087303075898,
+          "min": -0.3794293547221521,
+          "p01": -0.16042016955925795,
+          "p05": -0.07444440366261297,
+          "p25": -0.024024580152898878,
+          "p75": 0.020807647834390597,
+          "p95": 0.07079864836174068,
+          "p99": 0.14816132450511674,
+          "sd": 0.05175864975223289
+        }
+      },
+      "AUS-HYD-VIZ/Panamax/thermal_coal": {
+        "absolute_return_autocorrelation_1d": 0.22400986553947674,
+        "daily_log_return": {
+          "max": 0.07218335682142252,
+          "mean": -0.00020882902358450875,
+          "median": -0.00032928005566024154,
+          "min": -0.08045198133887821,
+          "p01": -0.03544114049620244,
+          "p05": -0.021783457552067544,
+          "p25": -0.00842625262868335,
+          "p75": 0.008455658437671598,
+          "p95": 0.0215318620859783,
+          "p99": 0.03360798084717391,
+          "sd": 0.013966521137390484
+        },
+        "fixed_threshold_extreme_rate": 0.015342465753424657,
+        "level": {
+          "max": 34.745,
+          "mean": 21.200836801752466,
+          "median": 20.551000000000002,
+          "min": 13.937,
+          "p01": 14.333,
+          "p05": 15.111,
+          "p25": 17.960250000000002,
+          "p75": 23.86525,
+          "p95": 29.29425,
+          "p99": 31.33925,
+          "sd": 4.4252060415689165
+        },
+        "level_autocorrelation_1d": 0.9977004150057858,
+        "level_autocorrelation_7d": 0.9696782263914603,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.026342851025141556,
+          "10": -0.03853885127168155,
+          "11": -0.05901791411010038,
+          "12": -0.06393396595012657,
+          "2": -0.04523989255071825,
+          "3": 0.013338953196161185,
+          "4": 0.01668519887147024,
+          "5": 0.07221174343598946,
+          "6": 0.07711173134629856,
+          "7": 0.05538908572874979,
+          "8": 0.023890570439743186,
+          "9": -0.029468691148810677
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.09588723300148942,
+          "bpi_proxy_value": 0.030339659938601216
+        },
+        "reported_extreme_rate": 0.015342465753424657,
+        "return_autocorrelation_1d": 0.22718449700155655,
+        "rolling_30d_volatility": {
+          "max": 0.03323697185837953,
+          "mean": 0.013187217640723448,
+          "median": 0.012238750801564348,
+          "min": 0.008192986518353342,
+          "p01": 0.008741425513050377,
+          "p05": 0.009492538157909722,
+          "p25": 0.01092400351885081,
+          "p75": 0.01395304886790472,
+          "p95": 0.02111775083474186,
+          "p99": 0.026529980203716205,
+          "sd": 0.003747946353510638
+        },
+        "weekly_log_return": {
+          "max": 0.3145696070744064,
+          "mean": -0.0015496588351806902,
+          "median": -0.00042659083476648263,
+          "min": -0.3695437180541665,
+          "p01": -0.166703555030703,
+          "p05": -0.075433678804677,
+          "p25": -0.02409026427094374,
+          "p75": 0.021284079961817692,
+          "p95": 0.07157385820709171,
+          "p99": 0.14746889745254912,
+          "sd": 0.051831631718129545
+        }
+      },
+      "AUS-HYD-VIZ/Supramax/thermal_coal": {
+        "absolute_return_autocorrelation_1d": 0.19262003679519016,
+        "daily_log_return": {
+          "max": 0.06322258754108745,
+          "mean": -0.00020211494698313607,
+          "median": -0.0003788775797159971,
+          "min": -0.09682084111277511,
+          "p01": -0.03777827221939896,
+          "p05": -0.023097294992284034,
+          "p25": -0.00975656188633911,
+          "p75": 0.009647547675758261,
+          "p95": 0.02275228782349732,
+          "p99": 0.03329055572136949,
+          "sd": 0.014745246030149005
+        },
+        "fixed_threshold_extreme_rate": 0.006575342465753425,
+        "level": {
+          "max": 40.236,
+          "mean": 24.03003559693319,
+          "median": 23.03,
+          "min": 15.809,
+          "p01": 16.5685,
+          "p05": 17.24,
+          "p25": 20.35175,
+          "p75": 26.62525,
+          "p95": 33.26625,
+          "p99": 35.28575,
+          "sd": 5.0343400360110975
+        },
+        "level_autocorrelation_1d": 0.9974623206855262,
+        "level_autocorrelation_7d": 0.9707643721512419,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.025934215266674165,
+          "10": -0.032482656822424794,
+          "11": -0.04223382179267743,
+          "12": -0.06621178241042358,
+          "2": -0.0380326794639938,
+          "3": 0.02200607459284143,
+          "4": 0.016517363398015572,
+          "5": 0.06456874026089876,
+          "6": 0.06519470244127046,
+          "7": 0.046211258000264266,
+          "8": 0.012747597226628216,
+          "9": -0.02532937478426156
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.13981855666508955,
+          "bpi_proxy_value": 0.05172098857265286
+        },
+        "reported_extreme_rate": 0.006575342465753425,
+        "return_autocorrelation_1d": 0.1654168565492153,
+        "rolling_30d_volatility": {
+          "max": 0.03017152937271874,
+          "mean": 0.014187751814763543,
+          "median": 0.013316665354785548,
+          "min": 0.009395284875828955,
+          "p01": 0.01004032805873591,
+          "p05": 0.010706811637979855,
+          "p25": 0.012261705426486498,
+          "p75": 0.01508011326961877,
+          "p95": 0.020539947543719426,
+          "p99": 0.02657306321619067,
+          "sd": 0.0032053276690528557
+        },
+        "weekly_log_return": {
+          "max": 0.2473559608089344,
+          "mean": -0.0014812170461567002,
+          "median": -0.00030184123380383454,
+          "min": -0.36128505902142516,
+          "p01": -0.15910593791321762,
+          "p05": -0.07835301042014499,
+          "p25": -0.023651600200728984,
+          "p75": 0.022436111996744668,
+          "p95": 0.07453351759922917,
+          "p99": 0.15036751238026258,
+          "sd": 0.05125518855486241
+        }
+      },
+      "bdi_proxy_value": {
+        "absolute_return_autocorrelation_1d": 0.15602744699537183,
+        "daily_log_return": {
+          "max": 0.2697004213068279,
+          "mean": -0.00018886458856644914,
+          "median": -0.00019972438101945045,
+          "min": -0.34178749271590014,
+          "p01": -0.1419140646053091,
+          "p05": -0.09220577593071012,
+          "p25": -0.0381743293958241,
+          "p75": 0.0353608555376157,
+          "p95": 0.09557147252102478,
+          "p99": 0.14738630242773923,
+          "sd": 0.059844401014920674
+        },
+        "fixed_threshold_extreme_rate": 0.014246575342465753,
+        "level": {
+          "max": 3015.4,
+          "mean": 1747.070481927711,
+          "median": 1720.15,
+          "min": 518.9,
+          "p01": 781.75,
+          "p05": 1042.35,
+          "p25": 1403.15,
+          "p75": 2080.1000000000004,
+          "p95": 2528.05,
+          "p99": 2779.3,
+          "sd": 458.657201182647
+        },
+        "level_autocorrelation_1d": 0.9797873638618048,
+        "level_autocorrelation_7d": 0.8621747673768255,
+        "monthly_log_level_vs_window_mean": {
+          "1": 0.02138617012340127,
+          "10": -0.1026321118786937,
+          "11": 0.024401327597974642,
+          "12": 0.07827176635430266,
+          "2": -0.10749973686117986,
+          "3": 0.021191679950516296,
+          "4": -0.009379651682390744,
+          "5": 0.07595243374329463,
+          "6": 0.06791595067961786,
+          "7": 0.022686247676980464,
+          "8": 0.04637474127866259,
+          "9": -0.15055983210242552
+        },
+        "proxy_return_correlations": {
+          "bpi_proxy_value": 0.023237710684384405
+        },
+        "reported_extreme_rate": null,
+        "return_autocorrelation_1d": 0.007739343843923217,
+        "rolling_30d_volatility": {
+          "max": 0.15484026315480331,
+          "mean": 0.057132133974779904,
+          "median": 0.055308412871679494,
+          "min": 0.029123589205434702,
+          "p01": 0.030947944019466597,
+          "p05": 0.03513009081115271,
+          "p25": 0.04400846298390829,
+          "p75": 0.06527581827790065,
+          "p95": 0.08940728328842332,
+          "p99": 0.14535056302531554,
+          "sd": 0.018617544697662053
+        },
+        "weekly_log_return": {
+          "max": 0.5842366828453196,
+          "mean": -0.0015504345858448798,
+          "median": -0.0053751249229572196,
+          "min": -0.5649170842286173,
+          "p01": -0.40655510756321966,
+          "p05": -0.24945878035762759,
+          "p25": -0.09719372420739347,
+          "p75": 0.09473571130698177,
+          "p95": 0.2542117679746903,
+          "p99": 0.38878723196267034,
+          "sd": 0.1540227031846494
+        }
+      },
+      "bpi_proxy_value": {
+        "absolute_return_autocorrelation_1d": 0.05489535622679895,
+        "daily_log_return": {
+          "max": 0.18536693525155457,
+          "mean": -3.4187453437981454e-05,
+          "median": -0.00019770660404461182,
+          "min": -0.202430820785799,
+          "p01": -0.1214289829039371,
+          "p05": -0.08297602085760936,
+          "p25": -0.03202818829769427,
+          "p75": 0.030956130794777437,
+          "p95": 0.08440922989329172,
+          "p99": 0.1252253048859403,
+          "sd": 0.05073581957784416
+        },
+        "fixed_threshold_extreme_rate": 0.007123287671232876,
+        "level": {
+          "max": 2416.1,
+          "mean": 1469.242442497262,
+          "median": 1457.15,
+          "min": 670.3,
+          "p01": 800.55,
+          "p05": 920.525,
+          "p25": 1201.125,
+          "p75": 1730.1999999999998,
+          "p95": 2048.25,
+          "p99": 2185.4750000000004,
+          "sd": 345.1818038670855
+        },
+        "level_autocorrelation_1d": 0.9798340630460213,
+        "level_autocorrelation_7d": 0.879516984421946,
+        "monthly_log_level_vs_window_mean": {
+          "1": -0.07556058181626124,
+          "10": 0.00829075193308082,
+          "11": -0.04826762129140416,
+          "12": 0.01041670866957034,
+          "2": 0.034664714240943084,
+          "3": 0.047560515948349646,
+          "4": 0.040689950022018806,
+          "5": 0.06487353119686023,
+          "6": 0.09235168717816844,
+          "7": 0.016565617282576994,
+          "8": -0.12173810608233016,
+          "9": -0.06611423233151115
+        },
+        "proxy_return_correlations": {
+          "bdi_proxy_value": 0.023237710684384405
+        },
+        "reported_extreme_rate": null,
+        "return_autocorrelation_1d": -0.024183493891433327,
+        "rolling_30d_volatility": {
+          "max": 0.08435922372305446,
+          "mean": 0.04985926044261228,
+          "median": 0.048884458397367866,
+          "min": 0.026186116440635437,
+          "p01": 0.028935734707177127,
+          "p05": 0.032351605975780164,
+          "p25": 0.039906411513241744,
+          "p75": 0.05777491116932384,
+          "p95": 0.07114176249331532,
+          "p99": 0.07951963590134468,
+          "sd": 0.012058374169760905
+        },
+        "weekly_log_return": {
+          "max": 0.3861855997753514,
+          "mean": -0.0002628464041782702,
+          "median": 0.0043078194677352855,
+          "min": -0.423771524245371,
+          "p01": -0.31005673251724686,
+          "p05": -0.2021306151115331,
+          "p25": -0.0803958424278779,
+          "p75": 0.08145374149947537,
+          "p95": 0.19537892495980033,
+          "p99": 0.28628037949943397,
+          "sd": 0.12217697433397012
+        }
+      }
+    }
+  },
+  "initial_state": {
+    "last_date": "2025-12-31",
+    "log_levels": [
+      7.321122416986156,
+      7.352120536047858,
+      3.1362765185462993,
+      3.0787398125375995,
+      2.9457392387256327,
+      2.7378817816703442,
+      3.085070108906186,
+      2.9119701574486605,
+      3.0519708200011806,
+      2.904536956079509,
+      2.8903307014978066,
+      2.994381361483035,
+      2.8964090522592056,
+      3.0314371981747676
+    ]
+  },
+  "innovation_pool_sha256": "626898a045a9c9d7a337c6a68e752d17025e461253d98d73df0d1047f14f4f80",
+  "parameters": {
+    "proxy_ar": [
+      [
+        0.9723372773502593,
+        0.011029479147928374
+      ],
+      [
+        0.01110027773835205,
+        0.9724991994062246
+      ]
+    ],
+    "proxy_equilibrium": [
+      [
+        7.428882573199855,
+        0.03126270363622894,
+        -0.018646409880154338
+      ],
+      [
+        7.2634204589544975,
+        0.05398573525186993,
+        -0.017301157468260026
+      ]
+    ],
+    "rate_ar": [
+      0.9964075423627018,
+      0.9963438700134947,
+      0.98,
+      0.98,
+      0.9973870729629909,
+      0.9974436504520278,
+      0.9966861366537565,
+      0.98,
+      0.98,
+      0.9970269694484984,
+      0.9970381301101402,
+      0.9968684617845561
+    ],
+    "rate_equilibrium": [
+      [
+        3.268362829086729,
+        0.02507518925071996,
+        -0.05261210450235442
+      ],
+      [
+        3.2215286654217423,
+        0.023433075045864296,
+        -0.06072150850209897
+      ],
+      [
+        2.995732273553991,
+        0.066,
+        0.0
+      ],
+      [
+        2.8903717578961645,
+        0.066,
+        0.0
+      ],
+      [
+        3.187513984948613,
+        0.025890884107722587,
+        -0.053170361378754936
+      ],
+      [
+        3.071024972954931,
+        0.0251641507651199,
+        -0.060897112944466085
+      ],
+      [
+        3.1883504201482706,
+        0.025942983970269243,
+        -0.05738594367634279
+      ],
+      [
+        2.970414465569701,
+        0.066,
+        0.0
+      ],
+      [
+        2.8622008809294686,
+        0.066,
+        0.0
+      ],
+      [
+        3.1525299084142917,
+        0.027352157182657266,
+        -0.05082346170304784
+      ],
+      [
+        3.033029663495901,
+        0.026915931887729748,
+        -0.059141493976277555
+      ],
+      [
+        3.158261466135877,
+        0.025332586127289225,
+        -0.05038723408820114
+      ]
+    ],
+    "rate_exposures": [
+      [
+        0.024263511985714723,
+        0.006114717822118548
+      ],
+      [
+        0.019735638916766246,
+        -0.00033333991206641717
+      ],
+      [
+        0.022209,
+        0.004902
+      ],
+      [
+        0.022209,
+        0.004902
+      ],
+      [
+        0.01748852312353259,
+        0.00904619583976036
+      ],
+      [
+        0.02214077934887726,
+        0.0042965546215887225
+      ],
+      [
+        0.02145983886408494,
+        0.009720776372853143
+      ],
+      [
+        0.022209,
+        0.004902
+      ],
+      [
+        0.022209,
+        0.004902
+      ],
+      [
+        0.020617963409585063,
+        0.008999139237239504
+      ],
+      [
+        0.022022324476199978,
+        0.007615589357976053
+      ],
+      [
+        0.034009940454505366,
+        0.013922597710200173
+      ]
+    ]
+  },
+  "proxy_innovation_covariance": [
+    [
+      0.0035330991985504036,
+      8.624011946688586e-05
+    ],
+    [
+      8.624011946688586e-05,
+      0.0025375729095131775
+    ]
+  ],
+  "proxy_shock_precision": [
+    [
+      283.2726130427204,
+      -9.62709835800849
+    ],
+    [
+      -9.62709835800849,
+      394.40452660905777
+    ]
+  ],
+  "proxy_shock_score_threshold": 10.556384937748561,
+  "scenarios": [
+    {
+      "cargo_quantity_tonnes": 45000,
+      "closing_rate_usd_dmt": 23.018,
+      "destination_country": "India",
+      "destination_port": "Haldia",
+      "historical_anchor_usd_dmt": 17.5,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv",
+      "historical_lane_reference": null,
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-HLD",
+        "Handymax",
+        "thermal_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4900.0",
+      "scenario_id": "AUS-HYD-HLD/Handymax/thermal_coal",
+      "vessel_dwt_tonnes": 52000
+    },
+    {
+      "cargo_quantity_tonnes": 55000,
+      "closing_rate_usd_dmt": 21.731,
+      "destination_country": "India",
+      "destination_port": "Haldia",
+      "historical_anchor_usd_dmt": 16.5,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv",
+      "historical_lane_reference": null,
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-HLD",
+        "Supramax",
+        "thermal_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4900.0",
+      "scenario_id": "AUS-HYD-HLD/Supramax/thermal_coal",
+      "vessel_dwt_tonnes": 58000
+    },
+    {
+      "cargo_quantity_tonnes": 120000,
+      "closing_rate_usd_dmt": 19.024721,
+      "destination_country": "India",
+      "destination_port": "Paradip",
+      "historical_anchor_usd_dmt": 20.0,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/capesize/FreightIQ_Capesize_2021_2025_Synthetic.csv",
+      "historical_lane_reference": "HAY-PAR-COKING-CAPE",
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-PRD",
+        "Capesize",
+        "coking_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4885",
+      "scenario_id": "AUS-HYD-PRD/Capesize/coking_coal",
+      "vessel_dwt_tonnes": 150000
+    },
+    {
+      "cargo_quantity_tonnes": 120000,
+      "closing_rate_usd_dmt": 15.454215,
+      "destination_country": "India",
+      "destination_port": "Paradip",
+      "historical_anchor_usd_dmt": 18.0,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/capesize/FreightIQ_Capesize_2021_2025_Synthetic.csv",
+      "historical_lane_reference": "HAY-PAR-THERMAL-CAPE",
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-PRD",
+        "Capesize",
+        "thermal_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4885",
+      "scenario_id": "AUS-HYD-PRD/Capesize/thermal_coal",
+      "vessel_dwt_tonnes": 150000
+    },
+    {
+      "cargo_quantity_tonnes": 75000,
+      "closing_rate_usd_dmt": 21.869,
+      "destination_country": "India",
+      "destination_port": "Paradip",
+      "historical_anchor_usd_dmt": 15.5,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv",
+      "historical_lane_reference": null,
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-PRD",
+        "Panamax",
+        "coking_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4600.0",
+      "scenario_id": "AUS-HYD-PRD/Panamax/coking_coal",
+      "vessel_dwt_tonnes": 82000
+    },
+    {
+      "cargo_quantity_tonnes": 75000,
+      "closing_rate_usd_dmt": 18.393,
+      "destination_country": "India",
+      "destination_port": "Paradip",
+      "historical_anchor_usd_dmt": 14.5,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv",
+      "historical_lane_reference": null,
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-PRD",
+        "Panamax",
+        "thermal_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4600.0",
+      "scenario_id": "AUS-HYD-PRD/Panamax/thermal_coal",
+      "vessel_dwt_tonnes": 82000
+    },
+    {
+      "cargo_quantity_tonnes": 55000,
+      "closing_rate_usd_dmt": 21.157,
+      "destination_country": "India",
+      "destination_port": "Paradip",
+      "historical_anchor_usd_dmt": 16.0,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv",
+      "historical_lane_reference": null,
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-PRD",
+        "Supramax",
+        "thermal_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4600.0",
+      "scenario_id": "AUS-HYD-PRD/Supramax/thermal_coal",
+      "vessel_dwt_tonnes": 58000
+    },
+    {
+      "cargo_quantity_tonnes": 120000,
+      "closing_rate_usd_dmt": 18.256788,
+      "destination_country": "India",
+      "destination_port": "Visakhapatnam",
+      "historical_anchor_usd_dmt": 19.5,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/capesize/FreightIQ_Capesize_2021_2025_Synthetic.csv",
+      "historical_lane_reference": "HAY-VIZ-COKING-CAPE",
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-VIZ",
+        "Capesize",
+        "coking_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4989",
+      "scenario_id": "AUS-HYD-VIZ/Capesize/coking_coal",
+      "vessel_dwt_tonnes": 150000
+    },
+    {
+      "cargo_quantity_tonnes": 120000,
+      "closing_rate_usd_dmt": 17.999261,
+      "destination_country": "India",
+      "destination_port": "Visakhapatnam",
+      "historical_anchor_usd_dmt": 17.5,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/capesize/FreightIQ_Capesize_2021_2025_Synthetic.csv",
+      "historical_lane_reference": "HAY-VIZ-THERMAL-CAPE",
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-VIZ",
+        "Capesize",
+        "thermal_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4989",
+      "scenario_id": "AUS-HYD-VIZ/Capesize/thermal_coal",
+      "vessel_dwt_tonnes": 150000
+    },
+    {
+      "cargo_quantity_tonnes": 75000,
+      "closing_rate_usd_dmt": 19.973,
+      "destination_country": "India",
+      "destination_port": "Visakhapatnam",
+      "historical_anchor_usd_dmt": 15.0,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv",
+      "historical_lane_reference": null,
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-VIZ",
+        "Panamax",
+        "coking_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4400.0",
+      "scenario_id": "AUS-HYD-VIZ/Panamax/coking_coal",
+      "vessel_dwt_tonnes": 82000
+    },
+    {
+      "cargo_quantity_tonnes": 75000,
+      "closing_rate_usd_dmt": 18.109,
+      "destination_country": "India",
+      "destination_port": "Visakhapatnam",
+      "historical_anchor_usd_dmt": 14.0,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv",
+      "historical_lane_reference": null,
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-VIZ",
+        "Panamax",
+        "thermal_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4400.0",
+      "scenario_id": "AUS-HYD-VIZ/Panamax/thermal_coal",
+      "vessel_dwt_tonnes": 82000
+    },
+    {
+      "cargo_quantity_tonnes": 55000,
+      "closing_rate_usd_dmt": 20.727,
+      "destination_country": "India",
+      "destination_port": "Visakhapatnam",
+      "historical_anchor_usd_dmt": 15.5,
+      "historical_file": "Data Collection/08_Code_and_Handover/scripts/FreightIQ_Freight_Forecasting_2021_2025_Calibrated.csv",
+      "historical_lane_reference": null,
+      "historical_rows": 1826,
+      "key": [
+        "AUS-HYD-VIZ",
+        "Supramax",
+        "thermal_coal"
+      ],
+      "origin_country": "Australia",
+      "origin_port": "Hay Point",
+      "route_distance_nm": "4400.0",
+      "scenario_id": "AUS-HYD-VIZ/Supramax/thermal_coal",
+      "vessel_dwt_tonnes": 58000
+    }
+  ],
+  "schema_version": 1
+}

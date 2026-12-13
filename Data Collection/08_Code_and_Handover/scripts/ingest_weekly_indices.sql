@@ -42,6 +42,7 @@ BEGIN
            OR index_code NOT IN ('BDI', 'BCI', 'BPI')
            OR value IS NULL
            OR value <= 0
+           OR value::text IN ('NaN', 'Infinity', '-Infinity')
            OR unit IS DISTINCT FROM 'index_points'
            OR source IS NULL
            OR btrim(source) = ''

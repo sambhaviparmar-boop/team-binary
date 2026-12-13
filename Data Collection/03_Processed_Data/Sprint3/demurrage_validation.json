@@ -1,0 +1,152 @@
+{
+  "cleaned": 2500,
+  "columns": {
+    "charter_party_type": {
+      "distinct_present": 4,
+      "inferred_type": "text_or_mixed",
+      "missing": 0,
+      "numeric_max": null,
+      "numeric_min": null
+    },
+    "claim_dispute_probability": {
+      "distinct_present": 1843,
+      "inferred_type": "numeric",
+      "missing": 0,
+      "numeric_max": 1.0,
+      "numeric_min": 0.0002
+    },
+    "demurrage_hours": {
+      "distinct_present": 1566,
+      "inferred_type": "numeric",
+      "missing": 0,
+      "numeric_max": 239.36,
+      "numeric_min": 0.0
+    },
+    "demurrage_id": {
+      "distinct_present": 2500,
+      "inferred_type": "text_or_mixed",
+      "missing": 0,
+      "numeric_max": null,
+      "numeric_min": null
+    },
+    "demurrage_usd": {
+      "distinct_present": 1824,
+      "inferred_type": "numeric",
+      "missing": 0,
+      "numeric_max": 852756.96,
+      "numeric_min": 0.0
+    },
+    "laycan_missed_flag": {
+      "distinct_present": 2,
+      "inferred_type": "numeric",
+      "missing": 0,
+      "numeric_max": 1.0,
+      "numeric_min": 0.0
+    },
+    "voyage_id": {
+      "distinct_present": 2500,
+      "inferred_type": "text_or_mixed",
+      "missing": 0,
+      "numeric_max": null,
+      "numeric_min": null
+    }
+  },
+  "exact_duplicates": 0,
+  "manifest": {
+    "column_count": 7,
+    "data_classification": "research_only",
+    "date_received": null,
+    "file_size_bytes": 150052,
+    "known_limitations": "No supplied source documentation; field labels are not verified units or semantics",
+    "license_status": "not established",
+    "original_filename": "demurrage_costs.csv",
+    "permitted_usage": "Internal development-only research; no operational approval or redistribution rights established",
+    "record_count": 2500,
+    "sha256": "d1815f0b36aec3f34a33cddd0181fe9a9124969d9422b1f7559fedd3a8967c77",
+    "source_information": "Original publisher and extraction lineage not established",
+    "verification_status": "unverified"
+  },
+  "outlier_fences_usd_per_day": [
+    -33678.56876543248,
+    218394.80565871217
+  ],
+  "positive_hours": 1823,
+  "rejected": 0,
+  "rejection_reasons": {},
+  "summaries": [
+    {
+      "charter_party_type": "overall",
+      "count": 2500,
+      "max": 276710.83062645013,
+      "mean": 96218.6957337443,
+      "median": 84612.76167664671,
+      "min": 21479.190110257266,
+      "outliers": 36,
+      "p25": 60848.94664362177,
+      "p75": 123867.29024965793,
+      "p95": 192295.51859605365,
+      "positive_hours": 1823,
+      "zero_hours": 677
+    },
+    {
+      "charter_party_type": "coa",
+      "count": 654,
+      "max": 249101.11194590532,
+      "mean": 98873.51299081647,
+      "median": 87414.57327439645,
+      "min": 25459.080103359178,
+      "outliers": 10,
+      "p25": 61878.46003262643,
+      "p75": 126847.65996067162,
+      "p95": 198077.54260763637,
+      "positive_hours": 485,
+      "zero_hours": 169
+    },
+    {
+      "charter_party_type": "spot",
+      "count": 628,
+      "max": 276710.83062645013,
+      "mean": 95573.34838115511,
+      "median": 82722.5237444222,
+      "min": 22200.53840924541,
+      "outliers": 5,
+      "p25": 59729.79329489643,
+      "p75": 123550.80936068743,
+      "p95": 194021.25801769563,
+      "positive_hours": 458,
+      "zero_hours": 170
+    },
+    {
+      "charter_party_type": "time_charter",
+      "count": 606,
+      "max": 276190.7093655589,
+      "mean": 96107.40810947312,
+      "median": 83777.53264916902,
+      "min": 21479.190110257266,
+      "outliers": 11,
+      "p25": 62454.8003321297,
+      "p75": 124105.42737011328,
+      "p95": 180830.92976528525,
+      "positive_hours": 442,
+      "zero_hours": 164
+    },
+    {
+      "charter_party_type": "voyage_charter",
+      "count": 612,
+      "max": 252446.47544204321,
+      "mean": 94066.12004363861,
+      "median": 82712.60263957117,
+      "min": 22578.78970984146,
+      "outliers": 10,
+      "p25": 59018.20159669957,
+      "p75": 120234.59282817204,
+      "p95": 190774.29015227238,
+      "positive_hours": 438,
+      "zero_hours": 174
+    }
+  ],
+  "unique_identifiers": 2500,
+  "unique_voyages": 2500,
+  "zero_hours": 677,
+  "zero_hours_cost_mismatches": 0
+}

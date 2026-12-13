@@ -1,6 +1,7 @@
 """Run the saved Sprint 2 quantile models on already-engineered inputs."""
 
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 
@@ -15,12 +16,30 @@ CATEGORICAL_FEATURES = ["route_id", "vessel_class", "commodity"]
 QUANTILES = (("q10_model", 0.10), ("q50_model", 0.50), ("q90_model", 0.90))
 
 
+def _verified_bytes(path, expected):
+    if not path.is_file():
+        raise ValueError(f"Required inference artifact is missing: {path.name}.")
+    content = path.read_bytes()
+    if hashlib.sha256(content).hexdigest() != expected:
+        raise ValueError(f"Inference artifact checksum mismatch: {path.name}.")
+    return content
+
+
 class ForecastInference:
     """Load the trusted repository model bundle once and reuse it for inference."""
 
-    def __init__(self, model_path=MODEL_PATH, *, use_vessel_calibration=True):
+    def __init__(self, model_path=MODEL_PATH, *, use_vessel_calibration=True, artifact_checksums=None):
         model_path = Path(model_path)
-        self._bundle = joblib.load(model_path)
+        calibration_path = model_path.with_suffix(".interval_calibration.json")
+        if artifact_checksums is None:
+            self._bundle = joblib.load(model_path)
+        else:
+            if not use_vessel_calibration:
+                raise ValueError("Verified inference requires vessel calibration.")
+            model_sha, calibration_sha = artifact_checksums
+            model_bytes = _verified_bytes(model_path, model_sha)
+            calibration = json.loads(_verified_bytes(calibration_path, calibration_sha))
+            self._bundle = joblib.load(BytesIO(model_bytes))
         self.feature_columns = tuple(self._bundle["feature_cols"])
         self._models = [self._bundle[name] for name, _ in QUANTILES]
         self._offsets = self._bundle["cqr_offsets"]
@@ -49,14 +68,19 @@ class ForecastInference:
             raise ValueError("The saved models are missing their categorical levels.")
         self._categories = dict(zip(CATEGORICAL_FEATURES, reference_categories))
         self._vessel_offsets = {}
-        calibration_path = model_path.with_suffix(".interval_calibration.json")
-        if use_vessel_calibration and calibration_path.is_file():
-            self._vessel_offsets = self._load_vessel_offsets(model_path, calibration_path)
+        if artifact_checksums is not None:
+            self._vessel_offsets = self._load_vessel_offsets(calibration, model_sha)
+        elif use_vessel_calibration and calibration_path.is_file():
+            calibration = json.loads(calibration_path.read_text(encoding="utf-8"))
+            self._vessel_offsets = self._load_vessel_offsets(calibration, hashlib.sha256(model_path.read_bytes()).hexdigest())
 
-    def _load_vessel_offsets(self, model_path, calibration_path):
-        calibration = json.loads(calibration_path.read_text(encoding="utf-8"))
-        if (calibration["version"] != 1
-                or calibration["model_sha256"] != hashlib.sha256(model_path.read_bytes()).hexdigest()):
+    @property
+    def feature_categories(self):
+        """Return the saved category levels in booster order."""
+        return {name: levels.copy() for name, levels in self._categories.items()}
+
+    def _load_vessel_offsets(self, calibration, model_sha):
+        if calibration["version"] != 1 or calibration["model_sha256"] != model_sha:
             raise ValueError("Interval calibration does not match the saved model bundle.")
         offsets = {}
         for vessel, horizons in calibration["vessel_offsets"].items():

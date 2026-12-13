@@ -1,0 +1,19 @@
+schema_version = 1
+document_type = "tide_windows"
+data_status = "assumed"
+
+[[records]]
+window_id = "synthetic-haldia-neap-01"
+port_id = "synthetic-haldia"
+berth_id = "synthetic-haldia-coal"
+starts_at = 2026-12-01T00:00:00
+ends_at = 2026-12-07T23:59:00
+tide_type = "neap"
+allowable_draft_m = 8.0
+datum = "synthetic test datum"
+data_status = "assumed"
+verification_status = "synthetic_test_only"
+source_tag = "synthetic"
+source_reference = "Sprint 3 Phase 3 isolated synthetic test fixture; not a tide table"
+effective_from = 2026-01-01
+effective_to = 2027-12-31

@@ -1,6 +1,30 @@
 import type { Cohort } from './analytics'
 
 export type HistoricalSource = 'postgresql' | 'research_csv'
+export type ForecastHorizon = 30 | 60
+export interface ForecastRequestParams {
+  source: HistoricalSource; horizon: ForecastHorizon; origin: string; route: string; vessel: string; commodity: string
+}
+export interface ScenarioForecast extends HistoricalScenario {
+  forecast_id: string; horizon_days: ForecastHorizon; forecast_origin: string; observation_cutoff: string; target_date: string
+  q10: number; q50: number; q90: number; raw_quantile_crossing: boolean; rate_unit: 'USD/DMT'
+}
+export interface EvaluationMetric {
+  status: 'verified' | 'unavailable'; period: string | null; calibration_method: string | null
+  segment: string | null; segment_value: string | null; horizon_days: ForecastHorizon | null
+  sample_count: number | null; q50_mape_pct: number | null; empirical_coverage_pct: number | null
+  interval_width_usd_dmt: number | null; mape_definition: string | null; scope_note: string
+}
+export interface ForecastProvenance {
+  source: HistoricalSource; mode: 'on_demand_historical_inference'; classification: 'HISTORICAL_SYNTHETIC_BENCHMARK'
+  rate_unit: 'USD/DMT'; operational_ready: false; read_at_utc: string
+  model_version: string; model_checksum: string; calibration_checksum: string; input_snapshot_checksum: string
+  stale: boolean; historical_age_days: number; warnings: string[]
+}
+export interface ForecastOverviewResponse {
+  provenance: ForecastProvenance; forecast_origin: string | null; observation_cutoff: string | null; target_date: string | null
+  forecasts: ScenarioForecast[]; evaluation: EvaluationMetric; status: 'ready' | 'empty' | 'unavailable'
+}
 export interface HistoricalFilters { start: string; end: string; route: string; vessel: string; commodity: string }
 export const allHistoricalFilters: HistoricalFilters = { start: '', end: '', route: 'all', vessel: 'all', commodity: 'all' }
 export interface HistoricalScenario { route_id: string; origin_port: string; destination_port: string; vessel_class: string; commodity: string }
@@ -108,4 +132,70 @@ export async function loadHistoricalOverview(source: HistoricalSource, filters: 
     throw new OverviewApiError('SNAPSHOT_CHANGED', 'The historical snapshot changed between requests. Refresh before reviewing these values.')
   }
   return { overview: data, options: registry, trends: series }
+}
+
+function isIsoDate(value: unknown): value is string {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value
+}
+
+function isScenarioForecast(value: unknown): value is ScenarioForecast {
+  if (!object(value) || !scenarios([value])) return false
+  const row = value as Record<string, unknown>
+  const q10 = row.q10, q50 = row.q50, q90 = row.q90
+  return typeof row.forecast_id === 'string' && row.forecast_id.length > 0 &&
+    (row.horizon_days === 30 || row.horizon_days === 60) &&
+    isIsoDate(row.forecast_origin) && isIsoDate(row.observation_cutoff) && isIsoDate(row.target_date) &&
+    Date.parse(row.forecast_origin) - Date.parse(row.observation_cutoff) === 86400000 &&
+    Date.parse(row.target_date) - Date.parse(row.forecast_origin) === Number(row.horizon_days) * 86400000 &&
+    typeof q10 === 'number' && typeof q50 === 'number' && typeof q90 === 'number' &&
+    [q10, q50, q90].every(v => Number.isFinite(v) && v > 0) && q10 <= q50 && q50 <= q90 &&
+    typeof row.raw_quantile_crossing === 'boolean' && row.rate_unit === 'USD/DMT'
+}
+
+export function isForecastPayload(value: unknown): value is ForecastOverviewResponse {
+  if (!object(value) || !object(value.provenance) || !object(value.evaluation)) return false
+  const p = value.provenance as Record<string, unknown>
+  if (!['postgresql', 'research_csv'].includes(String(p.source)) || p.mode !== 'on_demand_historical_inference' ||
+      p.classification !== 'HISTORICAL_SYNTHETIC_BENCHMARK' || p.rate_unit !== 'USD/DMT' || p.operational_ready !== false ||
+      typeof p.read_at_utc !== 'string' || !Number.isFinite(Date.parse(p.read_at_utc)) ||
+      typeof p.model_version !== 'string' || typeof p.model_checksum !== 'string' ||
+      typeof p.calibration_checksum !== 'string' || typeof p.input_snapshot_checksum !== 'string' ||
+      typeof p.stale !== 'boolean' || !count(p.historical_age_days) ||
+      !Array.isArray(p.warnings) || !p.warnings.every(w => typeof w === 'string')) return false
+  if (!['ready', 'empty', 'unavailable'].includes(String(value.status))) return false
+  if (!Array.isArray(value.forecasts) || !value.forecasts.every(isScenarioForecast)) return false
+  if (!isIsoDate(value.forecast_origin) || !isIsoDate(value.observation_cutoff) || !isIsoDate(value.target_date) ||
+    value.forecasts.some(row => row.forecast_origin !== value.forecast_origin || row.observation_cutoff !== value.observation_cutoff || row.target_date !== value.target_date)) return false
+  const ev = value.evaluation as Record<string, unknown>
+  if (!['verified', 'unavailable'].includes(String(ev.status)) || typeof ev.scope_note !== 'string') return false
+  if (ev.status === 'verified') {
+    if (typeof ev.q50_mape_pct !== 'number' || !Number.isFinite(ev.q50_mape_pct) ||
+        typeof ev.empirical_coverage_pct !== 'number' || !Number.isFinite(ev.empirical_coverage_pct) ||
+        !count(ev.sample_count) || Number(ev.sample_count) <= 0) return false
+  }
+  return true
+}
+
+export async function loadHistoricalForecast(params: ForecastRequestParams, signal: AbortSignal): Promise<ForecastOverviewResponse> {
+  const query = new URLSearchParams({ source: params.source, horizon_days: String(params.horizon) })
+  if (params.origin) query.set('origin', params.origin)
+  if (params.route !== 'all') query.set('route_id', params.route)
+  if (params.vessel !== 'all') query.set('vessel_class', params.vessel)
+  if (params.commodity !== 'all') query.set('commodity', params.commodity)
+  const payload = await read(`/api/v1/dashboard/overview/forecasts?${query}`, isForecastPayload, signal)
+  if (payload.provenance.source !== params.source) {
+    throw new OverviewApiError('SOURCE_MISMATCH', 'Forecast response returned an unexpected data source.')
+  }
+  if (!isIsoDate(payload.forecast_origin) || !isIsoDate(payload.target_date) || !isIsoDate(payload.observation_cutoff) ||
+      (params.origin && payload.forecast_origin !== params.origin) ||
+      Date.parse(payload.target_date) - Date.parse(payload.forecast_origin) !== params.horizon * 86400000 ||
+      Date.parse(payload.forecast_origin) - Date.parse(payload.observation_cutoff) !== 86400000 ||
+      payload.forecasts.some(row => row.horizon_days !== params.horizon ||
+        (params.route !== 'all' && row.route_id !== params.route) ||
+        (params.vessel !== 'all' && row.vessel_class !== params.vessel) ||
+        (params.commodity !== 'all' && row.commodity !== params.commodity))) {
+    throw new OverviewApiError('REQUEST_MISMATCH', 'Forecast response does not match the requested dates, horizon or scenario.')
+  }
+  signal.throwIfAborted()
+  return payload
 }

@@ -1,8 +1,10 @@
-﻿import { useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { allHistoricalFilters } from './overviewApi'
-import type { HistoricalFilterOptions, HistoricalFilters, HistoricalSource } from './overviewApi'
+import type { ForecastHorizon, HistoricalFilterOptions, HistoricalFilters, HistoricalSource } from './overviewApi'
 import { useHistoricalOverview } from './useHistoricalOverview'
+import { useHistoricalForecast } from './useHistoricalForecast'
+import { ForecastSnapshot } from './ForecastSnapshot'
 import { RollingResearchOverview } from './RollingResearchOverview'
 import type { OverviewSource } from './researchApi'
 import './executive-overview.css'
@@ -39,7 +41,21 @@ function HistoricalOverview({ source, onSourceChange }: { source: HistoricalSour
   const [applied, setApplied] = useState<HistoricalFilters>(allHistoricalFilters)
   const [refresh, setRefresh] = useState(0)
   const [inspected, setInspected] = useState(false)
+  const [fcHorizonDraft, setFcHorizonDraft] = useState<ForecastHorizon>(30)
+  const [fcOriginDraft, setFcOriginDraft] = useState('')
+  const [fcParams, setFcParams] = useState<{ horizon: ForecastHorizon; origin: string }>({ horizon: 30, origin: '' })
+  const [fcRefresh, setFcRefresh] = useState(0)
+  const [selectedForecastId, setSelectedForecastId] = useState('')
   const state = useHistoricalOverview(source, applied, refresh)
+  const fcState = useHistoricalForecast(
+    { source, horizon: fcParams.horizon, origin: fcParams.origin, route: applied.route, vessel: applied.vessel, commodity: applied.commodity },
+    fcRefresh + refresh,
+    true,
+  )
+  const activeForecast = useMemo(() => {
+    const rows = fcState.data?.forecasts ?? []
+    return rows.find(r => r.forecast_id === selectedForecastId) ?? rows[0] ?? null
+  }, [fcState.data, selectedForecastId])
   const registry = state.options
   const overview = state.data?.overview
   const kpis = overview?.kpis
@@ -85,9 +101,20 @@ function HistoricalOverview({ source, onSourceChange }: { source: HistoricalSour
     {state.status !== 'ready' && <section className="eo-state" role={state.status === 'error' ? 'alert' : 'status'} aria-busy={state.status === 'loading'}><span className="eo-state-icon" aria-hidden="true">{state.status === 'error' ? '!' : '◷'}</span><h2>{state.status === 'loading' ? 'Loading validated history' : state.status === 'empty' ? 'No observations in this date range' : 'Historical source unavailable'}</h2><p>{state.status === 'loading' ? 'Reading and validating the selected source. Previous results are hidden until this request completes.' : state.status === 'empty' ? 'The scenario is supported, but the requested dates contain no records. Reset filters or choose dates within the archive.' : state.error?.message}</p>{state.error && <small>{state.error.code}</small>}<div className="eo-state-actions">{state.status === 'error' && <button className="fiq-button" onClick={() => setRefresh(value => value + 1)}>Retry source</button>}{source === 'postgresql' && state.status === 'error' && <button className="fiq-button primary" onClick={() => chooseSource('research_csv')}>Use validated CSV fallback</button>}{state.status === 'empty' && <button className="fiq-button" onClick={reset}>Reset filters</button>}</div></section>}
     <div className="eo-main-grid">
       {ready && <Panel title="Historical freight trend" subtitle="Selected synthetic observations · USD/DMT" className="eo-trend" action={<span className="eo-chip">{source === 'research_csv' ? 'VALIDATED CSV' : 'POSTGRESQL'}</span>}>
-        <TrendAnalytics days={trend} source={source} scenarios={overview?.selected_scenarios ?? []} stale={!!provenance?.stale} />
+        <TrendAnalytics days={trend} source={source} scenarios={overview?.selected_scenarios ?? []} stale={!!provenance?.stale} forecast={activeForecast} />
       </Panel>}
-      <Panel title="Forecast snapshot" subtitle="Q10 / Q50 / Q90 · USD/DMT"><Unavailable>Forecast inference is not integrated. Historical source coverage does not establish forecast accuracy or operational admission.</Unavailable></Panel>
+      <ForecastSnapshot
+        state={fcState}
+        horizon={fcHorizonDraft}
+        origin={fcOriginDraft}
+        selectedForecast={activeForecast}
+        onHorizonChange={setFcHorizonDraft}
+        onOriginChange={setFcOriginDraft}
+        onSelectForecastId={setSelectedForecastId}
+        onSubmit={() => setFcParams({ horizon: fcHorizonDraft, origin: fcOriginDraft })}
+        onReset={() => { setFcHorizonDraft(30); setFcOriginDraft(''); setFcParams({ horizon: 30, origin: '' }); setFcRefresh(v => v + 1) }}
+        onRetry={() => setFcRefresh(v => v + 1)}
+      />
       <Panel title="Baseline vs. optimized cost" subtitle="Estimated savings"><Unavailable>No optimization run or validated commercial baseline is connected. No savings estimate is presented.</Unavailable></Panel>
       <Panel title="Recommended vessel & route" subtitle="Decision service not integrated"><Unavailable>No solver has been executed. Verify vessel feasibility, draft, tide, berth acceptance and tariffs before any operational decision.</Unavailable><a className="eo-text-link" href="#/vessel-optimization">Open Dashboard 3 What-If workspace ↗</a></Panel>
     </div>

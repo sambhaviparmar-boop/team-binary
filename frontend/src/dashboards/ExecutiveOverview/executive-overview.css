@@ -58,3 +58,5 @@
 .eo-indicators { background:#eef7f7; color:#24595b; border-color:#c4dddf; }
 .eo-research-details table { border-collapse:collapse; font-size:11px; }
 .eo-research-details :is(td,th,caption) { text-align:left; padding:6px; }
+
+.eo-analytics-tools input[type="date"] { padding:4px 6px; background:white; border:1px solid #b7c5d0; border-radius:4px; }

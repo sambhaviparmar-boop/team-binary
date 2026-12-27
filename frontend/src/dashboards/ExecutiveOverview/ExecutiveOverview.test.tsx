@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { act, cleanup, render, screen, waitFor } from '@testing-library/react'
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import ExecutiveOverview from './ExecutiveOverview'
 
@@ -27,6 +27,15 @@ function installApi({ failDatabase = false, invalidResponse = false, changedRevi
     let body: unknown
     if (url.pathname.endsWith('/filters')) {
       body = { provenance: meta, scenarios, routes: scenarios.map(({ route_id, origin_port, destination_port }) => ({ route_id, origin_port, destination_port })), vessel_classes: ['Handymax', 'Panamax'], commodities: ['thermal_coal'] }
+    } else if (url.pathname.endsWith('/forecasts')) {
+      const horizon = Number(url.searchParams.get('horizon_days') ?? '30')
+      body = {
+        provenance: { ...meta, mode: 'on_demand_historical_inference', model_version: 'freightiq-capesize-frozen-30-60-v1', model_checksum: 'm'.repeat(64), calibration_checksum: 'c'.repeat(64), input_snapshot_checksum: 'i'.repeat(64) },
+        forecast_origin: '2026-01-01', observation_cutoff: '2025-12-31', target_date: horizon === 60 ? '2026-03-02' : '2026-01-31',
+        forecasts: empty ? [] : [{ ...scenarios[0], forecast_id: 'fc-1', horizon_days: horizon, forecast_origin: '2026-01-01', observation_cutoff: '2025-12-31', target_date: horizon === 60 ? '2026-03-02' : '2026-01-31', q10: 14.5, q50: 17.25, q90: 25.5, raw_quantile_crossing: false, rate_unit: 'USD/DMT' }],
+        evaluation: { status: 'verified', period: '2025_previously_inspected_test', calibration_method: 'vessel_horizon', segment: 'all', segment_value: 'all', horizon_days: horizon, sample_count: 4020, q50_mape_pct: 5.58, empirical_coverage_pct: 90.05, interval_width_usd_dmt: 8.97, mape_definition: 'Q50 MAPE', scope_note: '2025 retrospective synthetic holdout pooled across all 12 scenarios.' },
+        status: empty ? 'empty' : 'ready',
+      }
     } else if (url.pathname.endsWith('/trends')) {
       body = { provenance: { ...meta, dataset_revision: changedRevision ? 'b'.repeat(64) : meta.dataset_revision }, aggregation: 'arithmetic_mean_of_observations', status: empty ? 'empty' : 'ready', cohorts: empty ? [] : [{ ...scenarios[0], cargo_tonnes: 45000, start: '2025-01-01', end: '2025-02-01', observation_count: filtered ? 2 : 4, average_rate: filtered ? 15 : 25, minimum: 10, maximum: 30, dates_key: 'd'.repeat(64) }], points: empty ? [] : [{ date: '2025-01-01', average_freight_rate: filtered ? 15 : 25, observation_count: filtered ? 2 : 4 }] }
     } else {
@@ -55,7 +64,7 @@ describe('Executive Overview historical API interactions', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Use validated CSV fallback' }))
     expect(await screen.findByText('$25.00')).toBeTruthy()
     expect(screen.getByText('Historical archive · not a live feed')).toBeTruthy()
-    expect(screen.getAllByText('Not Available').length).toBe(3)
+    expect(screen.getAllByText('Not Available').length).toBe(2)
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('source=research_csv'))).toBe(true)
     expect(screen.queryByText('$170,000')).toBeNull()
   })
@@ -77,9 +86,10 @@ describe('Executive Overview historical API interactions', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
     expect(await screen.findByText('$15.00')).toBeTruthy()
     expect(await screen.findByRole('img', { name: 'Historical chart: 1 points, first mean 15' })).toBeTruthy()
-    const last = new URL(String(fetchMock.mock.calls.at(-1)?.[0]), 'http://localhost')
+    const lastOverview = [...fetchMock.mock.calls].reverse().find(([url]) => String(url).includes('/overview?'))
+    const last = new URL(String(lastOverview?.[0]), 'http://localhost')
     expect(Object.fromEntries(last.searchParams)).toMatchObject({ route_id: 'HLD', vessel_class: 'Handymax', commodity: 'thermal_coal', start_date: '2025-01-01', end_date: '2025-01-02' })
-    await userEvent.click(screen.getByRole('button', { name: 'Reset' }))
+    await userEvent.click(within(screen.getByRole('form', { name: 'Dashboard filters' })).getByRole('button', { name: 'Reset' }))
     expect(await screen.findByText('$25.00')).toBeTruthy()
   })
 
@@ -92,7 +102,7 @@ describe('Executive Overview historical API interactions', () => {
     fireEvent.change(screen.getByLabelText('To (optional)'), { target: { value: '2025-01-01' } })
     expect(screen.getByText('From must be on or before To.')).toBeTruthy()
     expect((screen.getByRole('button', { name: 'Apply filters' }) as HTMLButtonElement).disabled).toBe(true)
-    expect(fetchMock.mock.calls.length).toBe(3)
+    expect(fetchMock.mock.calls.length).toBe(4)
     fireEvent.change(screen.getByLabelText('To (optional)'), { target: { value: '2030-01-31' } })
     await userEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
     expect(await screen.findByRole('heading', { name: 'No observations in this date range' })).toBeTruthy()
@@ -114,20 +124,20 @@ describe('Executive Overview historical API interactions', () => {
     const fetchMock = installApi()
     render(<ExecutiveOverview />)
     await screen.findByText('$25.00')
-    let rejectRequest: (error: Error) => void = () => {}
-    fetchMock.mockImplementation(() => new Promise((_resolve, reject) => { rejectRequest = reject }))
+    const rejectors: ((error: Error) => void)[] = []
+    fetchMock.mockImplementation(() => new Promise((_resolve, reject) => { rejectors.push(reject) }))
     await userEvent.click(screen.getByRole('button', { name: 'Refresh source' }))
     expect(screen.getByRole('heading', { name: 'Loading validated history' })).toBeTruthy()
     expect(screen.queryByText('$25.00')).toBeNull()
-    rejectRequest(new Error('network'))
-    await waitFor(() => expect(screen.getByText('NETWORK_ERROR')).toBeTruthy())
+    rejectors.forEach(reject => reject(new Error('network')))
+    await waitFor(() => expect(screen.getAllByText('NETWORK_ERROR').length).toBeGreaterThanOrEqual(1))
     expect(screen.getByRole('button', { name: 'Retry source' })).toBeTruthy()
   })
 
   it('ignores a superseded response after the user changes data source', async () => {
     const fetchMock = installApi()
     const resolveOld: ((response: Response) => void)[] = []
-    for (let index = 0; index < 3; index++) {
+    for (let index = 0; index < 4; index++) {
       fetchMock.mockImplementationOnce(() => new Promise<Response>(resolve => { resolveOld.push(resolve) }))
     }
     render(<ExecutiveOverview />)

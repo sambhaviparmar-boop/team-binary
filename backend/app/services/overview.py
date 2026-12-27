@@ -1,10 +1,12 @@
 """Historical descriptive statistics only. No model imports or inference."""
 
+import hashlib
+
 from datetime import date, datetime, timezone
 
 from backend.app.database.freight_repository import FreightDataError, FreightRepository, FreightSnapshot
 from backend.app.schemas.overview import (
-    FilterOptionsResponse, HistoricalKpis, OverviewQuery, OverviewResponse,
+    Cohort, FilterOptionsResponse, HistoricalKpis, OverviewQuery, OverviewResponse,
     Provenance, Scenario, TrendPoint, TrendsResponse,
 )
 
@@ -97,8 +99,42 @@ class OverviewService:
     def trends(self, query: OverviewQuery) -> TrendsResponse:
         snapshot, selected = self._prepare(query)
         selected = selected.copy()
-        selected["bucket"] = selected.assessment_date.dt.to_period("M").dt.start_time if query.granularity == "month" else selected.assessment_date
-        points = [TrendPoint(date=bucket.date(), average_freight_rate=float(group[RATE].mean()), observation_count=len(group))
-                  for bucket, group in selected.groupby("bucket", sort=True)]
+        frequency = {"day": "D", "week": "W-SUN", "month": "M"}[query.granularity]
+        selected["bucket"] = selected.assessment_date.dt.to_period(frequency).dt.start_time
+        buckets = selected.groupby("bucket", sort=True)
+        summary = buckets[RATE].agg(["mean", "size"])
+        # Source proxies repeat across scenarios. Reject conflicting values on the
+        # same date rather than silently picking an arbitrary row, then give each
+        # observed day one vote.
+        for field in ("bdi", "bpi"):
+            column = f"{field}_proxy_value"
+            if column in selected:
+                conflicts = selected.groupby("assessment_date")[column].nunique(dropna=False)
+                if (conflicts > 1).any():
+                    raise FreightDataError(
+                        "DATA_VALIDATION_FAILED",
+                        f"Conflicting {field.upper()} proxy values found for the same observation date.",
+                        502,
+                    )
+        daily = selected.drop_duplicates("assessment_date").groupby("bucket")
+        for field in ("bdi", "bpi"):
+            column = f"{field}_proxy_value"
+            summary[field] = daily[column].mean() if column in selected else None
+        points = [TrendPoint(date=row.Index.date(), average_freight_rate=row.mean,
+                             observation_count=row.size, bdi_proxy=row.bdi, bpi_proxy=row.bpi)
+                  for row in summary.itertuples()]
+        cohorts = []
+        if "cargo_tonnes" not in selected:
+            selected["cargo_tonnes"] = None
+        for _, group in selected.groupby([*KEY, "cargo_tonnes"], dropna=False, sort=True):
+            row = group.iloc[0]
+            dates = group.assessment_date.sort_values()
+            cohorts.append(Cohort(
+                **{key: row[key] for key in [*KEY, "origin_port", "destination_port"]},
+                cargo_tonnes=row.cargo_tonnes, start=dates.min().date(), end=dates.max().date(),
+                dates_key=hashlib.sha256(dates.to_numpy(dtype="datetime64[D]").astype("<i8").tobytes()).hexdigest(),
+                observation_count=len(group), average_rate=group[RATE].mean(),
+                minimum=group[RATE].min(), maximum=group[RATE].max(),
+            ))
         return TrendsResponse(provenance=self.provenance(snapshot), filters=query, points=points,
-                              status="ready" if points else "empty")
+                              cohorts=cohorts, status="ready" if points else "empty")

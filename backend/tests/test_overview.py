@@ -190,3 +190,55 @@ def test_real_validated_csv_api_matches_independent_decimal_source_aggregation()
         jan = [row for row in rows if row["assessment_date"].startswith("2021-01")]
         jan_mean = sum(Decimal(row["freight_rate_usd_per_tonne"]) for row in jan) / len(jan)
         assert Decimal(str(trend["points"][0]["average_freight_rate"])) == pytest.approx(jan_mean, abs=Decimal("1e-10"))
+
+
+def test_week_starts_monday_and_uses_available_observations(service):
+    result = service.trends(OverviewQuery(granularity="week"))
+    assert [(p.date.isoformat(), p.observation_count, p.average_freight_rate) for p in result.points] == [
+        ("2024-12-30", 3, 20), ("2025-01-27", 1, 40)]
+    assert all(p.bdi_proxy is None and p.bpi_proxy is None for p in result.points)
+
+
+def test_cohort_coverage_and_missing_parcel_do_not_imply_a_match(service):
+    cohorts = service.trends(OverviewQuery()).cohorts
+    assert len(cohorts) == 2
+    assert cohorts[0].dates_key != cohorts[1].dates_key
+    assert [(c.observation_count, c.average_rate, c.minimum, c.maximum, c.cargo_tonnes) for c in cohorts] == [
+        (2, 15, 10, 20, None), (2, 35, 30, 40, None)]
+
+
+def test_repository_handles_valid_missing_and_malformed_cargo_payloads(monkeypatch, records):
+    frame = records.copy()
+    frame["raw_payload"] = [
+        '{"cargo_quantity_tonnes": 50000}',
+        'not-json',
+        '{}',
+        '{"cargo_quantity_tonnes": -5}',
+    ]
+    monkeypatch.setattr(repository_module, "load_research_observations", lambda: frame)
+    loaded = FreightRepository().load("research_csv").frame
+    assert loaded.loc[0, "cargo_tonnes"] == 50000.0
+    assert pd.isna(loaded.loc[1, "cargo_tonnes"])
+    assert pd.isna(loaded.loc[2, "cargo_tonnes"])
+    assert pd.isna(loaded.loc[3, "cargo_tonnes"])
+
+
+def test_bdi_bpi_daily_deduplication_and_conflict_rejection(records):
+    class ProxyRepository:
+        def __init__(self, df):
+            self.df = df
+        def load(self, source):
+            return FreightSnapshot(self.df.copy(), source, datetime.now(timezone.utc), "b" * 64)
+
+    ok_frame = records.copy()
+    ok_frame["bdi_proxy_value"] = [100.0, 200.0, 200.0, 300.0]
+    ok_frame["bpi_proxy_value"] = [50.0, 80.0, 80.0, 120.0]
+    ok = OverviewService(ProxyRepository(ok_frame)).trends(OverviewQuery(granularity="month"))
+    assert ok.points[0].bdi_proxy == pytest.approx(150.0)
+    assert ok.points[0].bpi_proxy == pytest.approx(65.0)
+
+    bad_frame = ok_frame.copy()
+    bad_frame.loc[2, "bdi_proxy_value"] = 999.0
+    with pytest.raises(FreightDataError, match="Conflicting BDI proxy values") as error:
+        OverviewService(ProxyRepository(bad_frame)).trends(OverviewQuery(granularity="month"))
+    assert error.value.status_code == 502

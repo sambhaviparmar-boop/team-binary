@@ -4,6 +4,9 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  build: { rolldownOptions: { output: {
+    codeSplitting: { groups: [{ name: 'plotly-basic', test: /plotly\.js-basic-dist-min/ }] },
+  } } },
   server: {
     proxy: { '/api': { target: 'http://127.0.0.1:8000', changeOrigin: true } },
   },

@@ -14,7 +14,7 @@ class OverviewQuery(BaseModel):
     route_id: str | None = Field(default=None, min_length=1, max_length=80)
     vessel_class: str | None = Field(default=None, min_length=1, max_length=40)
     commodity: str | None = Field(default=None, min_length=1, max_length=40)
-    granularity: Literal["day", "month"] = "month"
+    granularity: Literal["day", "week", "month"] = "month"
 
     @model_validator(mode="after")
     def ordered_dates(self):
@@ -80,12 +80,26 @@ class FilterOptionsResponse(BaseModel):
 
 
 class TrendPoint(BaseModel):
+    bdi_proxy: float | None = None
+    bpi_proxy: float | None = None
     date: date
     average_freight_rate: float
     observation_count: int
 
 
+class Cohort(Scenario):
+    cargo_tonnes: float | None
+    start: date
+    end: date
+    observation_count: int
+    average_rate: float
+    minimum: float
+    maximum: float
+    dates_key: str
+
+
 class TrendsResponse(BaseModel):
+    cohorts: list[Cohort] = Field(default_factory=list)
     provenance: Provenance
     filters: OverviewQuery
     aggregation: Literal["arithmetic_mean_of_observations"] = "arithmetic_mean_of_observations"

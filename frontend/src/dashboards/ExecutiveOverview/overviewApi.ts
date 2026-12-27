@@ -1,3 +1,5 @@
+import type { Cohort } from './analytics'
+
 export type HistoricalSource = 'postgresql' | 'research_csv'
 export interface HistoricalFilters { start: string; end: string; route: string; vessel: string; commodity: string }
 export const allHistoricalFilters: HistoricalFilters = { start: '', end: '', route: 'all', vessel: 'all', commodity: 'all' }
@@ -25,7 +27,8 @@ export interface HistoricalFilterOptions {
   vessel_classes: string[]; commodities: string[];
 }
 export interface HistoricalTrends {
-  provenance: HistoricalProvenance; points: { date: string; average_freight_rate: number; observation_count: number }[];
+  cohorts: Cohort[];
+  provenance: HistoricalProvenance; points: { date: string; average_freight_rate: number; observation_count: number; bdi_proxy?: number | null; bpi_proxy?: number | null }[];
   aggregation: 'arithmetic_mean_of_observations'; status: 'ready' | 'empty';
 }
 export interface HistoricalBundle { overview: OverviewPayload; options: HistoricalFilterOptions; trends: HistoricalTrends }
@@ -36,7 +39,7 @@ export class OverviewApiError extends Error {
 }
 
 export function buildOverviewQuery(source: HistoricalSource, filters: HistoricalFilters) {
-  const query = new URLSearchParams({ source, granularity: 'month' })
+  const query = new URLSearchParams({ source, granularity: 'day' })
   if (filters.start) query.set('start_date', filters.start)
   if (filters.end) query.set('end_date', filters.end)
   if (filters.route !== 'all') query.set('route_id', filters.route)
@@ -74,7 +77,12 @@ function options(value: unknown): value is HistoricalFilterOptions {
 }
 function trends(value: unknown): value is HistoricalTrends {
   return object(value) && provenance(value.provenance) && value.aggregation === 'arithmetic_mean_of_observations' && ['ready', 'empty'].includes(String(value.status)) &&
-    Array.isArray(value.points) && value.points.every(row => object(row) && typeof row.date === 'string' && typeof row.average_freight_rate === 'number' && Number.isFinite(row.average_freight_rate) && row.average_freight_rate > 0 && count(row.observation_count))
+    Array.isArray(value.cohorts) && scenarios(value.cohorts) && value.cohorts.every(item => {
+      const row = item as unknown as Record<string, unknown>
+      return [row.minimum, row.maximum, row.average_rate].every(v => typeof v === 'number' && Number.isFinite(v) && v > 0) &&
+        (row.cargo_tonnes === null || (typeof row.cargo_tonnes === 'number' && Number.isFinite(row.cargo_tonnes) && row.cargo_tonnes > 0)) &&
+        typeof row.start === 'string' && typeof row.end === 'string' && typeof row.dates_key === 'string' && count(row.observation_count)
+    }) && Array.isArray(value.points) && value.points.every(row => object(row) && typeof row.date === 'string' && typeof row.average_freight_rate === 'number' && Number.isFinite(row.average_freight_rate) && row.average_freight_rate > 0 && [row.bdi_proxy, row.bpi_proxy].every(v => v == null || (typeof v === "number" && Number.isFinite(v) && v > 0)) && count(row.observation_count) && Number(row.observation_count) > 0)
 }
 async function read<T>(url: string, valid: (value: unknown) => value is T, signal: AbortSignal): Promise<T> {
   const response = await fetch(url, { signal, cache: 'no-store' })

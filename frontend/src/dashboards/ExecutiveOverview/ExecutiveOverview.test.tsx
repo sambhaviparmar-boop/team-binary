@@ -28,7 +28,7 @@ function installApi({ failDatabase = false, invalidResponse = false, changedRevi
     if (url.pathname.endsWith('/filters')) {
       body = { provenance: meta, scenarios, routes: scenarios.map(({ route_id, origin_port, destination_port }) => ({ route_id, origin_port, destination_port })), vessel_classes: ['Handymax', 'Panamax'], commodities: ['thermal_coal'] }
     } else if (url.pathname.endsWith('/trends')) {
-      body = { provenance: { ...meta, dataset_revision: changedRevision ? 'b'.repeat(64) : meta.dataset_revision }, aggregation: 'arithmetic_mean_of_observations', status: empty ? 'empty' : 'ready', points: empty ? [] : [{ date: '2025-01-01', average_freight_rate: filtered ? 15 : 25, observation_count: filtered ? 2 : 4 }] }
+      body = { provenance: { ...meta, dataset_revision: changedRevision ? 'b'.repeat(64) : meta.dataset_revision }, aggregation: 'arithmetic_mean_of_observations', status: empty ? 'empty' : 'ready', cohorts: empty ? [] : [{ ...scenarios[0], cargo_tonnes: 45000, start: '2025-01-01', end: '2025-02-01', observation_count: filtered ? 2 : 4, average_rate: filtered ? 15 : 25, minimum: 10, maximum: 30, dates_key: 'd'.repeat(64) }], points: empty ? [] : [{ date: '2025-01-01', average_freight_rate: filtered ? 15 : 25, observation_count: filtered ? 2 : 4 }] }
     } else {
       body = { provenance: meta, forecasting_status: 'not_integrated', optimization_status: 'not_integrated', status: empty ? 'empty' : 'ready', selected_scenarios: empty ? [] : filtered ? scenarios.slice(0, 1) : scenarios, kpis: {
         average_freight_rate: empty ? null : filtered ? 15 : 25,
@@ -137,5 +137,28 @@ describe('Executive Overview historical API interactions', () => {
     await act(async () => { resolveOld.forEach(resolve => resolve(new Response(JSON.stringify({ bad: 'old snapshot' })))) })
     expect(screen.getByText('$25.00')).toBeTruthy()
     expect(screen.queryByText('INVALID_RESPONSE')).toBeNull()
+  })
+
+  it.each([
+    ['missing cohorts', (body: Record<string, unknown>) => { delete body.cohorts }],
+    ['malformed cohorts', (body: Record<string, unknown>) => { body.cohorts = 'not-an-array' }],
+    ['invalid cargo_tonnes', (body: Record<string, unknown>) => {
+      body.cohorts = [{ ...scenarios[0], cargo_tonnes: -10, start: '2025-01-01', end: '2025-02-01', observation_count: 4, average_rate: 25, minimum: 10, maximum: 30, dates_key: 'd'.repeat(64) }]
+    }],
+  ])('rejects %s with INVALID_RESPONSE instead of showing an empty comparison table', async (_label, mutate) => {
+    const fetchMock = installApi()
+    const base = fetchMock.getMockImplementation()!
+    fetchMock.mockImplementation(async (input: RequestInfo | URL) => {
+      const response = await base(input)
+      if (String(input).includes('/trends')) {
+        const body = await response.json() as Record<string, unknown>
+        mutate(body)
+        return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } })
+      }
+      return response
+    })
+    render(<ExecutiveOverview />)
+    await waitFor(() => expect(screen.getByText('INVALID_RESPONSE')).toBeTruthy())
+    expect(screen.queryByText(/No comparable cohorts/)).toBeNull()
   })
 })

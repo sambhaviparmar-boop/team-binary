@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { allResearchFilters, loadResearch } from './researchApi'
 import type { OverviewSource, ResearchFilters, ResearchPayload, ResearchScenario } from './researchApi'
 
-const ResearchChart = lazy(() => import('./ResearchChart').then(module => ({ default: module.ResearchChart })))
+import { TrendAnalytics } from './TrendAnalytics'
 const format = (value: number | undefined) => value === undefined ? '—' : value.toLocaleString('en-US')
 const label = (value: string) => value.replaceAll('_', ' ')
 function Panel({ title, children, subtitle }: { title: string; subtitle: string; children: ReactNode }) {
@@ -40,7 +40,7 @@ export function RollingResearchOverview({ onSourceChange }: { onSourceChange: (s
   const vessels = [...new Set(matchingRoute.map(row => row.vessel_class))].sort()
   const commodities = [...new Set(matchingRoute.filter(row => draft.vessel === 'all' || row.vessel_class === draft.vessel).map(row => row.commodity))].sort()
   const forecast = data?.forecasts.find(row => row.forecast_id === forecastId) ?? data?.forecasts[0]
-  const trend = useMemo(() => data?.trend.map(row => ({ date: row.date, rate: row.average_rate })) ?? [], [data])
+  const trend = useMemo(() => data?.trend.map(row => ({ date: row.date, rate: row.average_rate, count: row.observation_count })) ?? [], [data])
   const invalidCutoff = !!draft.cutoff && (!Number.isFinite(Date.parse(draft.cutoff + 'Z')) || Date.parse(draft.cutoff + 'Z') > Date.now())
   function update(key: keyof ResearchFilters, value: string) { setDraft(previous => ({ ...previous, [key]: value, ...(key === 'route' ? { vessel: 'all', commodity: 'all' } : key === 'vessel' ? { commodity: 'all' } : {}) })) }
   function reset() { setDraft(allResearchFilters); setFilters(allResearchFilters); setRefresh(value => value + 1) }
@@ -66,7 +66,7 @@ export function RollingResearchOverview({ onSourceChange }: { onSourceChange: (s
     </section>
     {data && <section className="eo-coverage" aria-label="Research coverage"><div><span>Latest selected observation</span><strong>{data.latest_observation_date ?? 'Not Available'}</strong></div><div><span>Supported vessels</span><strong>{[...new Set(data.selected_scenarios.map(row => row.vessel_class))].join(' · ') || 'None'}</strong></div><div><span>Supported commodities</span><strong>{[...new Set(data.selected_scenarios.map(row => label(row.commodity)))].join(' · ') || 'None'}</strong></div></section>}
     <div className="eo-main-grid">
-      <Panel title="Recent research freight trend" subtitle="Daily mean of selected synthetic observations · USD/DMT">{trend.length ? <><Suspense fallback={<p role="status">Loading research chart…</p>}><ResearchChart trend={trend} single={data?.selected_scenarios.length === 1} research /></Suspense><details className="eo-research-details"><summary>View accessible daily data</summary><table><caption>Research daily mean, USD/DMT</caption><thead><tr><th scope="col">Date</th><th scope="col">Rate</th><th scope="col">Records</th></tr></thead><tbody>{data?.trend.map(row => <tr key={row.date}><th scope="row">{row.date}</th><td>{row.average_rate.toFixed(6)}</td><td>{row.observation_count}</td></tr>)}</tbody></table></details></> : <div className="eo-inline-empty"><strong>Not Available</strong><small>No eligible trend values.</small></div>}</Panel>
+      <Panel title="Recent research freight trend" subtitle="Daily mean of selected synthetic observations · USD/DMT">{trend.length ? <TrendAnalytics days={trend} source="rolling_research" scenarios={data?.selected_scenarios ?? []} cutoff={data?.decision_cutoff} stale={!!data?.stale} /> : <div className="eo-inline-empty"><strong>Not Available</strong><small>No eligible trend values.</small></div>}</Panel>
       <Panel title="Published forecast snapshot" subtitle="Q10 / Q50 / Q90 · calibrated published quantiles, not observed outcomes">
         {forecast ? <><label className="eo-research-scenario">Published scenario<select value={forecast.forecast_id} onChange={event => setForecastId(event.target.value)}>{data?.forecasts.map(row => <option key={row.forecast_id} value={row.forecast_id}>{row.route_id} · {row.vessel_class} · {label(row.commodity)}</option>)}</select></label>
           <p className="eo-research-archive"><strong>{forecast.current_planning_eligible ? 'Eligible research publication' : 'Archived snapshot — not current planning guidance'}</strong></p>

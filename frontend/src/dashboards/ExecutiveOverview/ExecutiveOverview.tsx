@@ -1,3 +1,5 @@
+import { EvidenceSession, CompletionActivity, EvidenceSummary, SessionActivity } from './EvidenceSummary'
+import { ReportActions } from './ReportActions'
 import { OptimizationPanel } from './OptimizationPanel'
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -31,7 +33,7 @@ function matchingOptions(registry: HistoricalFilterOptions | null, filters: Hist
 
 export default function ExecutiveOverview() {
   const [source, setSource] = useState<OverviewSource>(initialSource)
-  return source === 'rolling_research' ? <RollingResearchOverview onSourceChange={setSource} /> : <HistoricalOverview source={source} onSourceChange={setSource} />
+  return <EvidenceSession>{source === 'rolling_research' ? <RollingResearchOverview onSourceChange={setSource} /> : <HistoricalOverview source={source} onSourceChange={setSource} />}</EvidenceSession>
 }
 
 function HistoricalOverview({ source, onSourceChange }: { source: HistoricalSource; onSourceChange: (source: OverviewSource) => void }) {
@@ -70,10 +72,13 @@ function HistoricalOverview({ source, onSourceChange }: { source: HistoricalSour
   }
   const sourceName = source === 'postgresql' ? 'PostgreSQL · read only' : 'Validated research CSV · explicit fallback'
   return <div className="eo-page">
+    <CompletionActivity evidenceLabel="Response read time" response={overview} ready={!!overview && (state.status==='ready'||state.status==='empty')} action="Historical source read" source={source} status={state.status==='empty'?'Completed; empty selection':'Completed; validated'} evidenceAt={provenance?.read_at_utc} />
     <header className="eo-heading">
       <div><p className="fiq-eyebrow">FREIGHT INTELLIGENCE / DASHBOARD 01</p><h1>Executive Overview</h1><p className="eo-description">Historical freight intelligence, with its evidence in view.</p></div>
       <div className="eo-heading-actions"><div className="eo-asof">Source read at<time dateTime={provenance?.read_at_utc}>{provenance ? new Date(provenance.read_at_utc).toLocaleString('en-GB', { timeZone: 'UTC' }) + ' UTC' : 'Not available'}</time></div><a className="fiq-button primary" href="#/vessel-optimization">Explore What-If ↗</a></div>
     </header>
+    <ReportActions kind="executive" disabled={!ready || JSON.stringify(draft)!==JSON.stringify(applied) || fcHorizonDraft!==fcParams.horizon || fcOriginDraft!==fcParams.origin} />
+    <p className="eo-print-context">Applied historical filters: {JSON.stringify(applied)} · Source: {source} · Synthetic research only</p>
     <aside className="eo-research" aria-label="Research provenance"><span className="eo-research-symbol" aria-hidden="true">i</span><div><strong>Synthetic historical benchmark</strong><p>Actual stored research observations, not observed market freight. {source === 'research_csv' ? 'Explicit validated CSV fallback; the local database is unverified.' : 'PostgreSQL is queried read only; no automatic CSV substitution.'} No commercial savings or operational approval.</p></div><span className="eo-source-label">HISTORICAL_SYNTHETIC_BENCHMARK</span></aside>
     <div className="eo-view-controls"><span>Source: <strong>{sourceName}</strong> · USD/DMT</span><div><label>Data source<select name="historical-source" value={source} onChange={event => chooseSource(event.target.value as OverviewSource)}><option value="postgresql">Historical Database</option><option value="research_csv">Historical Research CSV</option><option value="rolling_research">Latest Research Data</option></select></label><button className="fiq-button" onClick={() => setRefresh(value => value + 1)}>Refresh source</button></div></div>
     <form className="eo-filterbar" aria-label="Dashboard filters" onSubmit={event => { event.preventDefault(); if (!invalidDates) setApplied({ ...draft }) }}>
@@ -102,6 +107,7 @@ function HistoricalOverview({ source, onSourceChange }: { source: HistoricalSour
         <TrendAnalytics days={trend} source={source} scenarios={overview?.selected_scenarios ?? []} stale={!!provenance?.stale} forecast={activeForecast} />
       </Panel>}
       <ForecastSnapshot
+        exportDisabled={JSON.stringify(draft)!==JSON.stringify(applied) || fcHorizonDraft!==fcParams.horizon || fcOriginDraft!==fcParams.origin}
         state={fcState}
         horizon={fcHorizonDraft}
         origin={fcOriginDraft}
@@ -121,8 +127,8 @@ function HistoricalOverview({ source, onSourceChange }: { source: HistoricalSour
     }} />}
     {ready && <Panel title="Port overview & operational constraints" subtitle="Ports from selected historical records · current operational limits unavailable" className="eo-port-panel" action={<span className="eo-status amber">Verification required</span>}><div className="eo-table-wrap"><table className="eo-port-table"><caption className="eo-sr-only">Selected historical lanes and operational evidence limits</caption><thead><tr><th scope="col">Destination port</th><th scope="col">Historical lane</th><th scope="col">Operational constraints</th><th scope="col">Readiness</th></tr></thead><tbody>{selectedRoutes.map(route => <tr key={route.route_id}><th scope="row">⚓ {route.destination_port}</th><td>{route.origin_port} → {route.destination_port}<small>{route.route_id}</small></td><td>Draft, tide, berth window and terminal acceptance<small>Independent verification required; no live limits supplied</small></td><td><span className="eo-status amber">Not approved</span></td></tr>)}</tbody></table></div></Panel>}
     <div className="eo-bottom-grid">
-      <Panel title="Alerts & attention" subtitle="Source and evidence status"><ul className="eo-alert-list">{(provenance?.warnings ?? ['No validated historical response is available. No cached or substitute values are displayed.']).map(message => <li key={message}><span className="eo-alert-icon amber" aria-hidden="true">!</span><div><strong>Research limitation</strong><p>{message}</p></div></li>)}</ul></Panel>
-      <Panel title="Recent activity" subtitle="Current read request only · not a persisted audit log"><ol className="eo-activity"><li><span className="eo-activity-dot" /><div><strong>{provenance ? 'Historical source validated' : 'Historical request pending or unavailable'}</strong><p>{sourceName}</p>{provenance && <time dateTime={provenance.read_at_utc}>{provenance.read_at_utc}</time>}</div></li><li><span className="eo-activity-dot" /><div><strong>Research execution controls</strong><p>Forecast inference and optimization use their explicit controls. Results carry their own provenance.</p></div></li></ol></Panel>
+      <EvidenceSummary source={source} status={state.status} stale={provenance?.stale} warnings={provenance?.warnings??[]} />
+      <SessionActivity />
     </div>
     <section className="eo-provenance"><button className="eo-text-link" onClick={() => setInspected(!inspected)} aria-expanded={inspected} aria-controls="eo-source-details">{inspected ? 'Hide' : 'Inspect'} source & methodology {inspected ? '−' : '+'}</button><span role="status" aria-live="polite">{kpis ? `${kpis.supported_series_count} series / ${kpis.distinct_route_count} routes / ${kpis.historical_observation_count} observations selected` : `View status: ${state.status}`}</span>{inspected && <div id="eo-source-details"><p><strong>Classification:</strong> HISTORICAL_SYNTHETIC_BENCHMARK · <strong>Source:</strong> {sourceName}</p><p>Rates are USD/DMT. Average = sum of selected rates / selected observation count. Chart points average all selected observations in each chosen period, including partial months after date filtering; no volume weighting. Full scenario keys are validated before date filtering. Empty dates produce null rate and zero counts. Source data is revalidated on every request; no server snapshot cache or automatic fallback is used.</p>{provenance && <><p>Archive: {provenance.coverage_start} to {provenance.coverage_end} · {provenance.dataset_observation_count.toLocaleString('en-US')} records / {provenance.dataset_series_count} series · Documented benchmark: {provenance.benchmark_matches_documented ? 'matches validated snapshot' : 'DIFFERS — review source'}</p><p>Logical dataset revision: {provenance.dataset_revision}</p></>}</div>}</section>
   </div>

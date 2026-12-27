@@ -1,3 +1,6 @@
+import { CompletionActivity, OptimizationExplanation } from './EvidenceSummary'
+import { ReportActions } from './ReportActions'
+import { optimizationRows } from './reportExport'
 import { useState } from 'react'
 import type { OverviewSource } from './researchApi'
 import type { OptimizationInput } from './optimizationApi'
@@ -16,18 +19,24 @@ export function OptimizationPanel({source,eligible=true,archive}:{source:Overvie
     (form.basis==='DMT'||moisture!==null)&&
     (moisture===null||Number.isFinite(moisture)&&moisture>=0&&moisture<100)&&
     form.origin>='2026-01-01'&&form.origin<='2027-12-31'&&planningDay===form.origin&&planning<=Date.now()&&form.vessels.length>0
-  function run(){
-    if(!valid)return
-    const request:OptimizationInput={source,planning_timestamp:form.planning+'Z',forecast_origin:form.origin,
+  function requestSnapshot():OptimizationInput {
+    return {source,planning_timestamp:form.planning+'Z',forecast_origin:form.origin,
       horizon_days:Number(form.horizon) as 30|60,route_id:'AUS-HYD-PRD',commodity:form.commodity as OptimizationInput['commodity'],
       quantity_tonnes:Number(form.quantity),weight_basis:form.basis as 'WMT'|'DMT',moisture_percent:moisture,
       allowed_candidates:form.vessels,baseline_policy:form.baseline as 'B0'|'B1'}
+  }
+  function run(){
+    if(!valid)return
+    const request=requestSnapshot()
     void state.run(request)
   }
   const result=state.data,selected=result?.selected_candidate
-  return <section className="eo-panel eo-optimization"><header className="eo-panel-head"><div><h2>Research optimization</h2><p>Paradip direct shipping · {source} · USD</p></div></header>
+  return <section className="eo-panel eo-optimization">
+    <CompletionActivity response={result} ready={!!result&&!state.loading} source={source} action="Research optimization request" evidenceLabel="Planning timestamp" status={'Completed; '+(result?.status??'unavailable')} evidenceAt={result?.forecast_provenance.planning_timestamp} /><header className="eo-panel-head"><div><h2>Research optimization</h2><p>Paradip direct shipping · {source} · USD</p></div></header>
     <p className="eo-stale">Synthetic retrospective research only. Not approved for operations. Q50 prices freight; Q10/Q90 are uncertain outcomes. Savings require a comparable baseline.</p>
     {!eligible&&<p role="status">Select all routes or Paradip to enable this research scenario.</p>}
+    <ReportActions kind="optimization" disabled={!state.data || state.loading} rows={()=>state.data?optimizationRows(state.data,requestSnapshot()):[]} />
+    <p className="eo-print-context">Optimization inputs: {JSON.stringify(form)} · Source: {source}</p>
     <form onSubmit={e=>{e.preventDefault();run()}} aria-label="Research optimization controls">
       <div className="eo-optimization-fields">
         <label>Cargo quantity (tonnes)<input type="number" min="0.001" step="any" required value={form.quantity} onChange={e=>update('quantity',e.target.value)}/></label>
@@ -46,12 +55,14 @@ export function OptimizationPanel({source,eligible=true,archive}:{source:Overvie
       <button type="button" className="fiq-button" disabled={!state.loading} onClick={state.clear}>Cancel Optimization</button></div>
       {!valid&&<p role="status">Check positive cargo, moisture, candidates and a planning day matching the origin in Asia/Kolkata.</p>}
     </form>
+    {!result&&<p className="eo-print-context">Optimization result unavailable for the current inputs. Run and verify optimization before exporting its result.</p>}
     {state.loading&&<p role="status" aria-busy="true">Loading verified research optimization. Previous results are hidden.</p>}
     {state.error&&<p role="alert">{state.error}</p>}
     {result&&<div aria-live="polite">
       <h3>{selected?'Selected '+selected.vessel_class:'No recommendation · '+result.status}</h3>
       {selected&&<><p>Optimized total: <strong>{selected.total_cost.toLocaleString('en-US',{style:'currency',currency:'USD'})}</strong></p>
       <div className="eo-table-wrap" tabIndex={0}><table className="eo-port-table"><caption>Selected cost breakdown</caption><thead><tr>{['Charge','Quantity','Rate','Amount USD'].map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{selected.cost_breakdown.lines.map((l,i)=><tr key={i}><th scope="row">{l.cost_code}</th><td>{l.quantity} {l.quantity_unit}</td><td>{l.unit_rate.toFixed(4)} {l.rate_unit}</td><td>{l.amount.toFixed(2)}{l.included_in_freight?' (included in freight)':''}</td></tr>)}</tbody></table></div></>}
+      <OptimizationExplanation result={result} />
       <p>Savings unavailable — {result.savings.reason}</p>
       <div className="eo-table-wrap" tabIndex={0}><table className="eo-port-table"><caption>Candidate comparison and feasibility</caption><thead><tr><th scope="col">Candidate</th><th scope="col">Cost USD</th><th scope="col">Feasibility</th></tr></thead><tbody>{result.candidate_costs.map(c=><tr key={c.candidate_id}><th scope="row">{c.candidate_id}</th><td>{c.cost_breakdown?.total_amount.toFixed(2)??'Unavailable'}</td><td>{result.rejected_candidates.find(r=>r.candidate_id===c.candidate_id)?.feasibility.status??'Feasible'}</td></tr>)}</tbody></table></div>
       {result.rejected_candidates.map(r=><p key={r.candidate_id}>{r.vessel_class}: {r.feasibility.status}{r.cost_error?' · '+r.cost_error:''}</p>)}

@@ -1,3 +1,6 @@
+import { CompletionActivity } from './EvidenceSummary'
+import { ReportActions } from './ReportActions'
+import { forecastRows } from './reportExport'
 import type { ForecastHorizon, ForecastOverviewResponse, ScenarioForecast } from './overviewApi'
 import type { HistoricalForecastState } from './useHistoricalForecast'
 
@@ -13,6 +16,7 @@ interface ForecastSnapshotProps {
   onSelectForecastId: (id: string) => void
   onSubmit: () => void
   onReset: () => void
+  exportDisabled?: boolean
   onRetry: () => void
 }
 
@@ -27,6 +31,7 @@ export function ForecastSnapshot({
   onSubmit,
   onReset,
   onRetry,
+  exportDisabled = false,
 }: ForecastSnapshotProps) {
   const data: ForecastOverviewResponse | null = state.data
   const forecasts = data?.forecasts ?? []
@@ -35,6 +40,7 @@ export function ForecastSnapshot({
 
   return (
     <section className="eo-panel">
+      <CompletionActivity evidenceLabel="Response read time" response={data} ready={!!data&&(state.status==='ready'||state.status==='empty')} source={data?.provenance.source??'postgresql'} action="Historical forecast request" status={state.status==='empty'?'Completed; no matching forecasts':'Completed; validated'} evidenceAt={data?.provenance.read_at_utc} />
       <header className="eo-panel-head">
         <div>
           <h2>Forecast snapshot</h2>
@@ -43,6 +49,7 @@ export function ForecastSnapshot({
         {data && <span className="eo-chip">{data.provenance.classification}</span>}
       </header>
 
+      <ReportActions kind="forecast" disabled={exportDisabled || state.status!=='ready' || !active || !data} rows={()=>data&&active?forecastRows(data,active):[]} />
       <form
         className="eo-analytics-tools"
         aria-label="Historical forecast controls"

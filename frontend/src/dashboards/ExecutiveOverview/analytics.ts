@@ -73,6 +73,8 @@ export function downloadCsv(filename: string, rows: (string | number | null)[][]
   const link = document.createElement('a')
   link.href = url
   link.download = filename
+  document.body.appendChild(link)
   link.click()
+  link.remove()
   window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }

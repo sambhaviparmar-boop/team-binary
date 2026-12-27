@@ -1,3 +1,6 @@
+import { CompletionActivity, EvidenceSummary, SessionActivity } from './EvidenceSummary'
+import { ReportActions } from './ReportActions'
+import { researchForecastRows } from './reportExport'
 import { OptimizationPanel } from './OptimizationPanel'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
@@ -46,7 +49,10 @@ export function RollingResearchOverview({ onSourceChange }: { onSourceChange: (s
   function update(key: keyof ResearchFilters, value: string) { setDraft(previous => ({ ...previous, [key]: value, ...(key === 'route' ? { vessel: 'all', commodity: 'all' } : key === 'vessel' ? { commodity: 'all' } : {}) })) }
   function reset() { setDraft(allResearchFilters); setFilters(allResearchFilters); setRefresh(value => value + 1) }
   return <div className="eo-page">
+    <CompletionActivity evidenceLabel="Response read time" response={data} ready={!!data&&(data.status==='ready'||data.status==='empty')} source="rolling_research" action="Research source read with publication retrieval" status={data?.status==='empty'?'Completed; empty selection':'Completed; authenticated'} evidenceAt={data?.read_at_utc} />
     <header className="eo-heading"><div><p className="fiq-eyebrow">FREIGHT INTELLIGENCE / DASHBOARD 01</p><h1>Executive Overview</h1><p className="eo-description">Latest available authenticated research, with publication evidence.</p></div><a className="fiq-button primary" href="#/vessel-optimization">Explore What-If ↗</a></header>
+    <ReportActions kind="executive" disabled={loading || data?.status!=='ready' || invalidCutoff || draft.route!==filters.route || draft.vessel!==filters.vessel || draft.commodity!==filters.commodity || (draft.cutoff?new Date(draft.cutoff+'Z').toISOString():'')!==filters.cutoff} />
+    <p className="eo-print-context">Applied research filters: {JSON.stringify(filters)} · Archived synthetic research replay</p>
     <aside className="eo-research" aria-label="Research provenance"><span className="eo-research-symbol" aria-hidden="true">i</span><div><strong>Synthetic Research Data — Not Approved for Operational Use</strong><p>Authenticated rolling ledger observations and sealed forecasts. These are synthetic research values, not real-time market prices. Historical and research stores remain separate.</p></div><span className="eo-source-label">RESEARCH_ONLY_UNAPPROVED_SIMULATION</span></aside>
     <div className="eo-view-controls"><span>Source: <strong>Authenticated rolling research ledger</strong> · USD/DMT</span><div><label>Data source<select value="rolling_research" onChange={event => onSourceChange(event.target.value as OverviewSource)}><option value="postgresql">Historical Database</option><option value="research_csv">Historical Research CSV</option><option value="rolling_research">Latest Research Data</option></select></label><button className="fiq-button" onClick={() => setRefresh(value => value + 1)}>Refresh source</button></div></div>
     <form className="eo-filterbar" aria-label="Research filters" onSubmit={event => { event.preventDefault(); if (!invalidCutoff) setFilters({ ...draft, cutoff: draft.cutoff ? new Date(draft.cutoff + 'Z').toISOString() : '' }) }}>
@@ -69,6 +75,7 @@ export function RollingResearchOverview({ onSourceChange }: { onSourceChange: (s
     <div className="eo-main-grid">
       <Panel title="Recent research freight trend" subtitle="Daily mean of selected synthetic observations · USD/DMT">{trend.length ? <TrendAnalytics days={trend} source="rolling_research" scenarios={data?.selected_scenarios ?? []} cutoff={data?.decision_cutoff} stale={!!data?.stale} /> : <div className="eo-inline-empty"><strong>Not Available</strong><small>No eligible trend values.</small></div>}</Panel>
       <Panel title="Published forecast snapshot" subtitle="Q10 / Q50 / Q90 · calibrated published quantiles, not observed outcomes">
+        <ReportActions kind="forecast" disabled={!forecast || data?.status!=='ready' || draft.route!==filters.route || draft.vessel!==filters.vessel || draft.commodity!==filters.commodity || invalidCutoff || (draft.cutoff?new Date(draft.cutoff+'Z').toISOString():'')!==filters.cutoff} rows={()=>data&&forecast?researchForecastRows(data,forecast):[]} />
         {forecast ? <><label className="eo-research-scenario">Published scenario<select value={forecast.forecast_id} onChange={event => setForecastId(event.target.value)}>{data?.forecasts.map(row => <option key={row.forecast_id} value={row.forecast_id}>{row.route_id} · {row.vessel_class} · {label(row.commodity)}</option>)}</select></label>
           <p className="eo-research-archive"><strong>{forecast.current_planning_eligible ? 'Eligible research publication' : 'Archived snapshot — not current planning guidance'}</strong></p>
           <div className="eo-research-quantiles">{(['q10', 'q50', 'q90'] as const).map(key => <div key={key}><span>{key.toUpperCase()}</span><strong>${Number(forecast[key]).toFixed(2)}</strong><small>USD/DMT</small></div>)}</div>
@@ -80,6 +87,10 @@ export function RollingResearchOverview({ onSourceChange }: { onSourceChange: (s
         eligible={filters.route==='all'||filters.route==='AUS-HYD-PRD'}
         archive={forecast?{origin:forecast.forecast_origin,planning:forecast.available_at}:undefined} />
     </div>
-    {data && <Panel title="Source evidence & limitations" subtitle={`Read ${data.read_at_utc} · decision cutoff ${data.decision_cutoff}`}><p className="eo-description">Eligible source coverage: {data.coverage.start ?? 'None'} to {data.coverage.end ?? 'None'} · Integrity: {data.integrity}. Revision: {data.revision ?? 'Not Available'}.</p><ul className="eo-alert-list">{data.warnings.map(warning => <li key={warning}><span className="eo-alert-icon amber" aria-hidden="true">!</span><p>{warning}</p></li>)}</ul></Panel>}
+    <div className="eo-bottom-grid">
+      <EvidenceSummary source="rolling_research" status={visible.error?'error':data?.status??'loading'} stale={data?.stale} integrity={data?.integrity} publication={data?.forecast_status} warnings={data?.warnings??[]} schedulers={data?.pipeline.schedulers} />
+      <SessionActivity />
+    </div>
+    {data && <Panel title="Source evidence & limitations" subtitle={`Read ${data.read_at_utc} · decision cutoff ${data.decision_cutoff}`}><p className="eo-description">Eligible source coverage: {data.coverage.start ?? 'None'} to {data.coverage.end ?? 'None'} · Integrity: {data.integrity}. Revision: {data.revision ?? 'Not Available'}.</p></Panel>}
   </div>
 }

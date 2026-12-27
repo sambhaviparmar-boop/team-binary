@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+.vite/
+playwright-report/
+test-results/
+blob-report/
+.coverage
+*.log
+.DS_Store

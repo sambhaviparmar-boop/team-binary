@@ -64,7 +64,7 @@ describe('Executive Overview historical API interactions', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Use validated CSV fallback' }))
     expect(await screen.findByText('$25.00')).toBeTruthy()
     expect(screen.getByText('Historical archive · not a live feed')).toBeTruthy()
-    expect(screen.getAllByText('Not Available').length).toBe(2)
+    expect(screen.getByRole('heading', { name: 'Research optimization' })).toBeTruthy()
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('source=research_csv'))).toBe(true)
     expect(screen.queryByText('$170,000')).toBeNull()
   })

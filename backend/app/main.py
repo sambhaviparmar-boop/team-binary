@@ -3,6 +3,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
+from .api.routes.optimization import router as optimization_router
 from .api.routes.forecast import router as forecast_router
 from .api.routes.health import router as health_router
 from .api.routes.overview import router as overview_router
@@ -19,6 +20,7 @@ def create_app() -> FastAPI:
     application.include_router(health_router, prefix="/api")
     application.include_router(overview_router)
     application.include_router(forecast_router)
+    application.include_router(optimization_router)
     application.include_router(research_router)
 
     @application.exception_handler(FreightDataError)

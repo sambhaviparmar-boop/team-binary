@@ -1,3 +1,4 @@
+import { OptimizationPanel } from './OptimizationPanel'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { allResearchFilters, loadResearch } from './researchApi'
@@ -75,7 +76,9 @@ export function RollingResearchOverview({ onSourceChange }: { onSourceChange: (s
           <p className="eo-description">Detailed forecast controls remain reserved for Dashboard 2. No model was scored or retrained.</p></> : <div className="eo-inline-empty"><strong>Not Available</strong><small>No eligible, authenticated, projection-verified publication is available. Late catch-up values are rejected.</small></div>}
       </Panel>
       <Panel title="Research pipeline status" subtitle="Current read-only health summary; detailed diagnostics remain in Dashboard 4 scope"><dl className="eo-research-metadata"><div><dt>Pipeline</dt><dd>{data?.pipeline.state ?? 'Not Available'}</dd></div><div><dt>Research database</dt><dd>{data?.pipeline.database_connectivity ?? 'Unverified'}</dd></div><div><dt>Last successful synchronization</dt><dd>{data?.pipeline.last_successful_synchronization ?? 'Not Available'}</dd></div><div><dt>Latest synchronized observation</dt><dd>{data?.pipeline.latest_synchronized_observation_date ?? 'Not Available'}</dd></div><div><dt>Last successful publication</dt><dd>{data?.pipeline.latest_successful_publication_run ?? 'Not Available'}</dd></div><div><dt>Publication gap</dt><dd>{data?.pipeline.missed_publication_days == null ? 'Not Available' : `${data.pipeline.missed_publication_days} calendar origin days`}</dd></div></dl>{data?.pipeline.schedulers.map(row => <p className="eo-description" key={row.name}><strong>{label(row.name)}: {label(row.status)}</strong> · configured {row.configured_local_time} {row.timezone}<br />Next verified execution: {row.next_execution ?? 'Not Available'}</p>)}</Panel>
-      <Panel title="Operational readiness" subtitle="Research evidence is isolated from commercial decisions"><div className="eo-inline-empty"><strong>Not Approved</strong><small>Optimization, commercial savings and vessel recommendations are unavailable. No scheduler, generation, synchronization, inference or solver was triggered by this page.</small></div><a className="eo-text-link" href="#/vessel-optimization">Open Dashboard 3 What-If workspace ↗</a></Panel>
+      <OptimizationPanel key={JSON.stringify([filters, data?.revision])} source="rolling_research"
+        eligible={filters.route==='all'||filters.route==='AUS-HYD-PRD'}
+        archive={forecast?{origin:forecast.forecast_origin,planning:forecast.available_at}:undefined} />
     </div>
     {data && <Panel title="Source evidence & limitations" subtitle={`Read ${data.read_at_utc} · decision cutoff ${data.decision_cutoff}`}><p className="eo-description">Eligible source coverage: {data.coverage.start ?? 'None'} to {data.coverage.end ?? 'None'} · Integrity: {data.integrity}. Revision: {data.revision ?? 'Not Available'}.</p><ul className="eo-alert-list">{data.warnings.map(warning => <li key={warning}><span className="eo-alert-icon amber" aria-hidden="true">!</span><p>{warning}</p></li>)}</ul></Panel>}
   </div>

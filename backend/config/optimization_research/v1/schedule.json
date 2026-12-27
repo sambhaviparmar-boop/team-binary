@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "classification": "RESEARCH_ONLY_UNAPPROVED_SIMULATION",
+  "operational_ready": false,
+  "source_reference": "synthetic deterministic test schedule",
+  "source_path": "sprint3/tests/deterministic_fixtures.py",
+  "effective_from": "2026-01-01",
+  "effective_to": "2027-12-31",
+  "waiting_days": 2.0,
+  "demurrage_days": 1.0,
+  "charges": [
+    {
+      "cost_code": "freight",
+      "amount": 100.0,
+      "currency": "USD",
+      "unit_basis": "USD/DMT",
+      "quantity_basis": null
+    },
+    {
+      "cost_code": "port_charge",
+      "amount": 500.0,
+      "currency": "USD",
+      "unit_basis": "USD/call",
+      "quantity_basis": null
+    },
+    {
+      "cost_code": "handling",
+      "amount": 2.0,
+      "currency": "USD",
+      "unit_basis": "USD/tonne",
+      "quantity_basis": "DMT"
+    },
+    {
+      "cost_code": "waiting",
+      "amount": 10.0,
+      "currency": "USD",
+      "unit_basis": "USD/day",
+      "quantity_basis": null
+    },
+    {
+      "cost_code": "demurrage",
+      "amount": 20.0,
+      "currency": "USD",
+      "unit_basis": "USD/day",
+      "quantity_basis": null
+    }
+  ]
+}

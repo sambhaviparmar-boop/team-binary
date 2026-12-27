@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "classification": "RESEARCH_ONLY_UNAPPROVED_SIMULATION",
+  "operational_ready": false,
+  "files": {
+    "port_berth_constraints.toml": "4c5597229da6ae31df19a1197e772c56977d14545926b9e25c96110d7db4802d",
+    "schedule.json": "0a487d0dfa0e39571413f8c0bff4b38be5bb5a88e65398e10103051ec4159b87",
+    "vessel_specs.toml": "b57a6280b235ad02e8185c90da2a225b8ba9db9c502c938675f0dc132fef3d4a"
+  },
+  "original_sources": {
+    "sprint3/tests/fixtures/vessel_specs.toml": "b57a6280b235ad02e8185c90da2a225b8ba9db9c502c938675f0dc132fef3d4a",
+    "sprint3/tests/fixtures/port_berth_constraints.toml": "4c5597229da6ae31df19a1197e772c56977d14545926b9e25c96110d7db4802d",
+    "sprint3/tests/deterministic_fixtures.py": "262e1672ef5ce1f580718333fd9ec4fe54176b997fab7303b4f82480f7c59939"
+  },
+  "admitted_port": "Paradip",
+  "route_id": "AUS-HYD-PRD",
+  "commodities": [
+    "coking_coal",
+    "thermal_coal"
+  ],
+  "scope": "Direct deterministic fixture family; extra port records retained only for exact source preservation, never admitted."
+}

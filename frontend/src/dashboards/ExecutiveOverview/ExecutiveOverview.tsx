@@ -1,3 +1,4 @@
+import { OptimizationPanel } from './OptimizationPanel'
 import { useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 import { allHistoricalFilters } from './overviewApi'
@@ -19,9 +20,6 @@ function initialSource(): OverviewSource {
 }
 function Panel({ title, subtitle, children, action, className = '' }: { title: string; subtitle?: string; children: ReactNode; action?: ReactNode; className?: string }) {
   return <section className={`eo-panel ${className}`}><header className="eo-panel-head"><div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>{action}</header>{children}</section>
-}
-function Unavailable({ children }: { children: ReactNode }) {
-  return <div className="eo-inline-empty"><strong>Not Available</strong><small>{children}</small></div>
 }
 function matchingOptions(registry: HistoricalFilterOptions | null, filters: HistoricalFilters) {
   const routeScenarios = (registry?.scenarios ?? []).filter(row => filters.route === 'all' || row.route_id === filters.route)
@@ -115,8 +113,7 @@ function HistoricalOverview({ source, onSourceChange }: { source: HistoricalSour
         onReset={() => { setFcHorizonDraft(30); setFcOriginDraft(''); setFcParams({ horizon: 30, origin: '' }); setFcRefresh(v => v + 1) }}
         onRetry={() => setFcRefresh(v => v + 1)}
       />
-      <Panel title="Baseline vs. optimized cost" subtitle="Estimated savings"><Unavailable>No optimization run or validated commercial baseline is connected. No savings estimate is presented.</Unavailable></Panel>
-      <Panel title="Recommended vessel & route" subtitle="Decision service not integrated"><Unavailable>No solver has been executed. Verify vessel feasibility, draft, tide, berth acceptance and tariffs before any operational decision.</Unavailable><a className="eo-text-link" href="#/vessel-optimization">Open Dashboard 3 What-If workspace ↗</a></Panel>
+      <OptimizationPanel key={JSON.stringify([source, applied, fcParams])} source={source} eligible={applied.route==='all'||applied.route==='AUS-HYD-PRD'} />
     </div>
     {ready && <CohortComparison source={source} rows={state.data?.trends.cohorts ?? []} onSelect={row => {
       const next = { ...applied, route: row.route_id, vessel: row.vessel_class, commodity: row.commodity }
@@ -125,7 +122,7 @@ function HistoricalOverview({ source, onSourceChange }: { source: HistoricalSour
     {ready && <Panel title="Port overview & operational constraints" subtitle="Ports from selected historical records · current operational limits unavailable" className="eo-port-panel" action={<span className="eo-status amber">Verification required</span>}><div className="eo-table-wrap"><table className="eo-port-table"><caption className="eo-sr-only">Selected historical lanes and operational evidence limits</caption><thead><tr><th scope="col">Destination port</th><th scope="col">Historical lane</th><th scope="col">Operational constraints</th><th scope="col">Readiness</th></tr></thead><tbody>{selectedRoutes.map(route => <tr key={route.route_id}><th scope="row">⚓ {route.destination_port}</th><td>{route.origin_port} → {route.destination_port}<small>{route.route_id}</small></td><td>Draft, tide, berth window and terminal acceptance<small>Independent verification required; no live limits supplied</small></td><td><span className="eo-status amber">Not approved</span></td></tr>)}</tbody></table></div></Panel>}
     <div className="eo-bottom-grid">
       <Panel title="Alerts & attention" subtitle="Source and evidence status"><ul className="eo-alert-list">{(provenance?.warnings ?? ['No validated historical response is available. No cached or substitute values are displayed.']).map(message => <li key={message}><span className="eo-alert-icon amber" aria-hidden="true">!</span><div><strong>Research limitation</strong><p>{message}</p></div></li>)}</ul></Panel>
-      <Panel title="Recent activity" subtitle="Current read request only · not a persisted audit log"><ol className="eo-activity"><li><span className="eo-activity-dot" /><div><strong>{provenance ? 'Historical source validated' : 'Historical request pending or unavailable'}</strong><p>{sourceName}</p>{provenance && <time dateTime={provenance.read_at_utc}>{provenance.read_at_utc}</time>}</div></li><li><span className="eo-activity-dot" /><div><strong>Forecast and optimizer integration pending</strong><p>No inference, optimization or database write was executed.</p></div></li></ol></Panel>
+      <Panel title="Recent activity" subtitle="Current read request only · not a persisted audit log"><ol className="eo-activity"><li><span className="eo-activity-dot" /><div><strong>{provenance ? 'Historical source validated' : 'Historical request pending or unavailable'}</strong><p>{sourceName}</p>{provenance && <time dateTime={provenance.read_at_utc}>{provenance.read_at_utc}</time>}</div></li><li><span className="eo-activity-dot" /><div><strong>Research execution controls</strong><p>Forecast inference and optimization use their explicit controls. Results carry their own provenance.</p></div></li></ol></Panel>
     </div>
     <section className="eo-provenance"><button className="eo-text-link" onClick={() => setInspected(!inspected)} aria-expanded={inspected} aria-controls="eo-source-details">{inspected ? 'Hide' : 'Inspect'} source & methodology {inspected ? '−' : '+'}</button><span role="status" aria-live="polite">{kpis ? `${kpis.supported_series_count} series / ${kpis.distinct_route_count} routes / ${kpis.historical_observation_count} observations selected` : `View status: ${state.status}`}</span>{inspected && <div id="eo-source-details"><p><strong>Classification:</strong> HISTORICAL_SYNTHETIC_BENCHMARK · <strong>Source:</strong> {sourceName}</p><p>Rates are USD/DMT. Average = sum of selected rates / selected observation count. Chart points average all selected observations in each chosen period, including partial months after date filtering; no volume weighting. Full scenario keys are validated before date filtering. Empty dates produce null rate and zero counts. Source data is revalidated on every request; no server snapshot cache or automatic fallback is used.</p>{provenance && <><p>Archive: {provenance.coverage_start} to {provenance.coverage_end} · {provenance.dataset_observation_count.toLocaleString('en-US')} records / {provenance.dataset_series_count} series · Documented benchmark: {provenance.benchmark_matches_documented ? 'matches validated snapshot' : 'DIFFERS — review source'}</p><p>Logical dataset revision: {provenance.dataset_revision}</p></>}</div>}</section>
   </div>

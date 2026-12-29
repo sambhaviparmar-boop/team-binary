@@ -199,8 +199,9 @@ Additional script behavior:
   `Data Collection/data/indices/`; otherwise it checks and reuses the packaged weekly data.
 - `08_Code_and_Handover/scripts/ingest_weekly_indices.sql` is an optional,
   **mutating** loader for 771 community-derived, unverified weekly index rows.
-  It requires the weekly CSV staged at `/tmp/weekly_indices_2021_2025.csv`
-  inside the database container and a matching source row in `data_sources`.
+  Run the `psql` client from the repository root so its `\\copy` can read the
+  tracked file at `Data Collection/03_Processed_Data/weekly_indices_2021_2025.csv`;
+  it also requires a matching source row in `data_sources`.
   These records must not be presented as approved observed Baltic Exchange
   data.
 - `python "Data Collection/06_Validation/scripts/validate_db.py"` runs database checks and

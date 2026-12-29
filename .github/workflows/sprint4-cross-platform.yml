@@ -1,0 +1,69 @@
+name: Sprint 4 cross-platform verification
+
+on:
+  push:
+    branches: [sprint4, fix/cross-platform-compatibility]
+  pull_request:
+  workflow_dispatch:
+
+# The three matrix jobs share the remote disposable sprint4_test schema.
+# Serialize this workflow and the matrix to avoid concurrent fixture writes.
+concurrency:
+  group: freightiq-sprint4-cross-platform-test-database
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        os: [ubuntu-latest, macos-26, macos-15-intel, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    env:
+      DATABASE_URL: ${{ secrets.FREIGHTIQ_CI_DATABASE_URL }}
+      FREIGHTIQ_FORECAST_HISTORY_DATABASE_URL: ${{ secrets.FREIGHTIQ_CI_HISTORY_DATABASE_URL }}
+      FREIGHTIQ_FORECAST_HISTORY_SCHEMA: sprint4_test
+      FREIGHTIQ_EXPECTED_DB_PORT: '5432'
+      FREIGHTIQ_CORS_ORIGINS: http://127.0.0.1:5173,http://localhost:5173,http://127.0.0.1:5174
+      VITE_API_BASE_URL: http://127.0.0.1:8010
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Set up Node.js 24 LTS
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24.21.0'
+          package-manager-cache: false
+
+      - name: Require isolated integration database credentials
+        run: >-
+          python -c "import os,sys; names=('FREIGHTIQ_CI_DATABASE_URL','FREIGHTIQ_CI_HISTORY_DATABASE_URL'); missing=[n for n in names if not os.environ.get(n)]; print('Missing repository Actions secrets: '+', '.join(missing), file=sys.stderr) if missing else print('Isolated database secrets are configured.'); sys.exit(bool(missing))"
+
+      - name: Install root and Sprint 3 dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -r sprint3/requirements.txt
+
+      - name: Set up Sprint 4 virtual environment, npm dependencies, and Chromium
+        run: python sprint4/scripts/freightiq.py setup
+
+      - name: Check dependency consistency
+        run: python -m pip check
+
+      - name: Check path portability and credential hygiene
+        run: python sprint4/scripts/check_portability.py
+
+      - name: Run complete Sprint 4 checks
+        run: python sprint4/scripts/freightiq.py verify

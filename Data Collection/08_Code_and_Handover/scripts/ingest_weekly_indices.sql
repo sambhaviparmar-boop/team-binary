@@ -12,7 +12,7 @@ CREATE TEMP TABLE stage_indices (
     aggregation_method text
 );
 
-\copy stage_indices (observation_date, index_code, value, unit, source, source_url, source_type, verification_status, aggregation_method) FROM '/tmp/weekly_indices_2021_2025.csv' WITH (FORMAT csv, HEADER true)
+\copy stage_indices (observation_date, index_code, value, unit, source, source_url, source_type, verification_status, aggregation_method) FROM 'Data Collection/03_Processed_Data/weekly_indices_2021_2025.csv' WITH (FORMAT csv, HEADER true)
 
 DO $validate_indices$
 BEGIN

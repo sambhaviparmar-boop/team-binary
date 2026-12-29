@@ -110,20 +110,43 @@ Important responsibilities: `backend/app/main.py` assembles the process and sani
 
 ## Prerequisites
 
-- Node.js `v24.21.0` and npm `11.19.0` were used for verification. Vite 8 declares support for Node `^20.19.0 || >=22.12.0`.
+- Node.js 24.x and npm 11.x are the supported frontend toolchain; verification used Node.js `v24.21.0` and npm `11.19.0`. Vite 8 declares support for Node `^20.19.0 || >=22.12.0`; the narrower project range reflects the version actually verified in this repository.
 - Python 3.13 (`3.13.17` was used). Sprint 4 backend dependencies are isolated in `sprint4/backend/.venv/`; the existing root `.venv/` remains the Sprint 3 environment.
+- Docker Desktop with Linux containers is needed for a fresh local PostgreSQL/TimescaleDB instance. Git, Python 3.13, Node.js 24 LTS, npm and Docker are checked by the common entry point. Windows and fresh-install verification are not claimed by the macOS-only results below.
+
+## Cross-platform setup, launch and verification
+
+Use this single Python entry point instead of copying a virtual environment between operating systems. It creates `sprint4/.env` from `.env.example` only when absent and never overwrites an existing file. The `.env` remains the only Sprint 4 application configuration file; keep database administrator credentials outside it. The Compose file is only for a fresh isolated local database and binds to loopback port 55433 with a persistent named volume. The setup command first reuses/starts the existing `freightiq-verification-db` container if it is present; it does not recreate it. A fresh empty database still needs approved historical data and the documented restricted roles/migrations before database tests can pass.
+
+macOS Terminal (from the repository root):
+
+```bash
+python3.13 sprint4/scripts/freightiq.py setup
+python3.13 sprint4/scripts/freightiq.py setup --start-database
+python3.13 sprint4/scripts/freightiq.py run
+python3.13 sprint4/scripts/freightiq.py verify
+```
+
+Windows PowerShell (from the repository root):
+
+```powershell
+py -3.13 .\sprint4\scripts\freightiq.py setup
+py -3.13 .\sprint4\scripts\freightiq.py setup --start-database
+py -3.13 .\sprint4\scripts\freightiq.py run
+py -3.13 .\sprint4\scripts\freightiq.py verify
+```
+
+`setup` installs backend requirements into the local Sprint 4 virtual environment, runs `npm ci`, and installs the Playwright Chromium browser. Use `setup --check-only` to validate prerequisites and preserve/create `.env` without dependency installation. `setup --start-database` only starts the existing named verification container when found; otherwise it uses `sprint4/docker-compose.yml` and requires `POSTGRES_PASSWORD` to be supplied in the process environment. Never put that administrator secret into `.env`, source control, command history, or report output. The script refuses to attach to a different service already occupying the selected database port.
+
+After setup, fill the two application URLs in the ignored `sprint4/.env` with approved, URL-encoded credentials. Both default examples target the isolated Sprint 4 endpoint on host port 55433; port 5433 is a separate database and must not be substituted. `DATABASE_URL` must use the dedicated historical read-only role; `FREIGHTIQ_FORECAST_HISTORY_DATABASE_URL` must use the separate restricted history role. The environment template contains placeholders, not working credentials. Database role provisioning still requires an administrator connection supplied privately to the existing provisioning scripts. Historical input must be restored from an approved source; an empty fresh database is not equivalent to verified market-data history.
+
+`run` launches only the API and frontend processes it starts, refuses occupied application ports, waits for health/readiness and stops those child processes on Ctrl+C. `verify` authenticates both configured DB roles without printing connection strings, checks the least-privilege grants, then runs `pip check`, the backend suite against `sprint4_test`, frontend lint/unit/build and Playwright E2E. It fails when required DB configuration or connectivity is absent; database tests are not silently represented as passing. For an explicit interpreter override in direct Playwright runs, set `FREIGHTIQ_BACKEND_PYTHON` to an absolute path to the Sprint 4 virtual-environment Python executable (do not include shell quotes in the value).
+
+The versioned Compose volume is `freightiq_verification_pgdata`. Do not run `docker compose down -v` or delete the volume. Existing records are never copied or fabricated by setup. The production/application schema is never used for test cleanup; test commands set `FREIGHTIQ_FORECAST_HISTORY_SCHEMA=sprint4_test`.
 
 ## Frontend setup and commands
 
-Create the single local configuration once from `sprint4/` (do not overwrite an existing `.env`):
-
-```bash
-cd sprint4
-cp .env.example .env
-chmod 600 .env
-```
-
-Privately fill `DATABASE_URL` with the approved historical read-only connection and `FREIGHTIQ_FORECAST_HISTORY_DATABASE_URL` with the restricted role on the isolated verification database. The checked-in template uses safe placeholders. The local file also carries the public `VITE_API_BASE_URL`; only variables prefixed `VITE_` are exposed to browser code. Vite loads this root file via `envDir`; it does not receive or bundle private variables.
+The common setup entry point above creates the single local configuration from the tracked template only when `sprint4/.env` is absent; do not overwrite an existing `.env`. Privately fill `DATABASE_URL` with the approved historical read-only connection and `FREIGHTIQ_FORECAST_HISTORY_DATABASE_URL` with the restricted role on the isolated verification database. The checked-in template uses safe placeholders. The local file also carries the public `VITE_API_BASE_URL`; only variables prefixed `VITE_` are exposed to browser code. Vite loads this root file via `envDir`; it does not receive or bundle private variables.
 
 Then, from the repository root:
 
@@ -141,16 +164,22 @@ npm run dev -- --host 127.0.0.1 --port 5173
 
 ## Backend setup and commands
 
-From the repository root, create the permanent local environment once:
+The common setup entry point above creates the permanent local environment. For manual setup, use the appropriate OS-specific commands from the repository root:
 
 ```bash
-cd sprint4/backend
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip check
-FREIGHTIQ_FORECAST_HISTORY_SCHEMA=sprint4_test .venv/bin/python -m pytest -q tests
-uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+# macOS Terminal
+python3.13 -m venv sprint4/backend/.venv
+sprint4/backend/.venv/bin/python -m pip install -r sprint4/backend/requirements.txt
+sprint4/backend/.venv/bin/python -m pip check
+FREIGHTIQ_FORECAST_HISTORY_SCHEMA=sprint4_test sprint4/backend/.venv/bin/python -m pytest -q sprint4/backend/tests
+```
+
+```powershell
+# Windows PowerShell
+py -3.13 sprint4\scripts\freightiq.py setup
+$env:FREIGHTIQ_FORECAST_HISTORY_SCHEMA = 'sprint4_test'
+py -3.13 sprint4\backend\.venv\Scripts\python.exe -m pytest -q sprint4\backend\tests
+Remove-Item Env:FREIGHTIQ_FORECAST_HISTORY_SCHEMA
 ```
 
 `sprint4/backend/.venv/` is ignored by Git and separate from Sprint 3. Backend settings load `sprint4/.env` by an absolute path, independent of the working directory; direct runtime environment variables override file values. The existing read-only historical loader receives `DATABASE_URL` from the same central file. Forecast persistence uses the distinct `FREIGHTIQ_FORECAST_HISTORY_DATABASE_URL` and `FREIGHTIQ_FORECAST_HISTORY_SCHEMA` settings. The normal schema is `sprint4`; tests explicitly override it to `sprint4_test`. Migration/provisioning scripts also load the same root file, with runtime overrides supported for admin-only settings. Keep admin credentials out of `.env` and supply them only in a protected process environment when those scripts are deliberately run. `sprint4/.env` and local backups are ignored; `.env.example` is the only configuration template intended for Git.
@@ -160,12 +189,32 @@ uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 The versioned migration is `backend/migrations/001_forecast_history.sql`. It creates only the selected Sprint 4 schema, its migration ledger, and `forecast_history`; it is not run during FastAPI startup. First set the migration-only admin URL and a strong locally managed app-role password through the protected environment, then provision and migrate against an explicitly verified database identity:
 
 ```bash
-cd sprint4/backend
+# macOS Terminal, run from the repository root.
 export FREIGHTIQ_FORECAST_HISTORY_MIGRATION_DATABASE_URL='<approved migration connection; never commit or print>'
 export FREIGHTIQ_FORECAST_HISTORY_APP_PASSWORD='<locally managed secret>'
-.venv/bin/python scripts/provision_history_role.py --expected-database freightiq --expected-system-identifier 7715548991061680161
-.venv/bin/python scripts/apply_history_migrations.py --expected-database freightiq --expected-system-identifier 7715548991061680161 --schema sprint4
-.venv/bin/python scripts/apply_history_migrations.py --expected-database freightiq --expected-system-identifier 7715548991061680161 --schema sprint4_test
+sprint4/backend/.venv/bin/python sprint4/backend/scripts/provision_history_role.py --expected-database freightiq --expected-system-identifier 7715548991061680161
+sprint4/backend/.venv/bin/python sprint4/backend/scripts/apply_history_migrations.py --expected-database freightiq --expected-system-identifier 7715548991061680161 --schema sprint4
+sprint4/backend/.venv/bin/python sprint4/backend/scripts/apply_history_migrations.py --expected-database freightiq --expected-system-identifier 7715548991061680161 --schema sprint4_test
+unset FREIGHTIQ_FORECAST_HISTORY_MIGRATION_DATABASE_URL FREIGHTIQ_FORECAST_HISTORY_APP_PASSWORD
+```
+
+```powershell
+# Windows PowerShell, from the repository root. Secure prompts keep input out of command history.
+$secureUrl = Read-Host 'Migration connection' -AsSecureString
+$securePassword = Read-Host 'History-role password' -AsSecureString
+$urlPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureUrl)
+$passwordPtr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($securePassword)
+try {
+  $env:FREIGHTIQ_FORECAST_HISTORY_MIGRATION_DATABASE_URL = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($urlPtr)
+  $env:FREIGHTIQ_FORECAST_HISTORY_APP_PASSWORD = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($passwordPtr)
+  .\sprint4\backend\.venv\Scripts\python.exe sprint4\backend\scripts\provision_history_role.py --expected-database freightiq --expected-system-identifier 7715548991061680161
+  .\sprint4\backend\.venv\Scripts\python.exe sprint4\backend\scripts\apply_history_migrations.py --expected-database freightiq --expected-system-identifier 7715548991061680161 --schema sprint4
+  .\sprint4\backend\.venv\Scripts\python.exe sprint4\backend\scripts\apply_history_migrations.py --expected-database freightiq --expected-system-identifier 7715548991061680161 --schema sprint4_test
+} finally {
+  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($urlPtr)
+  [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($passwordPtr)
+  Remove-Item Env:FREIGHTIQ_FORECAST_HISTORY_MIGRATION_DATABASE_URL,Env:FREIGHTIQ_FORECAST_HISTORY_APP_PASSWORD -ErrorAction SilentlyContinue
+}
 ```
 
 The migration runner checks both database name and PostgreSQL system identifier before DDL. The app role is non-superuser and receives `CONNECT`, schema `USAGE`, and table `SELECT`/`INSERT` only. It has no `UPDATE`, `DELETE`, schema-create, or role-create privilege. Keep the migration admin connection separate from the app URL. The verified local isolated instance is host port 55433; canonical port 5433 is a different cluster and is not the forecast-history target.
@@ -208,11 +257,11 @@ The comparison action issues two actual forecast requests with identical route, 
 
 Run frontend checks from `sprint4/frontend/`: `npm ci`, `npm run lint`, `npm run test`, `npm run build`, and `npm run test:e2e`. Latest verified results: ESLint passed; Vitest 31 passed across 3 files; TypeScript/Vite build passed; Playwright 22 passed against the isolated test schema, including saved history after refresh, idempotency, CSV exports, explicit historical no-fallback behavior, and route placeholders. Responsive checks at 1920, 1440, 1024, 820 and 390 CSS pixels found no horizontal overflow. Playwright’s service endpoints are intentionally 5174/8010 and its backend uses `sprint4_test`.
 
-Run backend checks from `sprint4/backend/` with the Sprint 4 interpreter: `.venv/bin/python -m pip check` and `FREIGHTIQ_FORECAST_HISTORY_SCHEMA=sprint4_test .venv/bin/python -m pytest -q tests`. The isolated schema contains integration-test rows; normal application records are stored only in `sprint4`.
+Run backend checks through `python sprint4/scripts/freightiq.py verify` (or `py -3.13 sprint4/scripts/freightiq.py verify` on Windows). It selects `sprint4_test`; normal application records are stored only in `sprint4`.
 
 Sprint 4 backend requirements pin the model runtime to the versions already present in the root environment: NumPy 2.4.1, Pandas 2.3.3, LightGBM 4.7.0, scikit-learn 1.9.0, SciPy 1.18.0, Joblib 1.5.3, and Psycopg 3.3.6. They are installed only in `sprint4/backend/.venv/`. Backend tests currently emit a non-blocking Starlette TestClient/HTTPX deprecation warning; the tests pass and no unrelated upgrade was introduced.
 
-For a reproducible browser suite, install a Playwright-managed Chromium browser once with `npx playwright install chromium`, then run `npm run test:e2e`. The Playwright config starts the Sprint 4 API and frontend on isolated ports 8010 and 5174 and writes test output under `/tmp/freightiq-phase7-playwright/`; its API service selects `sprint4_test`. The suite covers actual health response, 30/60-day forecasts, saved-history reload, idempotency, verified Capesize selection, synthetic history, explicit unavailable database behavior without fallback, comparison and uncertainty semantics, saved record details/restore/filters, persisted-history CSV exports, reset, API unavailable/retry, origin bounds, and five viewport widths. Each downloaded CSV is parsed and checked against the matching API record.
+For a reproducible browser suite, install a Playwright-managed Chromium browser once with `npm exec playwright install chromium`, then run `npm run test:e2e`. The Playwright config starts the Sprint 4 API and frontend on isolated ports 8010 and 5174 and writes test output under the platform temporary directory; its API service selects `sprint4_test`. The suite covers actual health response, 30/60-day forecasts, saved-history reload, idempotency, verified Capesize selection, synthetic history, explicit unavailable database behavior without fallback, comparison and uncertainty semantics, saved record details/restore/filters, persisted-history CSV exports, reset, API unavailable/retry, origin bounds, and five viewport widths. Each downloaded CSV is parsed and checked against the matching API record.
 
 Measured locally against the synthetic research source (one cold request followed by eight warm requests): capabilities cold 831.19 ms / warm median 0.56 ms; forecast 30-day cold 27.92 ms / warm median 23.67 ms; 365-point historical response cold 4.74 ms / warm median 4.28 ms (55,306 bytes); metrics cold 4.92 ms / warm median 0.53 ms; sequential 30+60-day comparison 47.47 ms. These are local process/request observations, not production SLO claims.
 
@@ -283,22 +332,33 @@ Only `sprint4/.env.example` is intended for source control. The private `sprint4
 
 Known limitations: only synthetic research observations are available; Sprint 3 rolling publication evidence remains unavailable/stale; and the Starlette TestClient/HTTPX deprecation warning is non-blocking. The existing full Sprint 3 result is 199 collected, 171 passed, 1 pre-existing demo-comparability failure and 27 pre-existing publication/database setup errors. Dashboard historical retrieval is verified against PostgreSQL and CSV, while frozen forecast serving continues to use its existing research/model path.
 
+## Cross-platform CI and branch protection
+
+`.github/workflows/sprint4-cross-platform.yml` runs the full Sprint 4 verification matrix on `ubuntu-latest`, Apple Silicon `macos-26`, Intel `macos-15-intel`, and `windows-latest`, including real PostgreSQL-backed tests and Playwright. It serializes all matrix jobs because they share a disposable `sprint4_test` schema. Configure two repository Actions secrets before treating the workflow as ready:
+
+- `FREIGHTIQ_CI_DATABASE_URL`: an approved isolated test-cluster URL for the historical read-only role.
+- `FREIGHTIQ_CI_HISTORY_DATABASE_URL`: the same dedicated test database through the restricted forecast-history role.
+
+The credentials must target a database separate from production and the local Sprint 4 verification volume. Tests write only into `sprint4_test`; the workflow fails explicitly if either secret is absent and never skips mandatory integration tests to appear green. Do not use the local `127.0.0.1` DSNs in Actions. The workflow targets port 5432 for the secured remote test endpoint; local setup remains on port 55433. Repository administrators must add the secrets through **Settings → Secrets and variables → Actions → New repository secret** and verify that the database grants match this README.
+
+For the `sprint4` branch, repository administrators should enable branch protection/rulesets and require these four checks before merge: **Verify on ubuntu-latest**, **Verify on macos-26**, **Verify on macos-15-intel**, and **Verify on windows-latest**. Require the branch to be up to date and disallow bypass for ordinary contributors. Those settings and protected database credentials require repository-owner access and are not changed by this source-only task.
+
 ## GitHub handover
 
-The current `sprint4` branch is at `fb3e93ab03fcd1b8b50c9b4aabe38c9c32c86da9`, matches `origin/sprint4` after a metadata-only fetch, and the entire Sprint 4 tree is untracked. No files are staged and no commit/push/merge is authorized by this report. Before submission, review the explicit inventory and approve the exact staging list. Avoid `git add .`: it would stage team-owned route placeholders together with shared foundation and Dashboard 2 files. Proposed commit message: `feat(sprint4): complete freight forecasting dashboard and end-to-end verification`.
+The current work is on `fix/cross-platform-compatibility`, created from the clean local `sprint4` tip `b12d88b`. The branch includes cross-platform source, setup, documentation and CI changes; the prior untracked verification report remains preserved and is updated for this task. Review the explicit final Git status and diff before submission. No files are staged and no commit/push/merge has been performed. Proposed commit message: `fix: make FreightIQ verification cross-platform`.
 
 ## Sprint 3 regression commands
 
-Use the existing root `.venv/` interpreter; do not install Sprint 4 requirements into it:
+Activate the repository root Python 3.13 virtual environment first (`source .venv/bin/activate` in macOS Terminal or `..venv\Scripts\Activate.ps1` in Windows PowerShell), then use the platform-neutral `python` commands below. Keep the Sprint 4 dependencies in `sprint4/backend/.venv/`:
 
 ```bash
-.venv/bin/python -m pip check
-.venv/bin/python -m pytest -q sprint3/tests
-.venv/bin/python -m sprint3.validation.run --mode deterministic --export-dir /tmp/freightiq-phase1-deterministic
-.venv/bin/python -m sprint3.validation.run --mode stochastic --export-dir /tmp/freightiq-phase1-stochastic
-.venv/bin/python -m sprint3.validation.run --mode forecast --export-dir /tmp/freightiq-phase1-forecast
-.venv/bin/python -m sprint3.validation.run --mode transfer --export-dir /tmp/freightiq-phase1-transfer
-.venv/bin/python -m sprint3.validation.run --mode explainability --export-dir /tmp/freightiq-phase1-explainability
+python -m pip check
+python -m pytest -q sprint3/tests
+python -m sprint3.validation.run --mode deterministic --export-dir verification_output/freightiq-phase1-deterministic
+python -m sprint3.validation.run --mode stochastic --export-dir verification_output/freightiq-phase1-stochastic
+python -m sprint3.validation.run --mode forecast --export-dir verification_output/freightiq-phase1-forecast
+python -m sprint3.validation.run --mode transfer --export-dir verification_output/freightiq-phase1-transfer
+python -m sprint3.validation.run --mode explainability --export-dir verification_output/freightiq-phase1-explainability
 ```
 
 The closure run collected 199 Sprint 3 tests: 171 passed, 1 failed, and 27 setup errors. This reproduces the recorded baseline, with the existing demo comparability failure and publication/database setup errors; none were suppressed or changed.

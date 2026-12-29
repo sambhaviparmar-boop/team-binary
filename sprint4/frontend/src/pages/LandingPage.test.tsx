@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { AppRoutes } from '../AppRoutes'
@@ -50,9 +50,12 @@ describe('FreightIQ foundation routes', () => {
     ['/freight-forecasting', 'Freight Forecasting'],
     ['/vessel-optimization', 'Vessel & Berth Optimization'],
     ['/system-monitoring', 'Data & System Monitoring'],
-  ])('renders the %s route placeholder', async (path, title) => {
+  ])('renders the implemented %s route after its lazy module loads', async (path, title) => {
     vi.stubGlobal('fetch', vi.fn())
     renderApp(path)
-    await waitFor(() => expect(screen.getByRole('heading', { name: title })).toBeInTheDocument())
+    expect(await screen.findByRole('heading', { name: title })).toBeInTheDocument()
+    if (path === '/freight-forecasting') {
+      expect(await screen.findByRole('button', { name: 'Generate Forecast' })).toBeInTheDocument()
+    }
   })
 })

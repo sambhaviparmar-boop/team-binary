@@ -2,28 +2,41 @@
 
 ## Environment
 
-Supported: Python 3.13. Use the repository virtual environment.
+Supported: Python 3.13. Create and activate the repository virtual environment for the current shell. The command examples below use the platform-neutral `python` name after activation.
 
 ```bash
+# macOS Terminal
 python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m pip install -r sprint3/requirements.txt
-.venv/bin/python -m pip check
+source .venv/bin/activate
+```
+
+```powershell
+# Windows PowerShell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Then, on either platform:
+
+```bash
+python -m pip install -r requirements.txt
+python -m pip install -r sprint3/requirements.txt
+python -m pip check
 ```
 
 ## Offline tests
 
 ```bash
-.venv/bin/python -m pytest -v sprint3/tests
-.venv/bin/python -m compileall -q sprint3
+python -m pytest -v sprint3/tests
+python -m compileall -q sprint3
 ```
 
 ## Demonstrations
 
 ```bash
-.venv/bin/python -m sprint3.validation.run --mode all
-.venv/bin/python -m sprint3.validation.run --mode replay --export-dir /tmp/freightiq-replay
-.venv/bin/python -m sprint3.validation.run --help
+python -m sprint3.validation.run --mode all
+python -m sprint3.validation.run --mode replay --export-dir verification_output/freightiq-replay
+python -m sprint3.validation.run --help
 ```
 
 The unified command does not overwrite repository reports or contract examples.
@@ -43,22 +56,22 @@ Sprint 3 directories. Use the unified CLI if you want to leave checked-in
 examples and historical reports untouched.
 
 ```bash
-.venv/bin/python -m sprint3.validation.feasibility_demo
-.venv/bin/python -m sprint3.validation.deterministic_demo
-.venv/bin/python -m sprint3.validation.transfer_optimization_demo
-.venv/bin/python -m sprint3.validation.forecast_optimization_demo
-.venv/bin/python -m sprint3.validation.stochastic_optimization_demo
-.venv/bin/python -m sprint3.validation.run_acceptance_scenarios
-.venv/bin/python -m sprint3.validation.baseline_comparison_demo
-.venv/bin/python -m sprint3.validation.explainable_optimization_demo
-.venv/bin/python -m sprint3.validation.market_replay
-.venv/bin/python -m sprint3.validation.sensitivity_analysis
-.venv/bin/python -m sprint3.validation.closure_transfer_cases
-.venv/bin/python -m sprint3.validation.vessel_dataset_demo
-.venv/bin/python -m sprint3.validation.demurrage_dataset_demo --demurrage-id DEM-0000000002
-.venv/bin/python -m sprint3.validation.port_reference_demo
-.venv/bin/python -m sprint3.validation.published_forecast_procurement_demo
-.venv/bin/python sprint3/database/validate_sprint3_datasets.py --output-dir /tmp/freightiq-datasets
+python -m sprint3.validation.feasibility_demo
+python -m sprint3.validation.deterministic_demo
+python -m sprint3.validation.transfer_optimization_demo
+python -m sprint3.validation.forecast_optimization_demo
+python -m sprint3.validation.stochastic_optimization_demo
+python -m sprint3.validation.run_acceptance_scenarios
+python -m sprint3.validation.baseline_comparison_demo
+python -m sprint3.validation.explainable_optimization_demo
+python -m sprint3.validation.market_replay
+python -m sprint3.validation.sensitivity_analysis
+python -m sprint3.validation.closure_transfer_cases
+python -m sprint3.validation.vessel_dataset_demo
+python -m sprint3.validation.demurrage_dataset_demo --demurrage-id DEM-0000000002
+python -m sprint3.validation.port_reference_demo
+python -m sprint3.validation.published_forecast_procurement_demo
+python sprint3/database/validate_sprint3_datasets.py --output-dir verification_output/freightiq-datasets
 ```
 
 The [source snapshots and processed references](../data/) are separate from
@@ -70,12 +83,12 @@ to PostgreSQL.
 ## Reviewer dashboard
 
 ```bash
-.venv/bin/python -m pip install -r sprint3/demo/requirements-demo.txt
-.venv/bin/python -m streamlit run sprint3/demo/app.py --server.port 8503 --server.address 127.0.0.1
+python -m pip install -r sprint3/demo/requirements-demo.txt
+python -m streamlit run sprint3/demo/app.py --server.port 8503 --server.address 127.0.0.1
 ```
 
 From the demo directory, use
-`../../.venv/bin/python -m streamlit run app.py --server.port 8503 --server.address 127.0.0.1`.
+`python -m streamlit run app.py --server.port 8503 --server.address 127.0.0.1`.
 This also loads the theme on checkouts that do not support Git symlinks.
 
 ## Database
@@ -85,7 +98,7 @@ normally maps port 55433. Start it only for read-only verification:
 
 ```bash
 docker start freightiq-verification-db
-.venv/bin/python -m FreightForcasting.verify_capesize
+python -m FreightForcasting.verify_capesize
 ```
 
 Do not apply migration 004 or load community market-index rows into the
@@ -105,9 +118,19 @@ docker compose --env-file .env -f 'Data Collection/04_Database/docker-compose.ym
   exec -T timescaledb psql -X -v ON_ERROR_STOP=1 -U freightiq -d freightiq \
   < 'Data Collection/04_Database/sql/005_sprint3_validation_evidence.sql'
 
-.venv/bin/python -m sprint3.validation.run --mode all --persist
-.venv/bin/python -m sprint3.validation.run --archive-existing sprint3/reports
-.venv/bin/python -m sprint3.validation.run --retrieve "$EVIDENCE_ID" --export-dir /tmp/freightiq-evidence
+python -m sprint3.validation.run --mode all --persist
+python -m sprint3.validation.run --archive-existing sprint3/reports
+python -m sprint3.validation.run --retrieve YOUR_EVIDENCE_ID --export-dir verification_output/freightiq-evidence
+```
+
+Windows PowerShell (PowerShell 7 recommended):
+
+```powershell
+$sql = Get-Content -Raw -Encoding utf8 'Data Collection/04_Database/sql/005_sprint3_validation_evidence.sql'
+$sql | docker compose --env-file .env -f 'Data Collection/04_Database/docker-compose.yml' exec -T timescaledb psql -X -v ON_ERROR_STOP=1 -U freightiq -d freightiq
+python -m sprint3.validation.run --mode all --persist
+python -m sprint3.validation.run --archive-existing sprint3/reports
+python -m sprint3.validation.run --retrieve YOUR_EVIDENCE_ID --export-dir verification_output/freightiq-evidence
 ```
 
 The archive command imports only known Sprint 3 generated JSON/CSV reports.
@@ -142,7 +165,7 @@ automation; orchestration and shared CSV writing are consolidated instead.
 ## Model integrity
 
 ```bash
-sha256sum FreightForcasting/data/processed/models/quantile_models_capesize.joblib
+python -c "import hashlib,pathlib; p=pathlib.Path('FreightForcasting/data/processed/models/quantile_models_capesize.joblib'); print(hashlib.sha256(p.read_bytes()).hexdigest())"
 ```
 
 The verified digest is
@@ -156,7 +179,7 @@ current statuses. Published transfer charge components and Dhamra design referen
 remain unapproved for cost/feasibility. Synthetic fixture checks, complete
 scenario execution, and formal acceptance are reported separately.
 
-Read the new artifacts by running `.venv/bin/python -m sprint3.validation.port_reference_demo`
-and `.venv/bin/python -m sprint3.validation.closure_transfer_cases`. The acceptance
+Read the new artifacts by running `python -m sprint3.validation.port_reference_demo`
+and `python -m sprint3.validation.closure_transfer_cases`. The acceptance
 runner writes to `sprint3/reports/closure_acceptance/`, preserving legacy evidence.
 Run replay and sensitivity using the unified CLI or their existing module entry points.

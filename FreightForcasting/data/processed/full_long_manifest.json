@@ -1,5 +1,5 @@
 {
-  "file": "/Users/prakashkumargupta/EPAM Project/FrieghtIQ/FreightForcasting/data/processed/full_long.parquet",
+  "file": "FreightForcasting/data/processed/full_long.parquet",
   "rows": 861840,
   "columns": [
     "assessment_date",

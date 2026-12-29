@@ -1,0 +1,23 @@
+services:
+  verification-db:
+    image: timescale/timescaledb:2.31.0-pg16
+    container_name: freightiq-verification-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: freightiq
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the process environment; do not put it in sprint4/.env}
+    ports:
+      - "127.0.0.1:${FREIGHTIQ_PG_PORT:-55433}:5432"
+    volumes:
+      - freightiq_verification_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 24
+      start_period: 10s
+
+volumes:
+  freightiq_verification_pgdata:
+    name: freightiq_verification_pgdata

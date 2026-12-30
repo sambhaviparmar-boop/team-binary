@@ -1,8 +1,9 @@
 services:
   verification-db:
-    image: timescale/timescaledb:2.31.0-pg16
+    image: timescale/timescaledb@sha256:322ae364eca3321cf2a48f1ef31213b87843413b3cf8feeebf54e999a26bb731
     container_name: freightiq-verification-db
-    restart: unless-stopped
+    restart: "no"
+    network_mode: bridge
     environment:
       POSTGRES_DB: freightiq
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
@@ -11,6 +12,10 @@ services:
       - "127.0.0.1:${FREIGHTIQ_PG_PORT:-55433}:5432"
     volumes:
       - freightiq_verification_pgdata:/var/lib/postgresql/data
+      - type: bind
+        source: ../Data Collection/04_Database/sql/001_schema.sql
+        target: /docker-entrypoint-initdb.d/001_schema.sql
+        read_only: true
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s

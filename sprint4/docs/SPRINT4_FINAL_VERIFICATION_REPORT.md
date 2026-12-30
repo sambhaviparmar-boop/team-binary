@@ -3,8 +3,8 @@
 **Verification date:** 2026-12-31
 **Repository:** `sambhaviparmar-boop/team-binary`
 **Branch at verification start:** `sprint4`
-**Starting commit:** `f055990c6a99652f8dd1fd3bccabefe1b6b431a3`
-**Scope:** Sprint 4 functional verification only. No application, Sprint 3, or frozen-model changes were made.
+**Original verification starting commit:** `f055990c6a99652f8dd1fd3bccabefe1b6b431a3`
+**Scope:** Sprint 4 verification and subsequent macOS regression at `94a27d2`. Application logic, Sprint 3 optimization, assertions and frozen models are unchanged.
 
 ## Closure summary
 
@@ -20,7 +20,7 @@
 | Database backup and isolated recovery preflight | **PASS** |
 | Live database binding | **PASS — loopback only** |
 | Windows compatibility | **Deferred; not verified** |
-| Full Sprint 3 suite | **BLOCKED; do not report as passed** |
+| Full Sprint 3 suite | **PASS — 199/199 with fresh research evidence** |
 
 Sprint 4 passed functional acceptance on macOS. This closure uses the completed suite results below and adds a live smoke check. All three services were already running. No container was started, stopped or replaced during this check.
 
@@ -99,16 +99,24 @@ No prior Sprint 4 `pg_dump`/`pg_restore` procedure or backup artifact was found 
 
 The archive checksum was reconfirmed and both volumes still exist. The archive predates two test rows. Before any future replacement, obtain approval, record fresh counts and identity, and take a fresh consistent backup. For physical recovery, archive only a stopped cluster, restore into a new empty volume with numeric ownership preserved, start it isolated with the pinned image, then compare identity, versions, counts and grants before any cutover. Never restore over the live volume or remove volumes.
 
-## Full Sprint 3 regression limitations
+## macOS regression after research recovery, 31 December 2026
 
-The complete Sprint 3 suite is **not passing** and was not rerun as part of this focused verification. The latest recorded full-suite result remains **171 passed, 1 failed, and 27 errors (199 collected)**:
+The [Sprint 3 recovery report](../../sprint3/reports/SPRINT3_FINAL_REPORT.md) records the real-clock publication run. It added 300 observations to 4,068 verified V2 inputs. The isolated `freightiq-integrated-research` cluster at `127.0.0.1:55437` uses `freightiq_research_test` and the `research` schema. Synchronization inserted 4,368 observations, 624 forecasts across 26 origins and one execution log. The second run inserted zero rows. Only 31 December qualified for same-day replay. The other 25 origins were retrospective. Original historical availability remains unverified.
 
-- The failure is the research replay comparability test, which requires a separately configured isolated research target and cluster identity.
-- The 27 setup errors require the original `rolling_research_v2` publication/ledger artifacts, which were not present in the prior verification.
-- Required configuration includes `FREIGHTIQ_RESEARCH_PROJECTION_URL`, `FREIGHTIQ_RESEARCH_TEST_SYSTEM_ID`, and `FREIGHTIQ_CANONICAL_SYSTEM_ID`; the isolated research database must not be replaced by the Sprint 4 database.
-- The original ledger snapshot and matching projection backup must be restored by their owner. Do not regenerate synthetic history or fabricate publication evidence.
+The previously unsuccessful 28 tests passed, followed by **199/199 Sprint 3 tests** with zero skips, failures or errors. The earlier 46-case subset is included in the full suite. Separate synthetic acceptance scenario S2 remains blocked by missing Dhamra inputs and forecast support.
 
-The 46 passing tests are only the focused Sprint 3 regression subset. They do not remove these full-suite blockers.
+The first Sprint 4 run reached a Vite project lock held by the live dashboard. The approved rerun used a temporary copy of the frontend and launcher, the existing backend and test ports 5174 and 8010. The unchanged command `python3.13 sprint4/scripts/freightiq.py verify` passed with restricted PostgreSQL roles on a disposable loopback instance. The historical inputs came from read-only copies of 21,912 observations and seven source records. The existing migration initialized isolated history tables. All 99 test history rows remained on the temporary instance until shutdown.
+
+| Check | Rerun result |
+|---|---|
+| Backend including history integration | 35/35 passed, one warning |
+| Frontend | 31/31 passed |
+| Playwright Chromium | 22/22 passed |
+| Total | **88/88 passed**, no skips |
+| ESLint and production build | Passed |
+| Frozen model and calibration SHA-256 | Matched the digests above |
+
+After verification, the live dashboard returned HTTP 200 and API health returned ok. All seven normal saved runs matched the database IDs and each detail response matched its list entry. Existing test history remained at 753 rows. The earlier smoke check and timing results above describe the original verification.
 
 ## Deferred platforms and application startup
 
@@ -127,4 +135,4 @@ sprint4/backend/.venv/bin/python sprint4/scripts/freightiq.py run
 
 ## Git and submission status
 
-The submission contains only `sprint4/docker-compose.yml` and this report. Application code, frozen artifacts and Sprint 3 logic remain unchanged. Full Sprint 3 regression remains incomplete and Windows compatibility remains deferred.
+The original submission included Compose and this report. The subsequent recovery changes only `sprint3/reports/SPRINT3_FINAL_REPORT.md` and this report on `sprint4`. The combined macOS regression passed **287/287** with no failures, errors or skips. The [tested research restore procedure](../../sprint3/reports/SPRINT3_FINAL_REPORT.md#restoring-the-31-december-research-snapshot-on-another-mac) covers the fresh snapshot. The original historical publication archive is unavailable and Dhamra S2 still needs external inputs. Windows verification remains deferred.

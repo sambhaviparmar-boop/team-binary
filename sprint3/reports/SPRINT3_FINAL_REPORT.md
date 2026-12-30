@@ -1,6 +1,108 @@
 <a id="reports-sprint3-final-verification-report-md"></a>
 # FreightIQ Sprint 3 — final execution report
 
+## macOS functional verification on 31 December 2026
+
+**Sprint 3 passed 199/199** with zero failures, errors or skips and three SWIG deprecation warnings. The earlier comparability failure and 27 publication fixture errors all passed in a separate 28-case run before the full suite. The missing projection configuration and ledger were resolved without changing assertions, models or optimization code.
+
+### Fresh research evidence
+
+The real-clock publisher ran once with the verified 4,068-row V2 release. It added 300 observations through 30 December for **4,368 total** and published **624 forecasts** across 26 origins, covering 12 scenarios at 30 and 60 days. The reader verified all batches. The 25 origins from 6–30 December retain `RETROSPECTIVE_CATCH_UP`. Only 31 December qualified for same-day replay in Asia/Kolkata.
+
+- Run `5cedde1cb1c640dab1c2af6190cee27f` started at 2026-12-30T20:04:34.056615Z and completed at 2026-12-30T20:04:45.799665Z. Actual completion established availability.
+- The 31 December manifest SHA-256 was `53439e2255a472de9bca90d10416ec9cc49ae050f740dbe84f9a3ba6c0bc8c6c`. The ledger retains the original timestamps of this run, input and model hashes, publication seals and execution log.
+- All rows remain `RESEARCH_ONLY_UNAPPROVED_SIMULATION`. The previous archive is unavailable. These results cannot establish availability at the legacy 8 December planning time or reproduce the original publication identities.
+
+### Isolated synchronization
+
+Docker container `freightiq-integrated-research` uses `127.0.0.1:55437`, volume `freightiq-integrated-research-data`, database `freightiq_research_test` and schema `research`. Its system ID `7725190625980727329` differs from the historical ID `7715548991061680161`. Migrations 001 and 002 and the restricted roles were applied on the empty cluster. The pinned APScheduler 3.11.2 dependency was installed in the project environment.
+
+The dry run found no conflicts. The first synchronization inserted 4,368 observations, 624 forecasts and one execution log. Both checks counted 26 archive runs and 624 distinct forecasts in `research.sprint3_forecast_projection`. The second sync inserted zero rows and health reported no missing records. The projection login has SELECT only on the view. Private configuration and generated research data remain outside Git.
+
+To rerun from the repository root on this configured Mac, use a subshell so the projection settings remain local to the test command.
+
+```sh
+(
+  set -a
+  source .env.research-projection
+  set +a
+  .venv/bin/python -m pytest -q -ra sprint3/tests
+)
+```
+
+The private file supplies `FREIGHTIQ_FORECAST_PROJECTION_URL`, `FREIGHTIQ_RESEARCH_TEST_SYSTEM_ID` and `FREIGHTIQ_CANONICAL_SYSTEM_ID`.
+
+### Numerical validation
+
+All 12 modes of `python -m sprint3.validation.run --mode all` completed. Comparison with the 13 December baseline showed differences only in durations, timestamps and the calibration file path. The direct Supramax result remained USD 920,525.00 and the stochastic book-60 result remained USD 227,926.03. Synthetic acceptance recorded nine passes, zero failures and one expected block. S2 still lacks Dhamra transfer inputs and a supported forecast. This scenario limitation is separate from the passing pytest suite.
+
+Sprint 4 also passed 88/88 in isolated regression. Windows verification remains deferred. This recovery on `sprint4` at `94a27d2` changes only this report and the [Sprint 4 report](../../sprint4/docs/SPRINT4_FINAL_VERIFICATION_REPORT.md). The relocation results below describe prior runs.
+
+### Restoring the 31 December research snapshot on another Mac
+
+Request the owner-only bundle `research-recovery/20261231-5cedde1c` through an authorized private channel. It contains the fresh publication ledger, frozen V2 inputs, a PostgreSQL custom dump and `SHA256SUMS`. Store it outside Git with directory mode 0700 and file mode 0600. Credentials are excluded. The original historical publication archive remains unavailable.
+
+Use a fresh checkout of this revision with Docker Desktop, Python 3.13, the [Sprint 3 dependencies](../docs/RUNBOOK.md), frozen model artifacts and a separately configured historical reader. Run from the repository root in a dedicated shell. Stop on any mismatch or existing destination. Set `B` to the received directory.
+
+```sh
+set -eu
+umask 077
+B="$HOME/Developer/FreightIQ-Verification/research-recovery/20261231-5cedde1c"
+(cd "$B" && echo '5593ea363277f0bfb32146b69d5720f7fef489261143f47aba9a6d24153fd1c7  SHA256SUMS' | shasum -a 256 -c - && shasum -a 256 -c SHA256SUMS)
+base=FreightForcasting/data/simulated_live
+test ! -e "$base/2026-12-05-v2"
+test ! -e "$base/ledger/rolling_research_v2"
+mkdir -p "$base/ledger"
+tar -xkzf "$B/2026-12-05-v2.tar.gz" -C "$base"
+tar -xkzf "$B/rolling_research_v2.tar.gz" -C "$base/ledger"
+.venv/bin/python -m FreightForcasting.automation.main --status
+```
+
+Expect 4,368 observations and 624 forecasts through the 31 December origin. Later calendar dates can show as pending. Keep both schedulers off and do not republish during recovery.
+
+Use a new Docker host or verify that the container name, volume, Compose project and loopback port 55437 are unused. The tested image was `timescale/timescaledb@sha256:322ae364eca3321cf2a48f1ef31213b87843413b3cf8feeebf54e999a26bb731`. Use PostgreSQL 16. The dump contains the migrated tables and view. Skip migrations 001 and 002 for this restore. The schema filter requires an empty namespace and excludes the TimescaleDB internal catalog, which triggered a circular foreign-key warning during export.
+
+```sh
+c=freightiq-integrated-research
+db=freightiq_research_test
+test -z "$(docker ps -aq --filter name=^/$c$)"
+test -z "$(docker volume ls -q --filter name=^$c-data$)"
+if lsof -nP -iTCP:55437 -sTCP:LISTEN; then exit 1; fi
+for file in .env.research-docker .env.research .env.research-projection; do test ! -e "$file"; done
+.venv/bin/python - <<'PYCONFIG'
+from pathlib import Path
+import secrets
+with open('.env.research-docker', 'x') as f:
+    f.write(Path('infra/research/docker.env.example').read_text().replace('<research-admin-password>', secrets.token_hex(32)))
+PYCONFIG
+docker compose -f infra/research/compose.yaml up -d --no-recreate --wait research-db
+docker port "$c" 5432
+docker exec "$c" psql -X -U postgres -d "$db" -c "SELECT current_database(),system_identifier,to_regnamespace('research'),to_regclass('public.freight_observations') FROM pg_control_system()"
+```
+
+Require only `127.0.0.1:55437`, the intended database name, two null object lookups and a new cluster ID distinct from the local historical cluster. Obtain the latter independently with `SELECT system_identifier FROM pg_control_system()` on that historical cluster. Never reuse the source machine's IDs by assumption.
+
+```sh
+docker exec "$c" psql -X -U postgres -d "$db" -c 'CREATE SCHEMA research'
+docker exec -i "$c" pg_restore -U postgres -d "$db" --schema=research --no-owner --no-acl --single-transaction --exit-on-error < "$B/freightiq_research_test.dump"
+docker exec -i "$c" psql -X -U postgres -d "$db" -v ON_ERROR_STOP=1 < infra/research/roles.sql
+docker exec -it "$c" psql -X -U postgres -d "$db"
+```
+
+In psql run `\password` separately for `fiq_ledger`, `fiq_archive`, `fiq_worker`, `fiq_health` and `fiq_projection`, using different private passwords. Exit with `\q`. Copy `infra/research/runtime.env.example` to `.env.research` and `infra/research/projection.env.example` to `.env.research-projection` with mode 0600. Replace placeholders privately using the new research ID, local canonical ID and URL-encoded role passwords. Leave the historical connection unchanged.
+
+```sh
+(
+  set -a
+  source .env.research
+  set +a
+  .venv/bin/python -m FreightForcasting.simulated_live.database.sync_worker --dry-run
+  .venv/bin/python -m FreightForcasting.simulated_live.database.sync_health
+)
+```
+
+Require zero integrity conflicts and no missing snapshot rows, then run the projection-only pytest command above. The isolated restore rehearsal matched source row counts and full-row digests for two ingestion runs, 4,368 observations, one execution log, 26 archive runs, 624 forecasts and 624 projection rows. Extracted files matched both source directories byte for byte.
+
 ## Consolidation on the merged main baseline
 
 The current relocation starts from merged `main` at `ccc2f15`. The

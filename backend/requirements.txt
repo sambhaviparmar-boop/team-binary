@@ -1,0 +1,16 @@
+-c ../sprint3/requirements.txt
+ortools==9.15.6755
+numpy==2.4.1
+pandas==2.3.3
+fastapi==0.135.1
+uvicorn==0.58.0
+pydantic==2.12.5
+# Imported by Sprint 3's recommendation explainer.
+psycopg[binary]==3.3.6
+# Existing FreightIQ environment-file dependency, also needed in the standalone backend.
+python-dotenv==1.2.1
+joblib==1.5.3
+# Frozen freight model inference for the existing stochastic fixture.
+lightgbm==4.7.0
+scipy==1.18.0
+scikit-learn==1.9.0
